@@ -12,7 +12,8 @@ Tous les chiffres d'inférence du rapport ont été obtenus sur cette machine ; 
 
 ## Installation
 ```bash
-python -m venv .venv && .venv\Scripts\activate      # Windows  (Linux/macOS : source .venv/bin/activate)
+py -m venv .venv
+.venv\Scripts\activate      # Windows  (Linux/macOS : source .venv/bin/activate)
 pip install -r requirements.txt
 ollama pull qwen3:1.7b                               # modèles utilisés : voir verifdoc.json
 python outils/extraire_doc.py sortedcontainers data/corpus/sortedcontainers.jsonl
