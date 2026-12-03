@@ -1,0 +1,48 @@
+{
+  "groupe": 9,
+  "binome": [
+    {
+      "nom": "Nino PINEIRA",
+      "emails_git": [
+        "nino.pineira@ensta.fr",
+        "nino.pineira@gmail.com"
+      ],
+      "compte": "ninopineira"
+    },
+    {
+      "nom": "Thomas LEBOEUF",
+      "emails_git": [
+        "leboeufthomas2@gmail.com"
+      ],
+      "compte": "leboeufthomas2"
+    }
+  ],
+  "bibliotheque": "sortedcontainers",
+  "version_bibliotheque": "2.4.0",
+  "modeles": [
+    {
+      "role": "generation",
+      "nom": "qwen3:1.7b",
+      "source": "Ollama",
+      "quantification": "Q4_K_M",
+      "licence": "Apache-2.0",
+      "ouverture": "poids ouverts"
+    },
+    {
+      "role": "encodeur",
+      "nom": "intfloat/multilingual-e5-small",
+      "source": "Hugging Face",
+      "licence": "MIT",
+      "ouverture": "poids ouverts"
+    },
+    {
+      "role": "lora",
+      "nom": "Qwen/Qwen3-0.6B",
+      "source": "Hugging Face",
+      "licence": "Apache-2.0",
+      "ouverture": "poids ouverts"
+    }
+  ],
+  "materiel": "PC portable, Intel Core i5-1155G7 (4 coeurs / 8 threads), 16 Go RAM, Windows 11, sans GPU dédié",
+  "reproduction": "python scripts/reproduire.py --rapide"
+}
