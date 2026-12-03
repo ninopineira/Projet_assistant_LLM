@@ -1,7 +1,7 @@
 # Livrable 1 · Plan du projet VérifDoc
 
 **Binôme** : Nino PINEIRA (A), Thomas LEBOEUF (B) · **Groupe** : 9 · **Bibliothèque** : `sortedcontainers` version 2.4.0 (Apache-2.0)
-**Dépôt public** : https://github.com/ninopineira/Projet_assitant_LLM · **Commits déjà faits** : A : … , B : …
+**Dépôt public** : https://github.com/ninopineira/Projet_assistant_LLM · **Commits déjà faits** : A : … , B : …
 
 ## 1. Ce que nous avons compris
 - **À quoi elle sert.** `sortedcontainers` fournit en pur Python des listes, dictionnaires et ensembles qui restent
