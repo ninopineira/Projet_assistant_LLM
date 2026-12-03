@@ -1,1 +1,15 @@
+# Bibliothèque étudiée
 sortedcontainers==2.4.0
+
+# Modèles locaux : perplexité, tokenisation, encodeur, LoRA
+torch==2.14.1
+transformers==4.56.2
+sentence-transformers==5.1.1
+accelerate==1.16.0
+peft==0.22.0
+trl==1.19.0
+datasets==5.0.1
+
+# RAG et agent
+rank-bm25==0.2.2
+ollama==0.6.4
