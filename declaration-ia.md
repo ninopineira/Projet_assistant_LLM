@@ -6,9 +6,15 @@ Une déclaration complète n'est jamais pénalisée. Une déclaration absente ou
 |---|---|---|---|
 | Claude Code (Claude Opus 5.5) | rédaction d'un premier jet du plan à partir de nos choix (binôme, bibliothèque), mise en page LaTeX, essais des fonctions de `sortedcontainers` | `plan/livrable-1-plan.md`, `plan/livrable-1-plan.tex` | à compléter : relecture des hypothèses, de la répartition et des estimations de mémoire |
 | Claude Code (Claude Opus 5.5) | mise en place du dépôt à partir des modèles du kit | `README.md`, `verifdoc.json`, `.gitignore`, `LICENSE`, `requirements.txt`, `data/SOURCES.md`, fiches à la racine | à compléter |
+| Claude Code (Claude Opus 5.5) | script de complément du corpus et de comptage, section Corpus du README, ligne de `data/SOURCES.md` | `scripts/completer_corpus.py`, `scripts/taille_corpus.py`, `data/corpus/sortedcontainers_instance.jsonl`, `README.md`, `data/SOURCES.md` | à compléter |
+| Claude Code (Claude Opus 5.5) | les 20 questions de B (QB01 à QB20), vérifiées en exécutant `sortedcontainers` 2.4.0 et en contrôlant que chaque preuve existe dans le corpus | `data/questions.jsonl` (`origine: ia_relue`) | à compléter : relecture de B, puis vérification de A |
+| Claude Code (Claude Opus 5.5) | énoncés, solutions de référence et tests `assert` des 7 tâches de B, script qui rejoue les tests (ils passent sur la référence et échouent sur une solution vide) | `data/taches.jsonl` (TB01 à TB07), `data/solutions/`, `scripts/verifier_solutions.py` | à compléter |
+| Claude Code (Claude Opus 5.5) | premier jet de l'entrée du 8 décembre du journal, hypothèse comprise | `journal-decisions.md` | à compléter |
 
 ## Questions et tâches proposées par une IA
-Nombre de questions `origine: ia_relue` : .. / .. (25 % au maximum). Comment elles ont été relues :
+Nombre de questions `origine: ia_relue` : 20 (QB01 à QB20, toutes celles de B) / .. (25 % au maximum dans le sujet).
+Les 20 questions de B et les tests `assert` de ses 7 tâches (TB01 à TB07) ont été rédigés avec Claude Code.
+Comment elles ont été relues :
 
 ## Rédaction du rapport
 Quelles parties ont été reformulées par une IA ? (les analyses, hypothèses et recommandations doivent venir de vous)
