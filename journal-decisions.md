@@ -18,3 +18,23 @@ Modèle d'entrée :
   `NotImplementedError`.
 - **Décision** : compléter le corpus avec ces méthodes (lot 1) ; utiliser `SortedDict.floor_key` et le paramètre
   `reverse=True` de `SortedList` comme premières questions `inexistant`. Plan détaillé : `plan/livrable-1-plan.pdf`.
+
+## 2026-12-08 · B · Corpus complété avec les méthodes d'instance de `SortedDict` et `SortedSet`
+- **Contexte** : `SortedDict.irange`, `bisect_left`, `index`... sont attachées à l'instance dans `__init__`
+  (`self.irange = _list.irange`) ; `outils/extraire_doc.py` ne les voyait pas. Exemple : la question QB08
+  (« clés entre 'b' et 'd' ») n'avait aucun passage pertinent dans le corpus de 75 symboles.
+- **Hypothèse (écrite avant la mesure)** : sans ces 20 symboles, aucune recherche ne peut retrouver de passage
+  pertinent pour QB08 et QB12 (rappel@5 = 0 sur ces deux questions) ; avec eux, le BM25 les place dans les 5
+  premiers passages pour au moins l'une des deux. Risque : leurs docstrings, copiées de `SortedList`, se ressemblent,
+  donc `SortedDict.irange` peut être devancé par `SortedList.irange` ou `SortedSet.irange` (même texte).
+- **Expérience** : `python scripts/completer_corpus.py data/corpus/sortedcontainers_instance.jsonl` ajoute 20 symboles
+  (6 méthodes × 2 classes, plus 4 méthodes `*_key` × 2 quand une fonction clé est donnée), avec la docstring de la
+  méthode `SortedList` / `SortedKeyList` d'origine précédée d'une phrase qui dit d'où elle vient. Commit : (à remplir).
+- **Résultat** : corpus de 95 symboles et 6 993 mots de docstrings (75 et 4 339 avant) ; tokens à mesurer avec
+  `python scripts/taille_corpus.py data/corpus/*.jsonl`.
+- **Décision** : garder l'extraction du kit intacte et mettre les ajouts dans un fichier séparé, pour pouvoir
+  comparer le rappel avec et sans ces 20 symboles.
+- **Ce qui nous a surpris** : `evaluer.symbole_existe("sortedcontainers.SortedDict.irange")` renvoie `False`
+  (il fait `getattr` sur la classe), comme pour `SortedSet.bisect_left`. Une réponse juste qui cite
+  `SortedDict.irange` sera donc comptée comme symbole inventé dans `evaluer.py generation` : à signaler dans le
+  rapport, ou à éviter en écrivant `sd.irange` dans les réponses attendues.
