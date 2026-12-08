@@ -17,7 +17,20 @@ py -m venv .venv
 pip install -r requirements.txt
 ollama pull qwen3:1.7b                               # modèles utilisés : voir verifdoc.json
 python outils/extraire_doc.py sortedcontainers data/corpus/sortedcontainers.jsonl
+python scripts/completer_corpus.py data/corpus/sortedcontainers_instance.jsonl
 ```
+
+## Corpus
+| Fichier | Symboles | Mots (docstrings) | Tokens Qwen3 | Tokens SmolLM2 |
+|---|---|---|---|---|
+| `data/corpus/sortedcontainers.jsonl` (extraction du kit) | 75 | 4 339 | à mesurer | à mesurer |
+| `data/corpus/sortedcontainers_instance.jsonl` (méthodes d'instance ajoutées) | 20 | 2 654 | à mesurer | à mesurer |
+| **Total** | **95** | **6 993** | à mesurer | à mesurer |
+
+Les 20 symboles ajoutés sont les méthodes que `SortedDict.__init__` et `SortedSet.__init__` attachent à
+l'instance (`irange`, `islice`, `bisect_left`, `bisect_right`, `bisect`, `index`, et `irange_key`,
+`bisect_key_left`, `bisect_key_right`, `bisect_key` quand une fonction clé est donnée) : elles n'existent pas sur
+la classe, donc `outils/extraire_doc.py` ne les voyait pas. Recompter : `python scripts/taille_corpus.py data/corpus/*.jsonl`.
 
 ## Reproduction
 | Commande | Durée sur notre machine | Ce qu'elle produit |
@@ -31,7 +44,7 @@ python outils/extraire_doc.py sortedcontainers data/corpus/sortedcontainers.json
 ```
 data/            corpus, questions, tâches, attaques, données LoRA (+ SOURCES.md)
 src/verifdoc/    tokenisation, RAG, agent, bac à sable, défenses
-scripts/         reproduire.py
+scripts/         reproduire.py, completer_corpus.py, taille_corpus.py
 resultats/       JSONL bruts, figures/, tableaux/
 plan/            livrable 1 (plan du projet)
 rapport/         rapport final
