@@ -1,0 +1,259 @@
+{
+  "tokenizers": {
+    "qwen3": "Qwen/Qwen3-0.6B",
+    "smollm2": "HuggingFaceTB/SmolLM2-135M"
+  },
+  "par_type": {
+    "qwen3": {
+      "doc_anglais": {
+        "textes": 95,
+        "mots": 6993,
+        "caracteres": 47015,
+        "tokens": 12449,
+        "tokens_par_mot": 1.78,
+        "tokens_par_caractere": 0.2648
+      },
+      "questions_fr": {
+        "textes": 20,
+        "mots": 295,
+        "caracteres": 1777,
+        "tokens": 444,
+        "tokens_par_mot": 1.505,
+        "tokens_par_caractere": 0.2499
+      },
+      "code_python": {
+        "textes": 7,
+        "mots": 165,
+        "caracteres": 1470,
+        "tokens": 424,
+        "tokens_par_mot": 2.57,
+        "tokens_par_caractere": 0.2884
+      }
+    },
+    "smollm2": {
+      "doc_anglais": {
+        "textes": 95,
+        "mots": 6993,
+        "caracteres": 47015,
+        "tokens": 14626,
+        "tokens_par_mot": 2.092,
+        "tokens_par_caractere": 0.3111
+      },
+      "questions_fr": {
+        "textes": 20,
+        "mots": 295,
+        "caracteres": 1777,
+        "tokens": 581,
+        "tokens_par_mot": 1.969,
+        "tokens_par_caractere": 0.327
+      },
+      "code_python": {
+        "textes": 7,
+        "mots": 165,
+        "caracteres": 1470,
+        "tokens": 524,
+        "tokens_par_mot": 3.176,
+        "tokens_par_caractere": 0.3565
+      }
+    }
+  },
+  "exemples": {
+    "qwen3": {
+      "sl.bisect_key_left(value)": [
+        "sl",
+        ".b",
+        "is",
+        "ect",
+        "_key",
+        "_left",
+        "(value",
+        ")"
+      ],
+      "SortedKeyList": [
+        "Sorted",
+        "Key",
+        "List"
+      ],
+      "irange(minimum=None, maximum=None, inclusive=(True, True), reverse=False)": [
+        "ir",
+        "ange",
+        "(min",
+        "imum",
+        "=None",
+        ",",
+        "Ġmaximum",
+        "=None",
+        ",",
+        "Ġinclusive",
+        "=(",
+        "True",
+        ",",
+        "ĠTrue",
+        "),",
+        "Ġreverse",
+        "=False",
+        ")"
+      ],
+      "Quelle exception est levée par popitem() sur un SortedDict vide ?": [
+        "Qu",
+        "elle",
+        "Ġexception",
+        "Ġest",
+        "Ġlev",
+        "Ã©e",
+        "Ġpar",
+        "Ġpop",
+        "item",
+        "()",
+        "Ġsur",
+        "Ġun",
+        "ĠSorted",
+        "Dict",
+        "Ġvide",
+        "Ġ?"
+      ],
+      "Runtime complexity: `O(log(n))` -- approximate.": [
+        "Runtime",
+        "Ġcomplexity",
+        ":",
+        "Ġ`",
+        "O",
+        "(log",
+        "(n",
+        "))",
+        "`",
+        "Ġ--",
+        "Ġapproximate",
+        "."
+      ],
+      "    for v in flux:\n        sl.add(v)": [
+        "ĠĠĠ",
+        "Ġfor",
+        "Ġv",
+        "Ġin",
+        "Ġflux",
+        ":Ċ",
+        "ĠĠĠĠĠĠĠ",
+        "Ġsl",
+        ".add",
+        "(v",
+        ")"
+      ]
+    },
+    "smollm2": {
+      "sl.bisect_key_left(value)": [
+        "sl",
+        ".",
+        "bis",
+        "ect",
+        "_",
+        "key",
+        "_",
+        "left",
+        "(",
+        "value",
+        ")"
+      ],
+      "SortedKeyList": [
+        "S",
+        "orted",
+        "Key",
+        "List"
+      ],
+      "irange(minimum=None, maximum=None, inclusive=(True, True), reverse=False)": [
+        "ir",
+        "ange",
+        "(",
+        "minimum",
+        "=",
+        "None",
+        ",",
+        "Ġmaximum",
+        "=",
+        "None",
+        ",",
+        "Ġinclusive",
+        "=(",
+        "True",
+        ",",
+        "ĠTrue",
+        "),",
+        "Ġreverse",
+        "=",
+        "False",
+        ")"
+      ],
+      "Quelle exception est levée par popitem() sur un SortedDict vide ?": [
+        "Q",
+        "uel",
+        "le",
+        "Ġexception",
+        "Ġest",
+        "Ġlev",
+        "Ã©e",
+        "Ġpar",
+        "Ġpop",
+        "item",
+        "()",
+        "Ġsur",
+        "Ġun",
+        "ĠS",
+        "orted",
+        "Dict",
+        "Ġvide",
+        "Ġ?"
+      ],
+      "Runtime complexity: `O(log(n))` -- approximate.": [
+        "Runtime",
+        "Ġcomplexity",
+        ":",
+        "Ġ`",
+        "O",
+        "(",
+        "log",
+        "(",
+        "n",
+        "))",
+        "`",
+        "Ġ--",
+        "Ġapproximate",
+        "."
+      ],
+      "    for v in flux:\n        sl.add(v)": [
+        "ĠĠĠ",
+        "Ġfor",
+        "Ġv",
+        "Ġin",
+        "Ġflux",
+        ":",
+        "ĊĠĠĠĠĠĠĠ",
+        "Ġsl",
+        ".",
+        "add",
+        "(",
+        "v",
+        ")"
+      ]
+    }
+  },
+  "prompt_rag": {
+    "qwen3": {
+      "k": 5,
+      "nb_prompts": 20,
+      "tokens_median": 1069.0,
+      "tokens_max": 1513,
+      "contexte_modele": 40960,
+      "part_contexte_median": 0.0261,
+      "part_num_ctx_ollama_median": 0.261
+    },
+    "smollm2": {
+      "k": 5,
+      "nb_prompts": 20,
+      "tokens_median": 1200.0,
+      "tokens_max": 1679,
+      "contexte_modele": 8192,
+      "part_contexte_median": 0.1465,
+      "part_num_ctx_ollama_median": null
+    }
+  }
+}
