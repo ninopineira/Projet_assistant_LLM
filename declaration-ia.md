@@ -10,6 +10,7 @@ Une déclaration complète n'est jamais pénalisée. Une déclaration absente ou
 | Claude Code (Claude Opus 5.5) | les 20 questions de B (QB01 à QB20), vérifiées en exécutant `sortedcontainers` 2.4.0 et en contrôlant que chaque preuve existe dans le corpus | `data/questions.jsonl` (`origine: ia_relue`) | à compléter : relecture de B, puis vérification de A |
 | Claude Code (Claude Opus 5.5) | énoncés, solutions de référence et tests `assert` des 7 tâches de B, script qui rejoue les tests (ils passent sur la référence et échouent sur une solution vide) | `data/taches.jsonl` (TB01 à TB07), `data/solutions/`, `scripts/verifier_solutions.py` | à compléter |
 | Claude Code (Claude Opus 5.5) | premier jet de l'entrée du 8 décembre du journal, hypothèse comprise | `journal-decisions.md` | à compléter |
+| Claude Code (Claude Opus 5.5) | code de A : tokenisation Qwen3 / SmolLM2, recherche (2 découpages, BM25, e5-small, RRF), bac à sable, script de décodage par température, contrôle automatique des questions ; lignes du README correspondantes | `src/verifdoc/` (`corpus.py`, `tokenisation.py`, `rag.py`, `bac_a_sable.py`), `scripts/decodage.py`, `scripts/verifier_questions.py`, `README.md` | à compléter (A) : relecture du code, relance des mesures. Questions QA, tests des tâches TA et hypothèses non écrits par l'IA |
 
 ## Questions et tâches proposées par une IA
 Nombre de questions `origine: ia_relue` : 20 (QB01 à QB20, toutes celles de B) / .. (25 % au maximum dans le sujet).
