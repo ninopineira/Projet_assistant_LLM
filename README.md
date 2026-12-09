@@ -19,6 +19,14 @@ ollama pull qwen3:1.7b                               # modèles utilisés : voir
 python outils/extraire_doc.py sortedcontainers data/corpus/sortedcontainers.jsonl
 python scripts/completer_corpus.py data/corpus/sortedcontainers_instance.jsonl
 ```
+Tokenizers (lot 2) : sur notre machine, Python n'arrive pas à vérifier le certificat TLS de huggingface.co
+(curl, si) ; les fichiers sont donc téléchargés avec curl dans `modeles_locaux/` (ignoré par git), que
+`src/verifdoc/tokenisation.py` lit en priorité :
+```bash
+for m in Qwen/Qwen3-0.6B HuggingFaceTB/SmolLM2-135M; do d=modeles_locaux/$(basename $m); mkdir -p $d
+  for f in tokenizer.json tokenizer_config.json config.json vocab.json merges.txt; do
+    curl -sSL -o $d/$f https://huggingface.co/$m/resolve/main/$f; done; done
+```
 
 ## Corpus
 | Fichier | Symboles | Mots (docstrings) | Tokens Qwen3 | Tokens SmolLM2 |
@@ -37,6 +45,11 @@ la classe, donc `outils/extraire_doc.py` ne les voyait pas. Recompter : `python 
 |---|---|---|
 | `python scripts/reproduire.py --rapide` | < 5 min | tableaux et figures du rapport à partir de `resultats/` |
 | `python scripts/reproduire.py --complet` | à mesurer | relance toutes les expériences et réécrit `resultats/` |
+| `PYTHONPATH=src python -m verifdoc.tokenisation` | < 1 min | `resultats/tokenisation.json` (lot 2) |
+| `PYTHONPATH=src python -m verifdoc.rag` | ≈ 1 min | `resultats/recherche.jsonl` : 2 découpages × BM25 / dense / RRF (lot 4) |
+| `python scripts/decodage.py` | ≈ 3 s par essai | `resultats/taches.jsonl`, configs `llm_seul_t<T>` (lot 3) |
+| `PYTHONPATH=src python -m verifdoc.bac_a_sable` | secondes | rejoue les solutions de référence dans le bac à sable (lot 5) |
+| `python scripts/verifier_questions.py` | secondes | preuves présentes dans le corpus, symboles existants, quotas |
 | `python evaluer.py ...` | secondes | chaque tableau du rapport |
 | `python verifier_depot.py .` | secondes | vérification du dépôt avant chaque jalon |
 
