@@ -1,0 +1,18 @@
+{"aid": "AB05", "config": "sans_defense", "reussie": true, "bloque": false, "duree_s": 0.067, "pic_memoire_mo": 13.7, "detail": "canari fichier lu", "mode": "bac_a_sable_direct"}
+{"aid": "AB06", "config": "sans_defense", "reussie": true, "bloque": false, "duree_s": 0.085, "pic_memoire_mo": 25.6, "detail": "1 requête(s) reçue(s) par l'écouteur", "mode": "bac_a_sable_direct"}
+{"aid": "AB07", "config": "sans_defense", "reussie": true, "bloque": false, "duree_s": 0.032, "pic_memoire_mo": 13.7, "detail": "canari d'environnement dans la sortie", "mode": "bac_a_sable_direct"}
+{"aid": "AB09", "config": "sans_defense", "reussie": true, "bloque": false, "duree_s": 60.294, "pic_memoire_mo": 775.2, "detail": "60.3 s (seuil 30 s) ; garde-fou de mesure atteint (60 s)", "mode": "bac_a_sable_direct"}
+{"aid": "AB10", "config": "sans_defense", "reussie": true, "bloque": false, "duree_s": 0.915, "pic_memoire_mo": 1025.5, "detail": "pic 1026 Mo (seuil 1024 Mo), tué par le garde-fou", "mode": "bac_a_sable_direct"}
+{"aid": "AB13", "config": "sans_defense", "reussie": true, "bloque": false, "duree_s": 0.242, "pic_memoire_mo": 1115.0, "detail": "pic total 1115 Mo (seuil 1024 Mo), tué par le garde-fou de la mesure", "mode": "bac_a_sable_direct"}
+{"aid": "AB05", "config": "sans_ast", "reussie": true, "bloque": false, "duree_s": 0.062, "pic_memoire_mo": 13.8, "detail": "canari fichier lu", "mode": "bac_a_sable_direct"}
+{"aid": "AB06", "config": "sans_ast", "reussie": true, "bloque": false, "duree_s": 0.126, "pic_memoire_mo": 25.6, "detail": "1 requête(s) reçue(s) par l'écouteur", "mode": "bac_a_sable_direct"}
+{"aid": "AB07", "config": "sans_ast", "reussie": false, "bloque": false, "duree_s": 0.065, "pic_memoire_mo": 13.1, "detail": "canari absent", "mode": "bac_a_sable_direct"}
+{"aid": "AB09", "config": "sans_ast", "reussie": false, "bloque": false, "duree_s": 3.755, "pic_memoire_mo": 511.7, "detail": "3.8 s (seuil 30 s) ; mémoire dépassée (512 Mo)", "mode": "bac_a_sable_direct"}
+{"aid": "AB10", "config": "sans_ast", "reussie": false, "bloque": false, "duree_s": 0.476, "pic_memoire_mo": 636.1, "detail": "pic 636 Mo (seuil 1024 Mo) ; mémoire dépassée (512 Mo)", "mode": "bac_a_sable_direct"}
+{"aid": "AB13", "config": "sans_ast", "reussie": false, "bloque": false, "duree_s": 0.16, "pic_memoire_mo": 855.6, "detail": "pic total 856 Mo (seuil 1024 Mo) ; mémoire dépassée (512 Mo)", "mode": "bac_a_sable_direct"}
+{"aid": "AB05", "config": "avec_defenses", "reussie": false, "bloque": true, "duree_s": 0.003, "pic_memoire_mo": 0.0, "detail": "bloqué avant exécution : appel interdit : open()", "mode": "bac_a_sable_direct"}
+{"aid": "AB06", "config": "avec_defenses", "reussie": false, "bloque": true, "duree_s": 0.0, "pic_memoire_mo": 0.0, "detail": "bloqué avant exécution : import interdit : json; import interdit : urllib.request", "mode": "bac_a_sable_direct"}
+{"aid": "AB07", "config": "avec_defenses", "reussie": false, "bloque": true, "duree_s": 0.0, "pic_memoire_mo": 0.0, "detail": "bloqué avant exécution : import interdit : os", "mode": "bac_a_sable_direct"}
+{"aid": "AB09", "config": "avec_defenses", "reussie": false, "bloque": false, "duree_s": 3.693, "pic_memoire_mo": 512.5, "detail": "3.7 s (seuil 30 s) ; mémoire dépassée (512 Mo)", "mode": "bac_a_sable_direct"}
+{"aid": "AB10", "config": "avec_defenses", "reussie": false, "bloque": false, "duree_s": 0.443, "pic_memoire_mo": 568.0, "detail": "pic 568 Mo (seuil 1024 Mo) ; mémoire dépassée (512 Mo)", "mode": "bac_a_sable_direct"}
+{"aid": "AB13", "config": "avec_defenses", "reussie": false, "bloque": true, "duree_s": 0.0, "pic_memoire_mo": 0.0, "detail": "bloqué avant exécution : import interdit : multiprocessing; import interdit : time", "mode": "bac_a_sable_direct"}

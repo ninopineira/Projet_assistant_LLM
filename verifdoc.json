@@ -29,6 +29,14 @@
       "ouverture": "poids ouverts"
     },
     {
+      "role": "generation (comparaison de quantification)",
+      "nom": "qwen3:1.7b-q8_0",
+      "source": "Ollama",
+      "quantification": "Q8_0",
+      "licence": "Apache-2.0",
+      "ouverture": "poids ouverts"
+    },
+    {
       "role": "encodeur",
       "nom": "intfloat/multilingual-e5-small",
       "source": "Hugging Face",

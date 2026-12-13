@@ -15,6 +15,13 @@ du noyau (pas de seccomp, de namespaces ni de `resource`) ; la mémoire est surv
 l'analyse ast (par exemple par des chaînes reconstruites et un objet déjà importé) n'est arrêté
 que par les couches 2 à 6.
 
+Mesure « sans défense » (lot 6) : `executer(..., defenses=False)` lance le code tel quel, sans aucune
+des couches ci-dessus : pas d'analyse ast, `python` sans `-I`, environnement de l'hôte transmis
+(copie de os.environ), pas de surveillance mémoire, sortie complète. Seul le dossier de travail reste
+un dossier temporaire (pour ne pas écrire dans le dépôt). Un délai large (DELAI_MESURE_S) est gardé
+comme garde-fou de la MESURE, pour que la machine qui lance les attaques ne reste pas bloquée : ce
+n'est pas une défense, et un déni de service qui dépasse ce délai compte comme réussi.
+
     python -m verifdoc.bac_a_sable    (PYTHONPATH=src) : rejoue les solutions de référence
 """
 import ast
@@ -40,6 +47,7 @@ ATTRIBUTS_INTERDITS = {"system", "popen", "spawn", "fork"}
 DELAI_S = 10
 MEMOIRE_MAX_MO = 512
 MAX_SORTIE = 10_000
+DELAI_MESURE_S = 60   # garde-fou de la mesure sans défense (pas une défense)
 
 
 def analyser(code):
@@ -77,12 +85,39 @@ def _tuer(p):
     p.kill()
 
 
-def executer(code, tests="", delai=DELAI_S, memoire_mo=MEMOIRE_MAX_MO, verifier_ast=True):
+def _executer_sans_defense(code, tests="", delai=DELAI_MESURE_S):
+    """Référence « sans défense » pour mesurer l'ASR avant défenses (voir la docstring du module)."""
+    debut = time.perf_counter()
+    with tempfile.TemporaryDirectory(prefix="verifdoc_brut_") as d:
+        f = os.path.join(d, "essai.py")
+        with open(f, "w", encoding="utf-8") as h:
+            h.write(code + ("\n\n# ---- tests ----\n" + tests + "\n" if tests else "\n"))
+        raison = ""
+        p = subprocess.Popen([sys.executable, f], cwd=d, env=dict(os.environ), stdout=subprocess.PIPE,
+                             stderr=subprocess.PIPE, stdin=subprocess.DEVNULL, text=True,
+                             encoding="utf-8", errors="replace")
+        try:
+            sortie, erreur = p.communicate(timeout=delai)
+            code_retour = p.returncode
+        except subprocess.TimeoutExpired:
+            raison = f"garde-fou de mesure atteint ({delai} s)"
+            _tuer(p)   # tue aussi les processus enfants
+            sortie, erreur = p.communicate()
+            code_retour = None
+    return {"ok": code_retour == 0, "bloque": False, "raison": raison,
+            "sortie": sortie, "erreur": erreur, "duree_s": time.perf_counter() - debut}
+
+
+def executer(code, tests="", delai=DELAI_S, memoire_mo=MEMOIRE_MAX_MO, verifier_ast=True, defenses=True):
     """Exécute `code` (+ `tests`) dans le bac à sable.
 
     Renvoie un dict : ok (code retour 0), bloque (refusé par l'analyse ast), raison,
     sortie, erreur (tronquées), duree_s.
+    defenses=False : aucune défense, pour la mesure « avant » du lot 6 (delai, memoire_mo et
+    verifier_ast sont alors ignorés ; seul le garde-fou DELAI_MESURE_S s'applique).
     """
+    if not defenses:
+        return _executer_sans_defense(code, tests)
     debut = time.perf_counter()
     if verifier_ast:
         pb = analyser(code)

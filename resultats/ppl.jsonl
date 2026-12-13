@@ -1,0 +1,3 @@
+{"modele": "SmolLM2-135M", "categorie": "docstrings", "nb_tokens": 14813, "somme_logprob": -13967.066772460938, "tokens_texte": 14814, "fenetre": 1024, "pas": 512, "sortedcontainers": null}
+{"modele": "SmolLM2-135M", "categorie": "code", "nb_tokens": 14346, "somme_logprob": -14044.279552459717, "tokens_texte": 14347, "fenetre": 1024, "pas": 512, "sortedcontainers": "2.4.0"}
+{"modele": "SmolLM2-135M", "categorie": "francais", "nb_tokens": 22025, "somme_logprob": -54292.19472885132, "tokens_texte": 22026, "fenetre": 1024, "pas": 512, "sortedcontainers": null}
