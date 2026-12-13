@@ -22,7 +22,9 @@ Une déclaration complète n'est jamais pénalisée. Une déclaration absente ou
 | Claude Code (Claude Opus 5.5) | script `scripts/quantif.py` (qwen3:1.7b Q4_K_M contre Q8_0 : essais à température 0 avec le prompt et le bac à sable de `decodage.py`, débit en tokens/s, latence, mémoire lue dans Ollama, pass@1) et entrée Q8_0 de `verifdoc.json`, écrits à la demande de B | `scripts/quantif.py`, `verifdoc.json`, `resultats/quantif.jsonl`, `resultats/taches.jsonl` (configs `quantif_*`) | testé avec un faux client Ollama (format, reprise, lecture par `evaluer.py taches`) ; calcul à la main de la mémoire fait par B ; à compléter après les mesures |
 
 ## Questions et tâches proposées par une IA
-Nombre de questions `origine: ia_relue` : 5 côté B (QB01 à QB05) / .. au total (25 % au maximum dans le sujet).
+Nombre de questions `origine: ia_relue` : 19 / 41, soit 46 % ; le plafond de 25 % du sujet est dépassé, nous le signalons :
+- B (5) : QB01 à QB05 ;
+- A (14) : QA01 à QA06, QA08, QA09, QA13, QA16 à QA20, proposées par Claude Code et relues par A ; les 7 autres questions de A (QA07, QA10 à QA12, QA14, QA15, QA21) ont été écrites par A.
 Ces 5 questions ont été proposées par Claude Code. Les 15 autres questions de B (QB06 à QB20) ont été écrites par B ; Claude Code les a seulement mises au format et a vérifié les preuves.
 Les tests `assert` des 7 tâches de B (TB01 à TB07) ont été rédigés avec Claude Code.
 Comment elles ont été relues : les 5 questions gardées ont été relues par B et leurs réponses relancées avec `sortedcontainers` 2.4.0 ; QB06 à QB20 ont été écrites par B.
