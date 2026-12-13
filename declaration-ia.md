@@ -26,6 +26,7 @@ Comment elles ont été relues : les 5 questions gardées ont été relues par B
 
 ## Rédaction du rapport
 Quelles parties ont été reformulées par une IA ? (les analyses, hypothèses et recommandations doivent venir de vous)
+Analyse des paires vrai / inventé (document « VerifDoc – Analyse des paires vrai/faux ») : hypothèses, lecture des résultats et conclusions écrites par B ; mise en forme, tableaux et figure produits avec Claude Docs (Claude). Les hypothèses par paire ont été écrites après la publication des scores globaux (16/20, 11/20) et avant le détail par paire.
 
 ## Un exemple où l'IA s'est trompée
 Décrivez précisément un cas où une IA vous a proposé quelque chose de faux (API inventée, chiffre faux, mauvais
