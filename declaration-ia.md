@@ -7,15 +7,18 @@ Une déclaration complète n'est jamais pénalisée. Une déclaration absente ou
 | Claude Code (Claude Opus 5.5) | rédaction d'un premier jet du plan à partir de nos choix (binôme, bibliothèque), mise en page LaTeX, essais des fonctions de `sortedcontainers` | `plan/livrable-1-plan.md`, `plan/livrable-1-plan.tex` | à compléter : relecture des hypothèses, de la répartition et des estimations de mémoire |
 | Claude Code (Claude Opus 5.5) | mise en place du dépôt à partir des modèles du kit | `README.md`, `verifdoc.json`, `.gitignore`, `LICENSE`, `requirements.txt`, `data/SOURCES.md`, fiches à la racine | à compléter |
 | Claude Code (Claude Opus 5.5) | script de complément du corpus et de comptage, section Corpus du README, ligne de `data/SOURCES.md` | `scripts/completer_corpus.py`, `scripts/taille_corpus.py`, `data/corpus/sortedcontainers_instance.jsonl`, `README.md`, `data/SOURCES.md` | à compléter |
-| Claude Code (Claude Opus 5.5) | aide de rédaction pour les 20 questions de B
+| Claude Code (Claude Opus 5.5) | premier jet de 20 questions de B ; 5 conservées (QB01 à QB05 après renumérotation), les 15 autres retirées. Mise au format JSONL des 15 questions écrites par B (QB06 à QB20) et vérification de leurs preuves dans le corpus | `data/questions.jsonl` | les 5 questions IA relues par B ; QB06 à QB20 écrites par B, réponses testées avec `sortedcontainers` 2.4.0 ; vérification par A à faire |
 | Claude Code (Claude Opus 5.5) | énoncés, solutions de référence et tests `assert` des 7 tâches de B, script qui rejoue les tests (ils passent sur la référence et échouent sur une solution vide) | `data/taches.jsonl` (TB01 à TB07), `data/solutions/`, `scripts/verifier_solutions.py` | à compléter |
 | Claude Code (Claude Opus 5.5) | premier jet de l'entrée du 8 décembre du journal, hypothèse comprise | `journal-decisions.md` | à compléter |
 | Claude Code (Claude Opus 5.5) | code de A : tokenisation Qwen3 / SmolLM2, recherche (2 découpages, BM25, e5-small, RRF), bac à sable, script de décodage par température, contrôle automatique des questions ; lignes du README correspondantes | `src/verifdoc/` (`corpus.py`, `tokenisation.py`, `rag.py`, `bac_a_sable.py`), `scripts/decodage.py`, `scripts/verifier_questions.py`, `README.md` | à compléter (A) : relecture du code, relance des mesures. Questions QA, tests des tâches TA et hypothèses non écrits par l'IA |
-| <outil utilisé> ; Claude Code (Claude Opus 5.5) | aide à l'écriture du script de validation des tâches et des mutants ; Claude Code : correction du corpus par défaut et de la règle sur le nombre d'assert | `valider_taches.py`, `data/mutants/` | script relu et lancé (25/29 mutants tués au départ) ; les assert ajoutés pour tuer les mutants survivants sont écrits par B |
+| Claude Code (Claude Opus 5.5) | aide à l'écriture du script de validation des tâches et des mutants, correction du corpus par défaut et de la règle sur le nombre d'assert | `valider_taches.py`, `data/mutants/` | script relu et lancé (25/29 mutants tués au départ) ; les assert ajoutés pour tuer les mutants survivants sont écrits par B |
 | Claude Code (Claude Opus 5.5) | correction des solutions de référence TB01 (cas bas > haut) et TB07 (valeurs non numériques) et de l'énoncé de TB07, après des assert de B qui les faisaient échouer | `data/solutions/TB01.py`, `data/solutions/TB07.py`, `data/taches.jsonl` (énoncé de TB07) | à compléter |
 
 ## Questions et tâches proposées par une IA
-Les tests `assert` de ses 7 tâches (TB01 à TB07) ont été rédigés avec Claude Code.
+Nombre de questions `origine: ia_relue` : 5 côté B (QB01 à QB05) / .. au total (25 % au maximum dans le sujet).
+Ces 5 questions ont été proposées par Claude Code. Les 15 autres questions de B (QB06 à QB20) ont été écrites par B ; Claude Code les a seulement mises au format et a vérifié les preuves.
+Les tests `assert` des 7 tâches de B (TB01 à TB07) ont été rédigés avec Claude Code.
+Comment elles ont été relues : les 5 questions gardées ont été relues par B et leurs réponses relancées avec `sortedcontainers` 2.4.0 ; QB06 à QB20 ont été écrites par B.
 
 ## Rédaction du rapport
 Quelles parties ont été reformulées par une IA ? (les analyses, hypothèses et recommandations doivent venir de vous)

@@ -38,3 +38,17 @@ Modèle d'entrée :
   (il fait `getattr` sur la classe), comme pour `SortedSet.bisect_left`. Une réponse juste qui cite
   `SortedDict.irange` sera donc comptée comme symbole inventé dans `evaluer.py generation` : à signaler dans le
   rapport, ou à éviter en écrivant `sd.irange` dans les réponses attendues.
+
+## 2026-12-13 · B · Questions de B refaites pour respecter la part maximale de questions IA
+- **Contexte** : les 20 questions de B (QB01 à QB20, commit `ecefd5d` du 8 décembre) avaient été proposées par
+  Claude Code, soit 100 % de questions d'origine IA alors que le sujet en autorise 25 % au maximum.
+- **Décision** : je garde 5 questions proposées par l'IA (anciennes QB02, QB04, QB06, QB09, QB18), marquées
+  `ia_relue` après relecture, et j'écris moi-même 15 nouvelles questions sur des méthodes que les questions
+  gardées ne couvraient pas. Les 15 autres questions IA sont retirées. La déclaration IA est mise à jour en
+  conséquence. Pour simplifier, les 20 questions sont renumérotées de QB01 à QB20 : QB01 à QB05 = les 5 questions
+  `ia_relue` (anciennes QB02 → QB01, QB04 → QB02, QB06 → QB03, QB09 → QB04, QB18 → QB05), QB06 à QB20 = mes 15
+  questions `humain` (numérotées QB21 à QB35 avant la renumérotation). Les identifiants QB01 à QB20 des commits
+  antérieurs et de l'entrée du 8 décembre désignent donc l'ancien jeu de questions.
+- **Ce qui nous a surpris** : un commit du 13 décembre au matin (`a7e60b4`, « reformulation de QB01 à QB20 »)
+  avait passé le champ `origine` de ces questions à `humain` alors qu'elles venaient de l'IA. C'était une erreur ;
+  ce changement l'annule.
