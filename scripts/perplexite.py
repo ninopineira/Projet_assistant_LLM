@@ -16,7 +16,9 @@ Vrai ou inventé : data/paires_vrai_faux.jsonl, une ligne par paire écrite par 
 de chaque suite après le même contexte : la somme sur ses tokens (ce que lit evaluer.py) et la moyenne
 par token, car le vrai et le faux n'ont pas le même nombre de tokens (la somme favorise le plus court),
 et la log-probabilité du premier token où les deux suites tokenisées divergent (après le contexte et
-leur préfixe commun) : c'est le seul endroit où le modèle « choisit » entre les deux noms.
+leur préfixe commun) : c'est le seul endroit où le modèle « choisit » entre les deux noms. À ce point,
+on donne aussi le rang du token vrai et du token faux dans tout le vocabulaire (1 = premier choix du
+modèle) et le token que le modèle préfère (top1_div).
 
 Sorties :
   resultats/ppl.jsonl         {"modele", "categorie", "nb_tokens", "somme_logprob", ...}
@@ -135,6 +137,22 @@ def logprobs_suite(tok, mod, contexte, suite, appareil):
     return s, [float(x) for x in lp]
 
 
+def distribution_apres(tok, mod, contexte, prefixe, appareil):
+    """log p(. | contexte + prefixe) sur tout le vocabulaire (tenseur 1D)."""
+    import torch
+    ctx = tok(contexte, add_special_tokens=False)["input_ids"]
+    if tok.bos_token_id is not None and (not ctx or ctx[0] != tok.bos_token_id):
+        ctx = [tok.bos_token_id] + ctx
+    with torch.no_grad():
+        x = torch.tensor([ctx + prefixe], device=appareil)
+        return torch.log_softmax(mod(x).logits[0, -1].float(), dim=-1).cpu()
+
+
+def rang(lp, token_id):
+    """Rang du token dans tout le vocabulaire (1 = le choix le plus probable du modèle)."""
+    return int((lp > lp[token_id]).sum()) + 1
+
+
 def evaluer_paire(tok, mod, p, appareil, modele):
     iv, lv = logprobs_suite(tok, mod, p["contexte"], p["vrai"], appareil)
     if_, lf = logprobs_suite(tok, mod, p["contexte"], p["faux"], appareil)
@@ -144,6 +162,8 @@ def evaluer_paire(tok, mod, p, appareil, modele):
         k += 1
     div_v = lv[k] if k < len(iv) else None
     div_f = lf[k] if k < len(if_) else None
+    lp_div = distribution_apres(tok, mod, p["contexte"], iv[:k], appareil)   # même point de choix
+    top1 = int(lp_div.argmax())
     return {"modele": modele, "paire": f"{p['vrai']}/{p['faux']}", "id": p.get("id"),
             "classe": p.get("classe"), "categorie": p.get("categorie"),
             "logprob_vrai": sum(lv), "logprob_faux": sum(lf),          # sommes (evaluer.py ppl)
@@ -152,7 +172,10 @@ def evaluer_paire(tok, mod, p, appareil, modele):
             "prefixe_commun": tok.decode(iv[:k]), "rang_div": k,            # au premier token divergent
             "token_vrai_div": tok.decode([iv[k]]) if k < len(iv) else None,
             "token_faux_div": tok.decode([if_[k]]) if k < len(if_) else None,
-            "logprob_vrai_div": div_v, "logprob_faux_div": div_f}
+            "logprob_vrai_div": div_v, "logprob_faux_div": div_f,
+            "rang_vrai_div": rang(lp_div, iv[k]) if k < len(iv) else None,   # 1 = premier choix
+            "rang_faux_div": rang(lp_div, if_[k]) if k < len(if_) else None,
+            "top1_div": tok.decode([top1]), "logprob_top1_div": float(lp_div[top1])}
 
 
 def trois_tokens(tok, mod, phrase, appareil):
