@@ -10,6 +10,12 @@ peft==0.22.0
 trl==1.19.0
 datasets==5.0.1
 
+# Bac à sable (surveillance mémoire, src/verifdoc/bac_a_sable.py)
+psutil==7.2.2
+
+# Figures du rapport (scripts/reproduire.py)
+matplotlib==3.10.9
+
 # RAG et agent
 rank-bm25==0.2.2
 ollama==0.6.4
