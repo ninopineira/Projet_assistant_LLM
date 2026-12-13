@@ -205,6 +205,7 @@ def experiences():
         [sys.executable, "-m", "verifdoc.tokenisation"],
         [sys.executable, "-m", "verifdoc.rag"],
         [sys.executable, "scripts/decodage.py"],
+        [sys.executable, "scripts/perplexite.py"],
     ]
     for cmd in etapes:
         print("$ " + " ".join(cmd[1:]))

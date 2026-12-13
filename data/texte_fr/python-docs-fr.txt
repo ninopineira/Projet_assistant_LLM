@@ -1,0 +1,509 @@
+Python est un langage de programmation interprété, interactif et orienté objet. Il intègre des modules, des exceptions, un typage dynamique, des types de données dynamiques de très haut niveau et des classes. Il gère de multiples paradigmes de programmation au-delà de la programmation orientée objet, tels que la programmation procédurale et fonctionnelle. Python combine une puissance remarquable avec une syntaxe très claire. Il possède des interfaces avec de nombreux appels système et bibliothèques, ainsi qu'avec divers systèmes d'interfaces graphiques, et il peut être étendu avec du C ou du C++. Il est également utilisable comme langage d'extension pour les applications qui nécessitent une interface de programmation. Enfin, Python est portable : il fonctionne sur de nombreuses variantes d'Unix, y compris Linux et macOS, et sur Windows.
+
+Pour en savoir plus, commencez par tutorial-index. Le « Guide des Débutants pour Python » renvoie vers d'autres tutoriels et ressources d'initiation pour apprendre Python.
+
+Qu'est ce que la Python Software Foundation ?
+
+La Python Software Foundation (PSF) est une organisation indépendante à but non lucratif qui détient les droits d'auteur sur les versions Python 2.1 et plus récentes. La mission de la PSF est de faire progresser les technologies ouvertes (open source) relatives au langage de programmation Python et de promouvoir son utilisation. Le page d'accueil de la PSF se trouve à l'adresse suivante : https://www.python.org/psf/.
+
+Si vous utilisez Python et que vous le trouvez utile, merci de contribuer par le biais de la page de donation de la PSF.
+
+Existe-t-il des restrictions liées à la propriété intellectuelle quant à l'utilisation de Python ?
+
+Vous pouvez faire ce que vous souhaitez avec la source, tant que vous respecterez la licence d'utilisation et que vous l'afficherez dans toute documentation que vous produirez au sujet de Python. Si vous respectez ces règles, vous pouvez utiliser Python dans un cadre commercial, vendre le code source ou la forme binaire (modifiée ou non), ou vendre des produits qui incorporent Python sous une forme quelconque. Bien entendu, nous souhaiterions avoir connaissance de tous les projets commerciaux utilisant Python.
+
+Voir la page de licence d'utilisation de la PSF pour trouver davantage d'informations et un lien vers la version intégrale de la licence d'utilisation.
+
+Le logo de Python est une marque déposée, et dans certains cas une autorisation est nécessaire pour l'utiliser. Consultez la politique d'utilisation de la marque pour plus d'informations.
+
+Voici un très bref résumé de comment tout a commencé, écrit par Guido van Rossum (puis traduit en français) :
+
+J'avais une expérience complète avec la mise en œuvre du langage interprété ABC au sein du CWI, et en travaillant dans ce groupe j'ai appris beaucoup à propos de la conception de langage. C'est l'origine de nombreuses fonctionnalités de Python, notamment l'utilisation de l'indentation pour le groupement et l'inclusion de types de très haut niveau (bien que dans les détails ils soient tous différents dans Python).
+
+J'avais un certain nombre de différends avec le langage ABC, mais j'aimais aussi beaucoup de ses fonctionnalités. Il était impossible d'étendre le langage ABC (ou ses implémentations) pour remédier à mes réclamations -- en vérité le manque d'extensibilité était l'un des plus gros problème. J'avais un peu d'expérience avec l'utilisation de Modula-2+ et j'en ai parlé avec les concepteurs de Modula-3 et j'ai lu le rapport sur Modula-3. Modula-3 est à l'origine de la syntaxe et de la sémantique utilisée pour les exceptions, et quelques autres fonctionnalités en Python.
+
+Je travaillais sur un groupe de systèmes d'exploitation distribués Amoeba au CWI. Nous avions besoin d'un meilleur moyen pour gérer l'administration système qu'écrire un programme en C ou en script Bourne shell, puisque l'Amoeba avait sa propre interface d'appels système qui n'était pas facilement accessible depuis les scripts Bourne shell. Mon expérience avec le traitement des erreurs dans l'Amoeba m'a vraiment fait prendre conscience de l'importance des exceptions en tant que fonctionnalité d'un langage de programmation.
+
+Il m'est venu à l'esprit qu'un langage de script avec une syntaxe comme ABC mais avec un accès aux appels systèmes d'Amoeba remplirait les besoins. J'ai réalisé que ce serait idiot d'écrire un langage spécifique à Amoeba, donc j'ai décidé que j'avais besoin d'un langage qui serait généralement extensible.
+
+Pendant les vacances de Noël 1989, j'avais beaucoup de temps à disposition, donc j'ai décidé de faire un essai. Durant l'année suivante, j'ai encore beaucoup travaillé dessus sur mon propre temps. Python a été utilisé dans le projet Amoeba avec un succès croissant, et les retours de mes collègues m'ont permis d'ajouter beaucoup des premières améliorations.
+
+En Février 1991, juste après un peu plus d'un an de développement, j'ai décidé de le poster sur USENET. Le reste se trouve dans le fichier « Misc/HISTORY ».
+
+Python est un langage de programmation haut niveau généraliste qui peut être utilisé pour pallier à différents problèmes.
+
+Le langage vient avec une bibliothèque standard importante qui couvre des domaines tels que le traitement des chaînes de caractères (expressions régulières, Unicode, calcul de différences entre les fichiers), les protocoles internet (HTTP, FTP, SMTP, XML-RPC, POP, IMAP, script CGI), ingénierie logicielle (tests unitaires, enregistrement, analyse de code Python), et interfaces pour systèmes d'exploitation (appels système, système de fichiers, connecteurs TCP/IP). Regardez la table des matières library-index pour avoir une idée de ce qui est disponible. Une grande variété de greffons tiers existent aussi. Consultez le sommaire des paquets Python pour trouver les paquets qui pourraient vous intéresser.
+
+Comment fonctionne le numérotage des versions de Python ?
+
+Toutes les sorties ne concernent pas la correction de bogues. A l'approche de la sortie d'une nouvelle version majeure, une série de versions de développement sont créées, dénommées alpha, beta, release candidate. Les alphas sont des versions primaires dans lesquelles les interfaces ne sont pas encore finalisées; ce n'est pas inattendu de voir des changements d'interface entre deux versions alpha. Les betas sont plus stables, préservent les interfaces existantes mais peuvent ajouter de nouveaux modules, les release candidate sont figées, elles ne font aucun changement à l'exception de ceux nécessaires pour corriger des bogues critiques.
+
+Vous pouvez aussi trouver des versions avec un signe « + » en suffixe, par exemple « 2.2+ ». Ces versions sont non distribuées, construites directement depuis le dépôt de développement de CPython. En pratique, après la sortie finale d'une version mineure, la version est augmentée à la prochaine version mineure, qui devient la version a0, c'est-à-dire 2.4a0.
+
+Comment obtenir une copie du code source de Python ?
+
+La dernière version du code source déployée est toujours disponible sur python.org, à https://www.python.org/downloads/. Le code source de la dernière version en développement peut être obtenue à https://github.com/python/cpython/.
+
+Le code source est dans une archive gzippée au format tar, elle contient le code source C complet, la documentation formatée avec Sphinx, les libraires Python, des exemples de programmes, et plusieurs morceaux de code utiles distribuables librement. Le code source sera compilé et prêt à fonctionner immédiatement sur la plupart des plateformes UNIX.
+
+Consultez la section Premiers pas du Guide des Développeurs Python pour plus d'informations sur comment obtenir le code source et le compiler.
+
+La documentation standard pour la version stable actuelle est disponible à https://docs.python.org/3/. Des versions aux formats PDF, texte et HTML sont aussi disponibles à https://docs.python.org/3/download.html.
+
+La documentation est écrite au format reStructuredText et traitée par l'outil de documentation Sphinx. La source du reStructuredText pour la documentation constitue une partie des sources de Python.
+
+Je n'ai jamais programmé avant. Existe-t-il un tutoriel Python ?
+
+Il y a de nombreux tutoriels et livres disponibles. La documentation standard inclut tutorial-index.
+
+Consultez le Guide du Débutant afin de trouver des informations pour les développeurs Python débutants, incluant une liste de tutoriels.
+
+Y a-t-il un forum ou une liste de diffusion dédié à Python ?
+
+Il y a un forum, comp.lang.python et une liste de diffusion, python-list. Le forum et la liste de diffusion sont des passerelles l'un vers l'autre -- si vous pouvez lire les news ce n'est pas inutile de souscrire à la liste de diffusion. comp.lang.python a beaucoup d'activité, il reçoit des centaines de messages chaque jour, et les lecteurs du réseau Usenet sont souvent plus capables de faire face à ce volume.
+
+Les annonces pour les nouvelles versions et événements peuvent êtres trouvées dans comp.lang.python.announce, une liste diminuée peu active qui reçoit environ 5 messages par jour. C'est disponible à liste de diffusion des annonces Python.
+
+Plus d'informations à propos des autres listes de diffusion et forums peuvent être trouvées à https://www.python.org/community/lists/.
+
+Comment obtenir une version bêta test de Python ?
+
+Les versions alpha et bêta sont disponibles depuis https://www.python.org/downloads/. Toutes les versions sont annoncées sur les newsgroups comp.lang.python et comp.lang.python.announce ainsi que sur la page d'accueil de Python à https://www.python.org/; un flux RSS d'actualités y est aussi disponible.
+
+Vous pouvez aussi accéder aux de Python en développement grâce à Git. Voir Le Guide du Développeur Python pour plus de détails.
+
+Comment soumettre un rapport de bogues ou un correctif pour Python ?
+
+Pour signaler un bogue ou soumettre un correctif, utilisez le système de suivi des problèmes à l'adresse https://github.com/python/cpython/issues.
+
+Pour davantage d'informations sur comment Python est développé, consultez le Guide du Développeur Python.
+
+Existe-t-il des articles publiés au sujet de Python auxquels je peux me référer ?
+
+C'est probablement mieux de vous référer à votre livre favori à propos de Python.
+
+Le tout premier article sur Python a été écrit en 1991 et est aujourd'hui assez dépassé.
+
+Guido van Rossum et Jelke de Boer, « Interactively Testing Remote Servers Using the Python Programming Language », CWI Quarterly, Volume 4, Issue 4 (December 1991), Amsterdam, pp 283--303.
+
+Y a-t-il des livres au sujet de Python ?
+
+Oui, il y en a beaucoup, et d'autres sont en cours de publication. Voir le wiki python à https://wiki.python.org/moin/PythonBooks pour avoir une liste.
+
+Vous pouvez aussi chercher chez les revendeurs de livres en ligne avec le terme « Python » et éliminer les références concernant les Monty Python, ou peut-être faire une recherche avec les termes « langage » et « Python ».
+
+Où www.python.org est-il localisé dans le monde ?
+
+L'infrastructure du projet Python est située dans le monde entier et est gérée par l'équipe de l'infrastructure Python. Plus de détails ici.
+
+Quand il a commencé à implémenter Python, Guido van Rossum a aussi lu le script publié par "Monty Python's Flying Circus", une série comique des années 1970 diffusée par la BBC. Van Rossum a pensé qu'il avait besoin d'un nom court, unique, et un peu mystérieux, donc il a décidé de l'appeler le langage Python.
+
+Quel est le niveau de stabilité de Python ?
+
+Très stable. Les versions stables sont sorties environ tous les 6 à 18 mois depuis 1991, et il semble probable que ça continue. À partir de la version 3.9, Python aura une nouvelle version majeure tous les 12 mois (602).
+
+Les développeurs fournissent des versions correctives d'anciennes versions, ainsi la stabilité des versions existantes s'améliore. Les versions correctives, indiquées par le troisième chiffre du numéro de version (ex. 2.5.2, 2.6.2), sont gérées pour la stabilité, seules les corrections pour les problèmes connus sont inclus dans les versions correctives, et il est garanti que les interfaces resteront les mêmes tout au long de la série de versions correctives.
+
+Les dernières versions stables peuvent toujours être trouvées sur la page de téléchargement Python. Il existe deux versions stables de Python : 2.x et 3.x, mais seule la version 3 est recommandée, c'est celle qui est compatible avec les bibliothèques les plus largement utilisées. Bien que Python 2 soit encore utilisé, il n'est désormais plus maintenu.
+
+Il y a probablement des millions d'utilisateurs, bien qu'il soit difficile d'en déterminer le nombre exact.
+
+Python est disponible en téléchargement gratuit, donc il n'y a pas de chiffres de ventes, il est disponible depuis de nombreux sites différents et il est inclus avec de beaucoup de distributions Linux, donc les statistiques de téléchargement ne donnent pas la totalité non plus.
+
+Le forum comp.lang.python est très actif, mais tous les utilisateurs de Python ne laissent pas de messages dessus ou même ne le lisent pas.
+
+Y a-t-il un nombre de projets significatif réalisés en Python ?
+
+Voir https://www.python.org/about/success pour avoir une liste des projets qui utilisent Python. En consultant les comptes-rendus des conférences Python précédentes il s'avère que les contributions proviennent de nombreux organismes et entreprises divers.
+
+Les projets Python les plus connus incluent Mailman mailing list manager et l'application serveur Zope. Plusieurs distributions Linux, notamment Red Hat, qui a écrit tout ou partie de son installateur et de son logiciel d'administration système en Python. Les entreprises qui utilisent Python en interne comprennent Google, Yahoo, et Lucasfilm Ltd.
+
+Quelles sont les nouveautés en développement attendues pour Python ?
+
+Regardez les propositions d'amélioration de Python (« Python Enhancement Proposals », ou PEP) sur https://peps.python.org/. Les PEP sont des documents techniques qui décrivent une nouvelle fonctionnalité qui a été suggérée pour Python, en fournissant une spécification technique concise et logique. Recherchez une PEP intitulée "Python X.Y Release Schedule", où X.Y est la version qui n'a pas encore été publiée.
+
+Le nouveau développement est discuté sur la liste de diffusion python-dev.
+
+Est-il raisonnable de proposer des changements incompatibles dans Python ?
+
+En général, non. Il y a déjà des millions de lignes de code de Python tout autour du monde, donc n'importe quel changement dans le langage qui rend invalide ne serait-ce qu'une très petite fraction du code de programmes existants doit être désapprouvé. Même si vous pouvez fournir un programme de conversion, il y a toujours des problèmes de mise à jour dans toutes les documentations, beaucoup de livres ont été écrits au sujet de Python, et nous ne voulons pas les rendre invalides soudainement.
+
+En fournissant un rythme de mise à jour progressif qui est obligatoire si une fonctionnalité doit être changée.
+
+Existe-t-il un meilleur langage de programmation pour les programmeurs débutants ?
+
+Il reste commun pour les étudiants de commencer avec un langage procédural et à typage statique comme le Pascal, le C, ou un sous-ensemble du C++ ou Java. Les étudiants pourraient être mieux servis en apprenant Python comme premier langage. Python a une syntaxe très simple et cohérente ainsi qu'une vaste libraire standard, plus important encore, utiliser Python dans les cours d'initiation à la programmation permet aux étudiants de se concentrer sur les compétences de programmation les cruciales comme les problèmes de découpage et d'architecture. Avec Python, les étudiants peuvent rapidement aborder des concepts fondamentaux comme les boucles et les procédures. Ils peuvent même probablement travailler avec des objets définis dans leurs premiers cours.
+
+Pour un étudiant qui n'a jamais programmé avant, utiliser un langage à typage statique peut sembler contre-nature. Cela représente une complexité additionnelle que l'étudiant doit maîtriser ce qui ralentit le cours. Les étudiants essaient d'apprendre à penser comme un ordinateur, décomposer les problèmes, établir une architecture propre, et résumer les données. Apprendre à utiliser un langage typé statiquement est important sur le long terme, ce n'est pas nécessairement la meilleure idée pour s'adresser aux étudiants durant leur tout premier cours.
+
+De nombreux autres aspects de Python en font un bon premier langage. Comme Java, Python a une large bibliothèque standard donc les étudiants peuvent être assigner à la programmation de projets très tôt dans leur apprentissage qui fait quelque chose. Les missions ne sont pas restreintes aux quatre fonction standards. En utilisant la bibliothèque standard, les étudiants peuvent ressentir de la satisfaction en travaillant sur des applications réalistes alors qu'ils apprennent les fondamentaux de la programmation. Utiliser la bibliothèque standard apprend aussi aux étudiants la réutilisation de code. Les modules tiers tels que PyGame sont aussi très utiles pour étendre les compétences des étudiants.
+
+L'interpréteur interactif de Python permet aux étudiants de tester les fonctionnalités du langage pendant qu'ils programment. Ils peuvent garder une fenêtre avec l'interpréteur en fonctionnement pendant qu'ils rentrent la source de leur programme dans une autre fenêtre. S'ils ne peuvent pas se souvenir des méthodes pour une liste, ils peuvent faire quelque chose comme ça :
+
+Avec l'interpréteur, la documentation n'est jamais loin des étudiants quand ils travaillent.
+
+Il y a aussi de bons environnements de développement intégrés (EDIs) pour Python. IDLE est un EDI multiplateformes pour Python qui est écrit en Python en utilisant Tkinter. Les utilisateurs d'Emacs seront heureux d'apprendre qu'il y a un très bon mode Python pour Emacs. Tous ces environnements de développement intégrés fournissent la coloration syntaxique, l'auto-indentation, et l'accès à l'interpréteur interactif durant le codage. Consultez le wiki Python pour une liste complète des environnements de développement intégrés.
+
+Si vous voulez discuter de l'usage de Python dans l'éducation, vous devriez intéressé pour rejoindre la liste de diffusion pour l'enseignement.
+
+Lorsqu'on travaille beaucoup sur ordinateur, on finit souvent par vouloir automatiser certaines tâches : par exemple, effectuer une recherche et un remplacement sur un grand nombre de fichiers de texte ; ou renommer et réorganiser des photos d'une manière un peu compliquée. Pour vous, ce peut être créer une petite base de données, une application graphique ou un simple jeu.
+
+Quand on est un développeur professionnel, le besoin peut se faire sentir de travailler avec des bibliothèques C/C++/Java, mais on trouve que le cycle habituel écriture/compilation/test/compilation est trop lourd. Vous écrivez peut-être une suite de tests pour une telle bibliothèque et vous trouvez que l'écriture du code de test est pénible. Ou bien vous avez écrit un logiciel qui a besoin d'être extensible grâce à un langage de script, mais vous ne voulez pas concevoir ni implémenter un nouveau langage pour votre application.
+
+Vous pouvez écrire un script shell Unix ou des fichiers batch Windows pour certaines de ces tâches. Les scripts shell sont appropriés pour déplacer des fichiers et modifier des données textuelles, mais pas pour une application ayant une interface graphique ni pour des jeux. Vous pouvez écrire un programme en C/C++/Java, mais cela peut prendre beaucoup de temps, ne serait-ce que pour avoir une première maquette. Python est plus facile à utiliser et il vous aidera à terminer plus rapidement votre travail, que ce soit sous Windows, macOS ou Unix.
+
+Python reste facile à utiliser, mais c'est un vrai langage de programmation : il offre une bien meilleure structure et prise en charge des grands programmes que les scripts shell ou les fichiers batch. Par ailleurs, Python permet de beaucoup mieux vérifier les erreurs que le langage C et, en tant que langage de très haut niveau, il possède nativement des types de données très évolués tels que les tableaux de taille variable ou les dictionnaires. Grâce à ses types de données plus universels, Python est utilisable pour des domaines beaucoup plus variés que ne peuvent l'être Awk ou même Perl. Pourtant, vous pouvez faire de nombreuses choses au moins aussi facilement en Python que dans ces langages.
+
+Python vous permet de découper votre programme en modules qui peuvent être réutilisés dans d'autres programmes Python. Il est fourni avec une grande variété de modules standards que vous pouvez utiliser comme base de vos programmes, ou comme exemples pour apprendre à programmer. Certains de ces modules donnent accès aux entrées/sorties, aux appels système, aux connecteurs réseaux et même aux outils comme Tk pour créer des interfaces graphiques.
+
+Python est un langage interprété, ce qui peut vous faire gagner un temps considérable pendant le développement de vos programmes car aucune compilation ni édition de liens n'est nécessaire. L'interpréteur peut être utilisé de manière interactive, pour vous permettre d'expérimenter les fonctionnalités du langage, d'écrire des programmes jetables ou de tester des fonctions lors d'un développement incrémental. C'est aussi une calculatrice de bureau bien pratique.
+
+Python permet d'écrire des programmes compacts et lisibles. Les programmes écrits en Python sont généralement beaucoup plus courts que leurs équivalents en C, C++ ou Java. Et ceci pour plusieurs raisons :
+
+les types de données de haut niveau vous permettent d'exprimer des opérations complexes en une seule instruction ;
+
+les instructions sont regroupées entre elles grâce à l'indentation, plutôt que par l'utilisation d'accolades ;
+
+aucune déclaration de variable ou d'argument n'est nécessaire.
+
+Python est extensible : si vous savez écrire un programme en C, une nouvelle fonction ou module peut être facilement ajouté à l'interpréteur afin de l'étendre, que ce soit pour effectuer des opérations critiques à vitesse maximale ou pour lier des programmes en Python à des bibliothèques disponibles uniquement sous forme binaire (par exemple des bibliothèques graphiques dédiées à un matériel). Une fois que vous êtes à l'aise avec ces principes, vous pouvez relier l'interpréteur Python à une application écrite en C et l'utiliser comme un langage d'extensions ou de commandes pour cette application.
+
+Au fait, le nom du langage provient de l'émission de la BBC « Monty Python's Flying Circus » et n'a rien à voir avec les reptiles. Faire référence aux sketchs des Monty Python dans la documentation n'est pas seulement permis, c'est encouragé !
+
+Maintenant que vos papilles ont été chatouillées, nous allons pouvoir rentrer dans le vif du sujet Python. Et comme la meilleure façon d'apprendre un langage est de l'utiliser, ce tutoriel vous invite à jouer avec l'interpréteur au fur et à mesure de votre lecture.
+
+Dans le prochain chapitre, nous expliquons l'utilisation de l'interpréteur. Ce n'est pas la section la plus passionnante, mais c'est un passage obligé pour que vous puissiez mettre en pratique les exemples donnés plus loin.
+
+Le reste du tutoriel présente diverses fonctionnalités du langage et du système Python au travers d'exemples, en commençant par les expressions simples, les instructions et les types de données, jusqu'à aborder des concepts avancés comme les exceptions et les classes, en passant par les fonctions et modules.
+
+Arithmétique en nombres à virgule flottante : problèmes et limites
+
+Les nombres à virgule flottante sont représentés, au niveau matériel, en fractions de nombres binaires (base 2). Par exemple, en représentation décimale le nombre 0.125 exprime 1/10 + 2/100 + 5/1000. De la même manière, en représentation binaire le nombre 0.001 exprime 0/2 + 0/4 + 1/8. Ces deux fractions de l'unité ont une valeur identique, la seule différence est que la première est une fraction dont la notation est en base 10, la seconde est une fraction dont la notation est en base 2.
+
+Malheureusement, la plupart des fractions décimales ne peuvent pas avoir de représentation exacte en fractions binaires. Par conséquent, en général, les nombres à virgule flottante que vous donnez sont seulement approximés en fractions binaires pour être stockés dans la machine.
+
+Le problème est plus simple à aborder en base 10. Prenons par exemple, la fraction 1/3. Vous pouvez l'approximer en une fraction décimale :
+
+etc. Peu importe le nombre de décimales que vous écrivez, le résultat ne vaut jamais exactement 1/3, mais c'est une estimation s'en approchant toujours mieux.
+
+De la même manière, peu importe combien de décimales en base 2 vous utilisez, la valeur décimale 0.1 ne peut pas être représentée exactement en fraction binaire. En base 2, 1/10 est le nombre périodique suivant :
+
+En se limitant à une quantité finie de bits, on ne peut obtenir qu'une approximation. Sur la majorité des machines aujourd'hui, les nombres à virgule flottante sont approximés par une fraction binaire avec les 53 premiers bits comme numérateur et une puissance de deux au dénominateur. Dans le cas de 1/10, la fraction binaire est 3602879701896397 / 2 ** 55 qui est proche mais ne vaut pas exactement 1/10.
+
+Du fait de la manière dont les flottants sont affichés par l'interpréteur, il est facile d'oublier que la valeur stockée est une approximation de la fraction décimale d'origine. Python n'affiche qu'une approximation décimale de la valeur stockée en binaire. Si Python devait afficher la vraie valeur décimale de l'approximation binaire stockée pour 0,1, il afficherait :
+
+C'est bien plus de décimales que ce qu'attendent la plupart des utilisateurs, donc Python affiche une valeur arrondie afin d'améliorer la lisibilité :
+
+Rappelez-vous simplement que, bien que la valeur affichée ressemble à la valeur exacte de 1/10, la valeur stockée est la représentation la plus proche en fraction binaire.
+
+Il existe beaucoup de nombres décimaux qui partagent une même approximation en fraction binaire. Par exemple, 0.1, 0.10000000000000001 et 0.1000000000000000055511151231257827021181583404541015625 ont tous pour approximation 3602879701896397 / 2 ** 55. Puisque toutes ces valeurs décimales partagent la même approximation, chacune peut être affichée tout en respectant eval(repr(x)) == x.
+
+Historiquement, le mode interactif de Python et la primitive repr choisissaient la version avec 17 décimales significatives, 0.10000000000000001. Python, depuis la version 3.1 (sur la majorité des systèmes) est maintenant capable de choisir la plus courte représentation et n'affiche que 0.1.
+
+Ce comportement est inhérent à la nature même de la représentation des nombres à virgule flottante dans la machine : ce n'est pas un bogue dans Python et ce n'est pas non plus un bogue dans votre code. Vous pouvez observer le même type de comportement dans tous les autres langages utilisant le support matériel pour le calcul des nombres à virgule flottante (bien que certains langages ne rendent pas visible la différence par défaut, ou pas dans tous les modes d'affichage).
+
+Pour obtenir un affichage plus plaisant, les fonctions de formatage de chaînes de caractères peuvent limiter le nombre de décimales significatives affichées :
+
+Il est important de comprendre que tout cela n'est, au sens propre, qu'une illusion : vous demandez simplement à Python d'arrondir la valeur stockée réellement dans la machine à l'affichage.
+
+Une autre conséquence du fait que 0,1 n'est pas exactement stocké 1/10 est que la somme de trois valeurs de 0,1 ne donne pas 0,3 non plus :
+
+Aussi, puisque 0,1 ne peut pas être stocké avec une représentation plus proche de sa valeur exacte 1/10, comme 0,3 qui ne peut pas être plus proche de sa valeur exacte 3/10, arrondir au préalable avec la fonction round n'aide en rien :
+
+Bien que les nombres ne peuvent se rapprocher plus de la valeur qu’on attend qu’ils aient, la fonction round peut être utile à postériori pour arrondir deux valeurs inexactes et pouvoir les comparer :
+
+L'arithmétique des nombres binaires à virgule flottante réserve beaucoup de surprises de ce genre. Le problème avec « 0.1 » est expliqué en détails ci-dessous, dans la section « Erreurs de représentation ». Voir The Perils of Floating Point pour une liste plus complète de ce genre de surprises.
+
+Même s'il est vrai qu'il n'existe pas de réponse simple, ce n'est pas la peine de vous méfier outre mesure des nombres à virgule flottante ! Les erreurs, en Python, dans les opérations de nombres à virgule flottante sont dues au matériel sous-jacent et, sur la plupart des machines, sont de l'ordre de 1 sur 2\\53 par opération. C'est plus que suffisant pour la plupart des tâches, mais vous devez garder à l'esprit que ce ne sont pas des opérations décimales et que chaque opération sur des nombres à virgule flottante peut souffrir d'une nouvelle erreur.
+
+Bien que des cas pathologiques existent, pour la plupart des cas d'utilisations courants vous obtiendrez le résultat attendu à la fin en arrondissant simplement au nombre de décimales désirées à l'affichage avec str. Pour un contrôle fin sur la manière dont les décimales sont affichées, consultez dans formatstrings les spécifications de formatage de la méthode str.format.
+
+Pour les cas requérant une représentation décimale exacte, le module decimal peut être utile : il implémente l'arithmétique décimale et peut donc être un choix adapté pour des applications nécessitant une grande précision.
+
+Une autre forme d'arithmétique exacte est implémentée dans le module fractions qui se base sur les nombres rationnels (donc 1/3 peut y être représenté exactement).
+
+Si vous êtes un utilisateur intensif des opérations sur les nombres à virgule flottante, nous vous conseillons de considérer le paquet NumPy ainsi que les paquets pour les opérations statistiques et mathématiques fournis par le projet SciPy. Consultez <https://scipy.org>.
+
+Python fournit des outils qui peuvent être utiles dans les rares occasions où vous voulez réellement connaître la valeur exacte d'un nombre à virgule flottante. La méthode float.as_integer_ratio donne la valeur du nombre sous forme de fraction :
+
+Puisque le ratio est exact, il peut être utilisé pour recréer la valeur originale sans perte :
+
+La méthode float.hex donne le nombre en hexadécimal (base 16), donnant ici aussi la valeur exacte stockée par la machine :
+
+Cette représentation hexadécimale petit être utilisée pour reconstruire, sans approximation, le float :
+
+Puisque cette représentation est exacte, elle est pratique pour échanger des valeurs entre différentes versions de Python (indépendamment de la machine) ou d'autres langages qui comprennent ce format (tels que Java et C99).
+
+Une autre fonction utile est math.fsum, elle aide à diminuer les pertes de précision lors des additions. Elle surveille les décimales perdues au fur et à mesure que les valeurs sont ajoutées au total. Cela peut faire une différence au niveau de la précision globale en empêchant les erreurs de s'accumuler jusqu'à affecter le résultat final :
+
+Cette section explique en détail l'exemple du « 0.1 » et montre comment vous pouvez effectuer une analyse exacte de ce type de cas par vous-même. Nous supposons que la représentation binaire des nombres flottants vous est familière.
+
+Le terme Erreur de représentation (representation error en anglais) signifie que la plupart des fractions décimales ne peuvent être représentées exactement en binaire. C'est la principale raison pour laquelle Python (ou Perl, C, C++, Java, Fortran et beaucoup d'autres) n'affiche habituellement pas le résultat exact en décimal.
+
+Pourquoi ? 1/10 n'est pas représentable de manière exacte en fraction binaire. Cependant, toutes les machines d'aujourd'hui (novembre 2000) suivent la norme IEEE-754 en ce qui concerne l'arithmétique des nombres à virgule flottante et la plupart des plateformes utilisent un « IEEE-754 double précision » pour représenter les floats de Python. Les « IEEE-754 double précision » utilisent 53 bits de précision donc, à la lecture, l'ordinateur essaie de convertir 0,1 dans la fraction la plus proche possible de la forme J/2\ N avec J* un nombre entier d'exactement 53 bits. Pour réécrire :
+
+en se rappelant que J fait exactement 53 bits (donc >= 252 mais < 253), la meilleure valeur possible pour N est 56 :
+
+Donc 56 est la seule valeur possible pour N qui laisse exactement 53 bits pour J. La meilleure valeur possible pour J est donc ce quotient, arrondi :
+
+Puisque la retenue est plus grande que la moitié de 10, la meilleure approximation est obtenue en arrondissant par le haut :
+
+Par conséquent la meilleure approximation possible pour 1/10 en « IEEE-754 double précision » est celle au-dessus de 2\\56, soit :
+
+Diviser le numérateur et le dénominateur par deux réduit la fraction à :
+
+Notez que puisque l'arrondi a été fait vers le haut, le résultat est en réalité légèrement plus grand que 1/10 ; si nous n'avions pas arrondi par le haut, le quotient aurait été légèrement plus petit que 1/10. Mais dans aucun cas il ne vaut exactement 1/10 !
+
+Donc l'ordinateur ne « voit » jamais 1/10 : ce qu'il voit est la fraction exacte donnée ci-dessus, la meilleure approximation utilisant les nombres à virgule flottante double précision de l'« IEEE-754 » :
+
+Si nous multiplions cette fraction par 10\\55, nous pouvons observer les valeurs de ses 55 décimales de poids fort :
+
+La valeur stockée dans l'ordinateur est donc égale à 0,1000000000000000055511151231257827021181583404541015625. Au lieu d'afficher toutes les décimales, beaucoup de langages (dont les vieilles versions de Python) arrondissent le résultat à la 17\ e décimale significative :
+
+Les modules fractions et decimal rendent simples ces calculs :
+
+Pourquoi Python utilise-t-il l'indentation pour grouper les instructions ?
+
+Guido van Rossum considère que l'usage de l'indentation pour regrouper les blocs d'instruction est élégant et contribue énormément à la clarté d'un programme Python ordinaire. La plupart des gens finissent par aimer cette particularité au bout d'un moment.
+
+Comme il n'y a pas d'accolades de début et fin, il ne peut y avoir de différence entre le bloc perçu par l'analyseur syntaxique et le lecteur humain. Parfois les programmeurs C pourront trouver un morceau de code comme celui-ci :
+
+Seule l'instruction x++ est exécutée si la condition est vraie, mais l'indentation conduit beaucoup de gens à penser le contraire. Mêmes des développeurs C expérimentés peuvent parfois rester pendant un moment à se demander pourquoi y est décrémenté même si x > y.
+
+Comme il n'y a pas d'accolades de début et fin, Python est moins sujet aux conflits de style de code. En C, on peut placer les accolades de nombreuses façons. Après s'être habitué à lire et écrire selon un style particulier, il est normal de se sentir perturbé en lisant (ou en devant écrire) avec un autre style.
+
+Nombre de styles de programmation utilisent des accolades de début et fin sur une ligne à part. Cela rend les programmes beaucoup plus longs et fait perdre une bonne partie de l'espace visible sur l'écran, empêchant un peu d'avoir une vue globale du programme. Idéalement, une fonction doit être visible sur un écran (environ 20 ou 30 lignes). 20 lignes de Python peuvent faire beaucoup plus que 20 lignes de C. Ce n'est pas seulement dû à l'absence d'accolades de début et fin — l'absence de déclarations et la présence de types de haut-niveau en sont également responsables — mais la syntaxe basée sur l'indentation aide sûrement.
+
+Pourquoi ai-je d'étranges résultats suite à de simples opérations arithmétiques ?
+
+Pourquoi les calculs à virgules flottantes sont si imprécis ?
+
+Les gens sont très souvent surpris par des résultats comme celui-ci :
+
+et pensent que c'est un bogue dans Python. Ça n'en est pas un. Ceci n'a d'ailleurs que peu à voir avec Python, mais avec la manière dont la plateforme sous-jacente gère les nombres à virgule flottante.
+
+La classe float dans CPython utilise le type double du langage C comme stockage. La valeur d'un objet float est stockée dans un format binaire à virgule flottante avec une précision fixe (généralement 53 bits). Python utilise des opérations qui proviennent du langage C qui à leur tour reposent sur l'implémentation au niveau du processeur afin d'effectuer des opérations en virgule flottante. Cela signifie que, dans le cadre des opérations sur les nombres à virgule flottante, Python se comporte comme beaucoup de langages populaires dont C et Java.
+
+Beaucoup de nombres pouvant être écrits facilement en notation décimale ne peuvent pas s'exprimer de manière exacte en binaire à virgule flottante. Par exemple, après :
+
+la valeur stockée pour x est une (très bonne) approximation de la valeur décimale 1.2, mais cette valeur n'est pas exacte. Sur une machine typique, la valeur stockée est en fait :
+
+La précision typique de 53 bits des floats Python permet une précision de 15–16 décimales.
+
+Veuillez vous référer au chapitre sur l'arithmétique en nombres à virgule flottante du tutoriel Python pour de plus amples informations.
+
+Pourquoi les chaînes de caractères Python sont-elles immuables ?
+
+La première concerne la performance : savoir qu'une chaîne de caractères est immuable signifie que l'allocation mémoire allouée lors de la création de cette chaîne est fixe et figée. C'est aussi l'une des raisons pour lesquelles on fait la distinction entre les n-uplets et les listes.
+
+Un autre avantage est que les chaînes en Python sont considérées aussi « élémentaires » que les nombres. Aucun processus ne changera la valeur du nombre 8 en autre chose et, en Python, aucun processus ne changera la chaîne de caractères "huit" en autre chose.
+
+Pourquoi self doit-il être explicitement utilisé dans les définitions et les appels de méthodes ?
+
+L'idée a été empruntée à Modula-3. Cela s'avère très utile, pour diverses raisons.
+
+Tout d'abord, il est plus évident d'utiliser une méthode ou un attribut d'instance par exemple au lieu d'une variable locale. Lire self.x ou self.meth() est sans ambiguïté sur le fait que c'est une variable d'instance ou une méthode qui est utilisée, même si vous ne connaissez pas la définition de classe par cœur. En C++, vous pouvez les reconnaître par l'absence d'une déclaration de variable locale (en supposant que les variables globales sont rares ou facilement reconnaissables) — mais en Python, il n'y a pas de déclarations de variables locales, de sorte que vous devriez chercher la définition de classe pour être sûr. Certaines normes de programmation C++ et Java préfixent les attributs d'instance par m_. Cette syntaxe explicite est ainsi utile également pour ces langages.
+
+Ensuite, ça veut dire qu'aucune syntaxe spéciale n'est nécessaire si vous souhaitez explicitement référencer ou appeler la méthode depuis une classe en particulier. En C++, si vous utilisez la méthode d'une classe mère elle-même surchargée par une classe dérivée, vous devez utiliser l'opérateur : — en Python vous pouvez écrire ClasseDeBase.nom_methode(self, <argument list>). C'est particulièrement utile pour les méthodes __init__ et, de manière générale, dans les cas où une classe dérivée veut étendre la méthode du même nom de la classe mère, et doit donc se débrouiller pour appeler la méthode de la classe mère.
+
+Enfin, pour des variables d'instance, ça résout un problème syntactique pour l'assignation : puisque les variables locales en Python sont (par définition !) ces variables auxquelles les valeurs sont assignées dans le corps d'une fonction (et n'étant pas déclarées explicitement globales), il doit y avoir un moyen de dire à l'interpréteur qu'une assignation est censée assigner une variable d'instance plutôt qu'une variable locale, et doit de préférence être syntactique (pour des raisons d'efficacité). C++ fait ça au travers de déclarations, mais Python n'a pas de déclarations et ça serait dommage d'avoir à les introduire juste pour cette raison. Utiliser explicitement self.var résout ça avec élégance. Pareillement, pour utiliser des variables d'instance, avoir à écrire self.var signifie que les références vers des noms non-qualifiés au sein d'une méthode n'ont pas à être cherchés dans l'annuaire d'instances. En d'autres termes, les variables locales et les variables d'instance vivent dans deux différents espaces de nommage, et vous devez dire à Python quel espace de nommage utiliser.
+
+Pourquoi ne puis-je pas utiliser d'assignation dans une expression ?
+
+Les expressions d'affectation qui utilisent l'opérateur morse := affectent une variable dans une expression :
+
+Pourquoi Python utilise des méthodes pour certaines fonctionnalités (ex : list.index()) mais des fonctions pour d'autres (ex : len(list)) ?
+
+(a) Pour certaines opérations, la notation préfixe se lit mieux que celle suffixe — les opérations préfixe (et infixe !) sont une longue tradition en mathématique, où on apprécie les notations qui aident visuellement le mathématicien à réfléchir sur un problème. Comparez la facilité avec laquelle nous réécrivons une formule comme x(a+b) en xa + x*b à la lourdeur de faire la même chose avec une notation orientée objet brute.
+
+(b) Quand je lis du code qui dit len(x) je sais qu'il demande la longueur de quelque chose. Cela me dit deux choses : le résultat est un entier, et l'argument est une sorte de conteneur. Au contraire, quand je lis x.len(), je dois déjà savoir que x est une sorte de conteneur implémentant une interface ou héritant d'une classe qui a un len() standard. Voyez la confusion qui arrive parfois quand une classe qui n'implémente pas une interface de dictionnaire a une méthode get() ou key(), ou quand un objet qui n'est pas un fichier implémente une méthode write().
+
+Pourquoi join() est une méthode de chaîne plutôt qu'une méthode de liste ou de n-uplet ?
+
+Les chaînes sont devenues bien plus comme d'autres types standards à partir de Python 1.6, lorsque les méthodes ont été ajoutées fournissant ainsi les mêmes fonctionnalités que celles qui étaient déjà disponibles en utilisant les fonctions du module string. La plupart de ces nouvelles méthodes ont été largement acceptées, mais celle qui semble rendre certains programmeurs mal à l'aise est :
+
+Il y a deux arguments fréquents contre cet usage.
+
+Le premier argument peut se résumer à : « c'est vraiment moche d'utiliser une méthode de chaîne littérale (c.-à-d. constante) ». La réponse est « certes, mais une chaîne littérale est une valeur comme une autre, juste fixe ». Si on utilise les méthodes sur des noms de variables, il n'y a pas de raison à les interdire sur des chaînes littérales.
+
+Le second consiste à se demander : « suis-je réellement en train de dire à une séquence de joindre ses membres avec une constante de chaîne ? ». Malheureusement, ce n'est pas ça. Allez savoir, il semble être bien moins difficile de comprendre ce qui se passe avec str.split en tant que méthode de chaîne, puisque dans ce cas il est facile de voir que :
+
+est une instruction à une chaîne littérale de renvoyer les sous-chaînes délimitées par le séparateur fourni (ou, par défaut, les espaces ou groupes d'espaces).
+
+str.join est une méthode de chaîne parce qu'en l'utilisant vous dites au séparateur de chaîne d'itérer une séquence de chaînes et de s'insérer entre les éléments adjacents. Cette méthode peut être utilisée avec n'importe quel argument qui obéit aux règles d'objets séquence, incluant n'importe quelles nouvelles classes que vous pourriez définir vous-même. Des méthodes similaires existent pour des objets bytes et bytearray.
+
+À quel point les exceptions sont-elles rapides ?
+
+Un bloc try … except est extrêmement efficient tant qu'aucune exception n'est levée. En effet, intercepter une exception s'avère coûteux. Dans les versions antérieures à Python 2.0, il était courant d'écrire ceci :
+
+Cela n'a de sens que si vous vous attendez à ce que le dictionnaire ait la clé presque tout le temps. Si ce n'était pas le cas, vous l'auriez codé comme suit :
+
+Pour ce cas, vous pouvez également utiliser value = dict.setdefault(key, getvalue(key)), mais seulement si l'appel à getvalue() est suffisamment peu coûteux car il est évalué dans tous les cas.
+
+Pourquoi n'y a-t-il pas une instruction switch ou une structure similaire à switch / case en Python ?
+
+Dans les cas où vous devez choisir parmi un très grand nombre de possibilités, vous pouvez créer un dictionnaire faisant correspondre des valeurs à des fonctions à appeler. Par exemple :
+
+Pour appeler les méthodes sur des objets, vous pouvez simplifier davantage en utilisant la fonction native getattr pour récupérer les méthodes avec un nom donné :
+
+Il est suggéré que vous utilisiez un préfixe pour les noms de méthodes, telles que visit_ dans cet exemple. Sans ce préfixe, si les valeurs proviennent d'une source non fiable, un attaquant serait en mesure d'appeler n'importe quelle méthode sur votre objet.
+
+Est-il possible d'émuler des fils d'exécution dans l'interpréteur plutôt que se baser sur les implémentations spécifiques aux systèmes d'exploitation ?
+
+Réponse 1 : malheureusement, l'interpréteur pousse au moins un bloc de pile C (stack frame) pour chaque bloc de pile de Python. Aussi, les extensions peuvent rappeler dans Python à presque n'importe quel moment. Par conséquent, une implémentation complète des fils d'exécution nécessiterait une gestion complète pour le C.
+
+Réponse 2 : heureusement, il existe Stackless Python, qui a complètement ré-architecturé la boucle principale de l'interpréteur afin de ne pas utiliser la pile C.
+
+Pourquoi les expressions lambda ne peuvent pas contenir d'instructions ?
+
+Les expressions lambda de Python ne peuvent pas contenir d'instructions parce que le cadre syntaxique de Python ne peut pas gérer les instructions imbriquées à l'intérieur d'expressions. Cependant, en Python, ce n'est pas vraiment un problème. Contrairement aux formes lambda dans d'autres langages, où elles ajoutent des fonctionnalités, les expressions lambda de Python sont seulement une notation concise si vous êtes trop paresseux pour définir une fonction.
+
+Les fonctions sont déjà des objets de première classe en Python et peuvent être déclarées dans une portée locale. L'unique avantage d'utiliser une fonction lambda au lieu d'une fonction définie localement est que vous n'avez nullement besoin d'un nom pour la fonction — mais c'est juste une variable locale à laquelle est affecté l'objet fonction (qui est exactement le même type d'objet que celui renvoyé par une expression lambda) !
+
+Python peut-il être compilé en code machine, en C ou dans un autre langage ?
+
+Cython compile une version modifiée de Python avec des annotations optionnelles en extensions C. Nuitka est un compilateur en devenir de Python vers C++, visant à supporter le langage Python dans son entièreté.
+
+Les détails de la gestion de la mémoire en Python dépendent de l'implémentation. En effet, l'implémentation standard de Python, CPython, utilise des compteurs de références afin de détecter des objets inaccessibles et un autre mécanisme pour collecter les références circulaires, exécutant périodiquement un algorithme de détection de cycles qui recherche les cycles inaccessibles et supprime les objets impliqués. Le module gc fournit des fonctions pour lancer le ramasse-miettes, d'obtenir des statistiques de débogage et ajuster ses paramètres.
+
+Cependant, d'autres implémentations (par exemple Jython ou PyPy) peuvent compter sur un mécanisme différent comme un véritable ramasse-miettes. Cette différence peut causer de subtils problèmes de portabilité si votre code Python dépend du comportement de l'implémentation du compteur de références.
+
+Dans certaines implémentations de Python, le code suivant (qui fonctionne parfaitement avec CPython) aurait probablement manqué de descripteurs de fichiers :
+
+En effet, à l'aide du comptage de références et du destructeur d'objets de CPython, chaque nouvelle affectation à f ferme le fichier précédent. Cependant, avec un ramasse-miettes classique, ces objets sont collectés (et fermés) à intervalles irréguliers, et potentiellement longs.
+
+Si vous souhaitez écrire du code qui fonctionne avec n'importe quelle implémentation de Python, vous devez explicitement fermer le fichier ou utiliser l'instruction with ; ceci fonctionne indépendamment du système de gestion de la mémoire :
+
+Pourquoi CPython n'utilise-t-il pas un modèle de ramasse-miettes plus traditionnel ?
+
+D'une part, ce n'est pas une caractéristique normalisée en C et, par conséquent, ce n'est pas portable. (Oui, nous connaissons la bibliothèque GC Boehm. Elle contient du code assembleur pour la plupart des plateformes classiques, mais pas toutes, et bien qu'elle soit le plus souvent transparente, elle ne l'est pas complètement ; des correctifs sont nécessaires afin que Python fonctionne correctement avec.)
+
+Un ramasse-miettes classique devient également un problème lorsque Python est incorporé dans d'autres applications. Bien que dans une application Python, il ne soit pas gênant de remplacer les fonctions malloc() et free() avec les versions fournies par la bibliothèque du ramasse-miettes, une application incluant Python peut vouloir avoir ses propres implémentations de malloc() et free() et peut ne pas vouloir celles de Python. À l'heure actuelle, CPython fonctionne avec n'importe quelle implémentation correcte de malloc() et free().
+
+Pourquoi toute la mémoire n'est pas libérée lorsque CPython s'arrête ?
+
+Les objets référencés depuis les espaces de nommage globaux des modules Python ne sont pas toujours désalloués lorsque Python s'arrête. Cela peut se produire s'il y a des références circulaires. Il y a aussi certaines parties de mémoire qui sont allouées par la bibliothèque C qui sont impossibles à libérer (par exemple un outil comme Purify s'en plaindra). Python est, cependant, agressif sur le nettoyage de la mémoire en quittant et cherche à détruire chaque objet.
+
+Si vous voulez forcer Python à désallouer certains objets en quittant, utilisez le module atexit pour exécuter une fonction qui va forcer ces destructions.
+
+Pourquoi les n-uplets et les list sont deux types de données séparés ?
+
+Les listes et les n-uplets, bien que semblables à bien des égards, sont généralement utilisés de façons fondamentalement différentes. Les n-uplets peuvent être considérés comme étant similaires au record en Pascal ou aux structures en C ; ce sont de petites collections de données associées qui peuvent être de différents types qui sont utilisées ensemble. Par exemple, des coordonnées cartésiennes sont correctement représentées par un n-uplet de deux ou trois nombres.
+
+Les listes, ressemblent davantage à des tableaux dans d'autres langages. Elles ont tendance à contenir un nombre variable d'objets de même type manipulés individuellement. Par exemple, os.listdir('.') renvoie une liste de chaînes représentant les fichiers dans le dossier courant. Les fonctions travaillant sur cette sortie acceptent généralement sans aucun problème que vous ajoutiez un ou deux fichiers supplémentaires dans le dossier.
+
+Les n-uplets sont immuables, ce qui signifie que lorsqu'un n-uplet a été créé, vous ne pouvez remplacer aucun de ses éléments par une nouvelle valeur. Les listes sont mutables, ce qui signifie que vous pouvez toujours modifier les éléments d'une liste. Seuls des éléments immuables peuvent être utilisés comme clés de dictionnaires, et donc de tuple et list seul des n-uplets peuvent être utilisés comme clés.
+
+Comment les listes sont-elles implémentées dans CPython ?
+
+Les listes en CPython sont de vrais tableaux de longueur variable contrairement à des listes orientées Lisp (c.-à-d. des listes chaînées). L'implémentation utilise un tableau contigu de références à d'autres objets. Elle conserve également un pointeur vers ce tableau et la longueur du tableau dans une structure de tête de liste.
+
+Cela rend l'indexation d'une liste a[i] une opération dont le coût est indépendant de la taille de la liste ou de la valeur de l'indice.
+
+Lorsque des éléments sont ajoutés ou insérés, le tableau de références est redimensionné. Un savoir-faire ingénieux permet l'amélioration des performances lors de l'ajout fréquent d'éléments ; lorsque le tableau doit être étendu, un certain espace supplémentaire est alloué de sorte que pour la prochaine fois, ceci ne nécessite plus un redimensionnement effectif.
+
+Comment les dictionnaires sont-ils implémentés dans CPython ?
+
+Les dictionnaires CPython sont implémentés sous forme de tables de hachage redimensionnables. Par rapport aux B-trees, cela donne de meilleures performances pour la recherche (l'opération la plus courante de loin) dans la plupart des circonstances, et leur implémentation est plus simple.
+
+Les dictionnaires fonctionnent en calculant un condensat pour chaque clé stockée dans le dictionnaire à l'aide de la fonction hash. La valeur du condensat varie grandement en fonction de la clé et de la graine utilisée par le processus ; par exemple, la chaîne de caractère "Python" pourrait avoir comme condensat la valeur – 539 294 296 tandis que la chaîne "python",qui diffère de la première par un seul bit, pourrait avoir comme condensat la valeur 1 142 331 976. Le condensat est ensuite utilisé pour déterminer un emplacement dans le tableau interne où la valeur est stockée. Dans l'hypothèse où vous stockez les clés qui ont toutes des condensats différents, cela signifie que le temps pour récupérer une clé est constant — O(1), en notation grand O de Landau.
+
+Pourquoi les clés du dictionnaire sont immuables ?
+
+L'implémentation de la table de hachage des dictionnaires utilise une valeur de hachage calculée à partir de la valeur de la clé pour trouver la clé elle-même. Si la clé était un objet mutable, sa valeur peut changer, et donc son hachage pourrait également changer. Mais toute personne modifiant l'objet clé ne peut pas dire qu'elle a été utilisée comme une clé de dictionnaire. Il ne peut déplacer l'entrée dans le dictionnaire. Ainsi, lorsque vous essayez de rechercher le même objet dans le dictionnaire, il ne sera pas disponible parce que sa valeur de hachage est différente. Si vous essayez de chercher l'ancienne valeur, elle serait également introuvable car la valeur de l'objet trouvé dans cet emplacement de hachage serait différente.
+
+Si vous voulez un dictionnaire indexé avec une liste, il faut simplement convertir la liste en un n-uplet ; la fonction tuple(L) crée un n-uplet avec les mêmes entrées que la liste L. Les n-uplets sont immuables et peuvent donc être utilisés comme clés du dictionnaire.
+
+Hacher les listes par leur adresse (ID de l'objet). Cela ne fonctionne pas parce que si vous créez une nouvelle liste avec la même valeur, elle ne sera pas retrouvée ; par exemple :
+
+lèverait une exception KeyError car l'ID de [1, 2] utilisé dans la deuxième ligne diffère de celui de la première ligne. En d'autres termes, les clés de dictionnaire doivent être comparées à l'aide du comparateur == et non à l'aide du mot clé is.
+
+Faire une copie lors de l'utilisation d'une liste en tant que clé. Cela ne fonctionne pas puisque la liste, étant un objet mutable, pourrait contenir une référence à elle-même ou avoir une boucle infinie au niveau du code copié.
+
+Autoriser les listes en tant que clés, mais indiquer à l'utilisateur de ne pas les modifier. Cela permettrait un ensemble de bogues difficiles à suivre dans les programmes lorsque vous avez oublié ou modifié une liste par accident. Cela casse également un impératif important des dictionnaires : chaque valeur de d.keys() est utilisable comme clé du dictionnaire.
+
+Marquer les listes comme étant en lecture seule une fois qu'elles sont utilisées comme clé de dictionnaire. Le problème est que ce n'est pas seulement l'objet de niveau supérieur qui pourrait changer sa valeur ; vous pourriez utiliser un n-uplet contenant une liste comme clé. Utiliser n'importe quoi comme une clé dans un dictionnaire nécessiterait de marquer tous les objets accessibles à partir de là comme en lecture seule — et encore une fois, les objets se faisant référence pourraient provoquer une boucle infinie.
+
+Il y a un truc pour contourner ceci si vous en avez besoin, mais utilisez-le à vos risques et périls. Vous pouvez encapsuler une structure mutable à l'intérieur d'une instance de classe qui a à la fois une méthode __eq__ et __hash__. Vous devez ensuite vous assurer que la valeur de hachage pour tous ces objets wrapper qui résident dans un dictionnaire (ou une autre structure basée sur le hachage), restent fixes pendant que l'objet est dans le dictionnaire (ou une autre structure). :
+
+Notez que le calcul de hachage peut être compliqué car il est possible que certains membres de la liste soient impossibles à hacher et aussi par la possibilité de débordement arithmétique.
+
+De plus, il faut toujours que, si o1 == o2 (par exemple o1.__eq__(o2) vaut True) alors hash(o1) == hash(o2) (par exemple, o1.__hash__() == o2.__hash__()), que l’objet se trouve dans un dictionnaire ou pas. Si vous ne remplissez pas ces conditions, les dictionnaires et autres structures basées sur le hachage se comporteront mal.
+
+Dans le cas de ListWrapper, chaque fois que l'objet wrapper est dans un dictionnaire, la liste encapsulée ne doit pas changer pour éviter les anomalies. Ne faites pas cela à moins que vous n’ayez pensé aux potentielles conséquences de ne pas satisfaire entièrement ces conditions. Vous avez été prévenus.
+
+Pourquoi list.sort() ne renvoie pas la liste triée ?
+
+Dans les situations où la performance est importante, faire une copie de la liste juste pour la classer serait un gaspillage. Par conséquent, list.sort classe la liste en place. Afin de vous le rappeler, elle ne renvoie pas la liste classée. De cette façon, vous ne serez pas dupés en écrasant accidentellement une liste lorsque vous avez besoin d’une copie triée tout en gardant sous la main la version non triée.
+
+Si vous souhaitez qu'une nouvelle liste soit renvoyée, utilisez plutôt la fonction native sorted. Cette fonction crée une nouvelle liste à partir d’un itérable fourni, la classe et la renvoie. Par exemple, voici comment itérer dans l’ordre sur les clés d’un dictionnaire :
+
+Comment spécifier une interface et appliquer une spécification d’interface en Python ?
+
+Une spécification d'interface pour un module fourni par des langages tels que C++ et Java décrit les prototypes pour les méthodes et les fonctions du module. Beaucoup estiment que la vérification au moment de la compilation des spécifications d'interface facilite la construction de grands programmes.
+
+Python 2.6 ajoute un module abc qui vous permet de définir des classes mères abstraites (ABC pour abstract base classes en anglais). Vous pouvez ensuite utiliser isinstance et issubclass pour vérifier si une instance ou une classe implémente une ABC particulière. Le module collections.abc définit un ensemble d'ABC utiles telles que collections.abc.Iterable, collections.abc.Container et collections.abc.MutableMapping.
+
+Pour Python, la plupart des avantages des spécifications d'interface peuvent être obtenus par une discipline de test appropriée pour les composants.
+
+Une bonne suite de tests pour un module peut à la fois fournir un test de non-régression et servir de spécification d'interface de module ainsi qu'un ensemble d'exemples. De nombreux modules Python peuvent être exécutés en tant que script pour fournir un simple « auto-test ». Même les modules qui utilisent des interfaces externes complexes peuvent souvent être testés isolément à l'aide d'émulations triviales embryonnaires de l'interface externe. Les modules doctest et UnitTest ou des cadriciels de test tiers peuvent être utilisés pour construire des suites de tests exhaustives qui éprouvent chaque ligne de code dans un module.
+
+Une discipline de test appropriée peut aider à construire des applications complexes de grande taille en Python aussi bien que le feraient des spécifications d'interface. En fait, c'est peut être même mieux parce qu'une spécification d'interface ne peut pas tester certaines propriétés d'un programme. Par exemple, la méthode Append est censée ajouter de nouveaux éléments à la fin d'une liste « sur place » ; une spécification d'interface ne peut pas tester que votre implémentation de append va réellement le faire correctement, mais il est trivial de vérifier cette propriété dans une suite de tests.
+
+L'écriture des suites de tests est très utile, et vous voudrez peut-être concevoir votre code de manière à le rendre facilement testable. Une technique de plus en plus populaire, le développement dirigé par les tests, requiert d'écrire d'abord des éléments de la suite de tests, avant d'écrire le code réel. Bien sûr, Python vous permet d'être laxiste et de ne pas écrire de test du tout.
+
+Pourquoi n'y a-t-il pas de goto en Python ?
+
+Dans les années 1970, les gens se sont aperçus que le foisonnement de goto conduisait à du code « spaghetti » difficile à comprendre et à modifier. Dans les langages de haut niveau, c'est d'autant moins nécessaire qu'il existe différentes manières de créer des branches (en Python, les instructions if et les expressions or, and et if-else) et de boucler (avec les instructions while et for, qui peuvent contenir des continue et break).
+
+Vous pouvez utiliser les exceptions afin de mettre en place un « goto structuré » qui fonctionne même à travers les appels de fonctions. Beaucoup de personnes estiment que les exceptions sont une façon commode d'émuler l'utilisation raisonnable des constructions go ou goto du C, du Fortran ou d'autres langages de programmation. Par exemple :
+
+Cela ne vous permet pas de sauter au milieu d'une boucle mais, ceci est de toute façon généralement considéré comme un abus de goto. À Utiliser avec parcimonie.
+
+Pourquoi les chaînes de caractères brutes (r-strings) ne peuvent-elles pas se terminer par un backslash ?
+
+Plus précisément, elles ne peuvent pas se terminer par un nombre impair de backslashes : le backslash non appairé à la fin échappe le caractère de guillemet final, laissant la chaîne non terminée.
+
+Les chaînes brutes ont été conçues pour faciliter la création de données pour les processeurs de texte (principalement les moteurs d'expressions régulières) qui veulent faire leur propre traitement d'échappement d'antislashes. Ces processeurs considèrent un antislash de fin non-appairé comme une erreur, alors les chaînes brutes ne le permettent pas. En retour, elles vous permettent de transmettre le caractère de citation de la chaîne en l'échappant avec un antislash. Ces règles fonctionnent bien lorsque les chaînes brutes sont utilisées pour leur but premier.
+
+Si vous essayez de construire des chemins d'accès Windows, notez que tous les appels système Windows acceptent également les slashes « classiques » :
+
+Si vous essayez de construire un chemin d'accès pour une commande DOS, essayez par exemple l'un de ceux-ci :
+
+Pourquoi la déclaration with pour les assignations d'attributs n'existe pas en Python ?
+
+Python a une instruction with qui encapsule l'exécution d'un bloc, en appelant du code à l'entrée et la sortie du bloc. Certains langages possèdent une construction qui ressemble à ceci :
+
+Les autres langages, tels que Pascal, Delphi et C++ utilisent des types statiques, il est donc possible de savoir d'une manière claire et directe ce à quoi est attribué un membre. C'est le point principal du typage statique — le compilateur connaît toujours la portée de toutes les variables au moment de la compilation.
+
+Python utilise le typage dynamique. Il est impossible de savoir à l'avance quel attribut sera référencé lors de l'exécution. Les attributs membres peuvent être ajoutés ou retirés des objets à la volée. Il est donc impossible de savoir, d'une simple lecture, quel attribut est référencé : s'il est local, global ou un attribut membre ?
+
+L'extrait suppose que « a » doit avoir un attribut membre appelé « x ». Néanmoins, il n'y a rien en Python qui en informe l'interpréteur. Que se passe-t-il si « a » est, disons, un entier ? Si une variable globale nommée « x » existe, est-elle utilisée dans le bloc with ? Comme vous voyez, la nature dynamique du Python rend ces choix beaucoup plus difficiles.
+
+L'avantage principal de with et des fonctionnalités de langage similaires (réduction du volume de code) peut, cependant, être facilement réalisé en Python par assignation. Au lieu de :
+
+Cela a également pour effet secondaire d'augmenter la vitesse d'exécution car les liaisons de noms sont résolues au moment de l'exécution en Python, et la deuxième version n'a besoin d'exécuter la résolution qu'une seule fois.
+
+Pourquoi l'instruction with ne prend-elle pas en charge les générateurs ?
+
+Pour des raisons d'ordre technique, un générateur utilisé directement comme gestionnaire de contexte ne pourrait pas fonctionner. Dans le cas le plus courant, où un générateur est utilisé jusqu'à épuisement, il n'y a pas besoin de le fermer. Sinon, on peut toujours mettre contextlib.closing(générateur) dans la ligne du with.
+
+Pourquoi les deux-points sont-ils nécessaires pour les déclarations if/while/def/class ?
+
+Le deux-points est principalement nécessaire pour améliorer la lisibilité (l'un des résultats du langage expérimental ABC). Considérez ceci :
+
+Remarquez comment le deuxième est un peu plus facile à lire. Remarquez aussi comment un deux-points introduit l'exemple dans cette réponse à la FAQ ; c'est un usage standard en français (et en anglais).
+
+Une autre raison mineure est que les deux-points facilitent la tâche des éditeurs avec coloration syntaxique ; ils peuvent rechercher les deux-points pour décider quand l'indentation doit être augmentée au lieu d'avoir à faire une analyse plus élaborée du texte du programme.
+
+Pourquoi Python permet-il les virgules à la fin des listes et des n-uplets ?
+
+Python vous permet d'ajouter une virgule à la fin des listes, des n-uplets et des dictionnaires :
+
+Lorsque vous avez une valeur littérale pour une liste, un n-uplet ou un dictionnaire réparti sur plusieurs lignes, il est plus facile d'ajouter plus d'éléments parce que vous n'avez pas besoin de vous rappeler d'ajouter une virgule à la ligne précédente. Les lignes peuvent aussi être réorganisées sans créer une erreur de syntaxe.
+
+L'omission accidentelle de la virgule peut entraîner des erreurs difficiles à diagnostiquer, par exemple :
+
+Cette liste a l'air d'avoir quatre éléments, mais elle en contient en fait trois : "fee", "fiefoo" et "fum". Toujours ajouter la virgule permet d'éviter cette source d'erreur.
+
+Permettre la virgule de fin peut également faciliter la génération de code.
