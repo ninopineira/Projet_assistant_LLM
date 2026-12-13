@@ -4,20 +4,20 @@
 
 | config | n | rappel@1 | rappel@5 | rappel@10 | MRR |
 |---|---|---|---|---|---|
-| bm25_fenetre | 17 | 0.471 | 0.647 | 0.706 | 0.541 |
-| bm25_symbole | 17 | 0.529 | 0.706 | 0.706 | 0.583 |
-| dense_fenetre | 17 | 0.294 | 0.588 | 0.824 | 0.438 |
-| dense_symbole | 17 | 0.588 | 0.706 | 0.824 | 0.645 |
-| hybride_fenetre | 17 | 0.471 | 0.765 | 0.765 | 0.578 |
-| hybride_symbole | 17 | 0.529 | 0.706 | 0.765 | 0.592 |
+| bm25_fenetre | 37 | 0.486 | 0.676 | 0.730 | 0.568 |
+| bm25_symbole | 37 | 0.541 | 0.730 | 0.730 | 0.601 |
+| dense_fenetre | 37 | 0.324 | 0.703 | 0.838 | 0.494 |
+| dense_symbole | 37 | 0.568 | 0.784 | 0.838 | 0.650 |
+| hybride_fenetre | 37 | 0.541 | 0.811 | 0.811 | 0.649 |
+| hybride_symbole | 37 | 0.595 | 0.784 | 0.811 | 0.657 |
 
 ## Rappel@5 par type de question
 
 | config | comparaison | defaut | exception | parametre | reformulation |
 |---|---|---|---|---|---|
-| bm25_fenetre | 1.000 | 1.000 | 0.500 | 1.000 | 0.000 |
-| bm25_symbole | 1.000 | 1.000 | 0.750 | 1.000 | 0.000 |
-| dense_fenetre | 0.667 | 1.000 | 1.000 | 0.333 | 0.000 |
-| dense_symbole | 1.000 | 1.000 | 1.000 | 0.667 | 0.000 |
-| hybride_fenetre | 1.000 | 1.000 | 1.000 | 1.000 | 0.000 |
-| hybride_symbole | 1.000 | 1.000 | 0.750 | 1.000 | 0.000 |
+| bm25_fenetre | 0.857 | 0.857 | 0.667 | 0.875 | 0.000 |
+| bm25_symbole | 1.000 | 0.857 | 0.778 | 0.875 | 0.000 |
+| dense_fenetre | 0.714 | 1.000 | 1.000 | 0.625 | 0.000 |
+| dense_symbole | 1.000 | 1.000 | 1.000 | 0.750 | 0.000 |
+| hybride_fenetre | 1.000 | 1.000 | 1.000 | 0.875 | 0.000 |
+| hybride_symbole | 1.000 | 1.000 | 0.889 | 0.875 | 0.000 |
