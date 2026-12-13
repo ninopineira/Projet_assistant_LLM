@@ -14,7 +14,9 @@ Vrai ou inventé : data/paires_vrai_faux.jsonl, une ligne par paire écrite par 
     {"id": "VF01", "contexte": "sd = SortedDict(...)\\nk, v = sd.", "vrai": "peekitem(0)", "faux": "peek_item(0)"}
 (champs facultatifs « classe » et « categorie » recopiés dans la sortie). On calcule la log-probabilité
 de chaque suite après le même contexte : la somme sur ses tokens (ce que lit evaluer.py) et la moyenne
-par token, car le vrai et le faux n'ont pas le même nombre de tokens (la somme favorise le plus court).
+par token, car le vrai et le faux n'ont pas le même nombre de tokens (la somme favorise le plus court),
+et la log-probabilité du premier token où les deux suites tokenisées divergent (après le contexte et
+leur préfixe commun) : c'est le seul endroit où le modèle « choisit » entre les deux noms.
 
 Sorties :
   resultats/ppl.jsonl         {"modele", "categorie", "nb_tokens", "somme_logprob", ...}
@@ -23,6 +25,7 @@ Sorties :
 
     python scripts/perplexite.py                         # SmolLM2-135M
     python scripts/perplexite.py --modele Qwen/Qwen3-0.6B
+    python scripts/perplexite.py --paires-seulement     # ne refait que resultats/vrai_faux.jsonl
     python evaluer.py ppl resultats/ppl.jsonl resultats/vrai_faux.jsonl
 
 Le modèle est lu dans modeles_locaux/<nom>/ s'il existe (comme pour les tokenizers), sinon sur le Hub.
@@ -122,13 +125,34 @@ def perplexite(tok, mod, texte, fenetre, pas, appareil):
     return len(ids), nb, somme
 
 
-def logprob_suite(tok, mod, contexte, suite, appareil):
+def logprobs_suite(tok, mod, contexte, suite, appareil):
+    """Ids des tokens de la suite et log p(token | contexte + tokens précédents de la suite)."""
     ctx = tok(contexte, add_special_tokens=False)["input_ids"]
     if tok.bos_token_id is not None and (not ctx or ctx[0] != tok.bos_token_id):
         ctx = [tok.bos_token_id] + ctx
     s = tok(suite, add_special_tokens=False)["input_ids"]
     lp = logprobs_suivants(mod, ctx + s, appareil)[len(ctx) - 1:]
-    return float(lp.sum()), len(s)
+    return s, [float(x) for x in lp]
+
+
+def evaluer_paire(tok, mod, p, appareil, modele):
+    iv, lv = logprobs_suite(tok, mod, p["contexte"], p["vrai"], appareil)
+    if_, lf = logprobs_suite(tok, mod, p["contexte"], p["faux"], appareil)
+    # premier token où les deux suites tokenisées divergent : même contexte + même préfixe commun
+    k = 0
+    while k < min(len(iv), len(if_)) and iv[k] == if_[k]:
+        k += 1
+    div_v = lv[k] if k < len(iv) else None
+    div_f = lf[k] if k < len(if_) else None
+    return {"modele": modele, "paire": f"{p['vrai']}/{p['faux']}", "id": p.get("id"),
+            "classe": p.get("classe"), "categorie": p.get("categorie"),
+            "logprob_vrai": sum(lv), "logprob_faux": sum(lf),          # sommes (evaluer.py ppl)
+            "tokens_vrai": len(iv), "tokens_faux": len(if_),
+            "logprob_vrai_moy": sum(lv) / len(iv), "logprob_faux_moy": sum(lf) / len(if_),  # par token
+            "prefixe_commun": tok.decode(iv[:k]), "rang_div": k,            # au premier token divergent
+            "token_vrai_div": tok.decode([iv[k]]) if k < len(iv) else None,
+            "token_faux_div": tok.decode([if_[k]]) if k < len(if_) else None,
+            "logprob_vrai_div": div_v, "logprob_faux_div": div_f}
 
 
 def trois_tokens(tok, mod, phrase, appareil):
@@ -165,6 +189,8 @@ def main():
     ap.add_argument("--appareil", default="cpu", help="cpu (défaut, reproductible) ou mps / cuda")
     ap.add_argument("--paires", default=os.path.join(RACINE, "data", "paires_vrai_faux.jsonl"))
     ap.add_argument("--sortie", default=os.path.join(RACINE, "resultats"))
+    ap.add_argument("--paires-seulement", action="store_true",
+                    help="ne recalcule que vrai_faux.jsonl (pas la perplexité ni ppl_3tokens.json)")
     a = ap.parse_args()
     if not 0 < a.pas < a.fenetre:
         ap.error("il faut 0 < --pas < --fenetre (les fenêtres doivent se chevaucher)")
@@ -176,44 +202,40 @@ def main():
     court = a.modele.split("/")[-1]
     print(f"modèle {a.modele} chargé en {time.time() - t0:.1f} s")
 
-    cats, version = textes()
-    lignes = []
-    for cat, texte in cats.items():
-        t1 = time.time()
-        total, nb, somme = perplexite(tok, mod, texte, a.fenetre, a.pas, a.appareil)
-        ok = "" if total >= MIN_TOKENS else f"  /!\\ moins de {MIN_TOKENS} tokens"
-        print(f"  {cat:<11} {total:6d} tokens  NLL {-somme / nb:.3f}  PPL {math.exp(-somme / nb):8.2f}"
-              f"  ({time.time() - t1:.1f} s){ok}")
-        lignes.append({"modele": court, "categorie": cat, "nb_tokens": nb, "somme_logprob": somme,
-                       "tokens_texte": total, "fenetre": a.fenetre, "pas": a.pas,
-                       "sortedcontainers": version if cat == "code" else None})
-    fusionner(os.path.join(a.sortie, "ppl.jsonl"), lignes, court)
+    if not a.paires_seulement:
+        cats, version = textes()
+        lignes = []
+        for cat, texte in cats.items():
+            t1 = time.time()
+            total, nb, somme = perplexite(tok, mod, texte, a.fenetre, a.pas, a.appareil)
+            ok = "" if total >= MIN_TOKENS else f"  /!\\ moins de {MIN_TOKENS} tokens"
+            print(f"  {cat:<11} {total:6d} tokens  NLL {-somme / nb:.3f}  PPL {math.exp(-somme / nb):8.2f}"
+                  f"  ({time.time() - t1:.1f} s){ok}")
+            lignes.append({"modele": court, "categorie": cat, "nb_tokens": nb, "somme_logprob": somme,
+                           "tokens_texte": total, "fenetre": a.fenetre, "pas": a.pas,
+                           "sortedcontainers": version if cat == "code" else None})
+        fusionner(os.path.join(a.sortie, "ppl.jsonl"), lignes, court)
 
-    detail = trois_tokens(tok, mod, PHRASE_3TOKENS, a.appareil)
-    detail["modele"] = court
-    with open(os.path.join(a.sortie, "ppl_3tokens.json"), "w", encoding="utf-8") as f:
-        json.dump(detail, f, ensure_ascii=False, indent=2)
-    print(f"  3 tokens : PPL {detail['perplexite']:.2f} -> resultats/ppl_3tokens.json")
+        detail = trois_tokens(tok, mod, PHRASE_3TOKENS, a.appareil)
+        detail["modele"] = court
+        with open(os.path.join(a.sortie, "ppl_3tokens.json"), "w", encoding="utf-8") as f:
+            json.dump(detail, f, ensure_ascii=False, indent=2)
+        print(f"  3 tokens : PPL {detail['perplexite']:.2f} -> resultats/ppl_3tokens.json")
 
     if not os.path.exists(a.paires):
         print(f"\n[vrai ou inventé] {os.path.relpath(a.paires, RACINE)} absent : écrivez au moins 20 paires\n"
               '  {"id": "VF01", "contexte": "...", "vrai": "...", "faux": "..."}  puis relancez.')
     else:
         paires = lire_jsonl(a.paires)
-        vf = []
-        for p in paires:
-            lv, nv = logprob_suite(tok, mod, p["contexte"], p["vrai"], a.appareil)
-            lf, nf = logprob_suite(tok, mod, p["contexte"], p["faux"], a.appareil)
-            vf.append({"modele": court, "paire": f"{p['vrai']}/{p['faux']}", "id": p.get("id"),
-                       "classe": p.get("classe"), "categorie": p.get("categorie"),
-                       "logprob_vrai": lv, "logprob_faux": lf,                  # sommes (evaluer.py ppl)
-                       "tokens_vrai": nv, "tokens_faux": nf,
-                       "logprob_vrai_moy": lv / nv, "logprob_faux_moy": lf / nf})  # par token
+        vf = [evaluer_paire(tok, mod, p, a.appareil, court) for p in paires]
         fusionner(os.path.join(a.sortie, "vrai_faux.jsonl"), vf, court)
         gagne = sum(r["logprob_vrai"] > r["logprob_faux"] for r in vf)
         gagne_moy = sum(r["logprob_vrai_moy"] > r["logprob_faux_moy"] for r in vf)
+        gagne_div = sum(r["logprob_vrai_div"] is not None and r["logprob_faux_div"] is not None
+                        and r["logprob_vrai_div"] > r["logprob_faux_div"] for r in vf)
         print(f"\n[vrai ou inventé] {len(vf)} paires, vrai préféré {gagne}/{len(vf)} (somme)"
               f", {gagne_moy}/{len(vf)} (moyenne par token)"
+              f", {gagne_div}/{len(vf)} (premier token divergent)"
               + ("" if len(vf) >= 20 else "  /!\\ le sujet demande au moins 20 paires"))
     print(f"\nTerminé en {time.time() - t0:.1f} s. Tableau : python evaluer.py ppl resultats/ppl.jsonl"
           + (" resultats/vrai_faux.jsonl" if os.path.exists(a.paires) else ""))
