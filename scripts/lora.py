@@ -114,9 +114,10 @@ def main():
         output_dir="/content/adaptateur",
         num_train_epochs=1 if a.rapide else 3,
         per_device_train_batch_size=2, per_device_eval_batch_size=2, gradient_accumulation_steps=4,
-        learning_rate=2e-4, lr_scheduler_type="cosine", warmup_ratio=0.05,
+        learning_rate=2e-4, lr_scheduler_type="cosine", warmup_steps=3,
         logging_steps=2, eval_strategy="steps", eval_steps=4,
-        max_length=1024, completion_only_loss=True,  # perte calculée sur la réponse seulement
+        max_length=2048, completion_only_loss=True,  # perte calculée sur la réponse seulement
+        bf16=False, fp16=False,  # le T4 de Colab ne gère pas les noyaux bf16 de trl : tout en fp32
         save_strategy="no", report_to="none", seed=GRAINE,
     )
     trainer = SFTTrainer(model=model, args=args, train_dataset=ds_train, eval_dataset=ds_val,
