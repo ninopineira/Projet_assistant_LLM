@@ -47,9 +47,9 @@ Modèle d'entrée :
   donc `SortedDict.irange` peut être devancé par `SortedList.irange` ou `SortedSet.irange` (même texte).
 - **Expérience** : `python scripts/completer_corpus.py data/corpus/sortedcontainers_instance.jsonl` ajoute 20 symboles
   (6 méthodes × 2 classes, plus 4 méthodes `*_key` × 2 quand une fonction clé est donnée), avec la docstring de la
-  méthode `SortedList` / `SortedKeyList` d'origine précédée d'une phrase qui dit d'où elle vient. Commit : (à remplir).
-- **Résultat** : corpus de 95 symboles et 6 993 mots de docstrings (75 et 4 339 avant) ; tokens à mesurer avec
-  `python scripts/taille_corpus.py data/corpus/*.jsonl`.
+  méthode `SortedList` / `SortedKeyList` d'origine précédée d'une phrase qui dit d'où elle vient. Commit : `1b52cdc` (complété le 14/12).
+- **Résultat** : corpus de 95 symboles et 6 993 mots de docstrings (75 et 4 339 avant) ; 12 449 tokens Qwen3 et 14 626 tokens SmolLM2
+  (8 133 et 9 656 avant), mesurés le 14/12 avec `python scripts/taille_corpus.py data/corpus/*.jsonl`.
 - **Décision** : garder l'extraction du kit intacte et mettre les ajouts dans un fichier séparé, pour pouvoir
   comparer le rappel avec et sans ces 20 symboles.
 - **Ce qui nous a surpris** : `evaluer.symbole_existe("sortedcontainers.SortedDict.irange")` renvoie `False`
