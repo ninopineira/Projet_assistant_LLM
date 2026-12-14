@@ -132,6 +132,14 @@ def pass_par_temperature(k=5):
     return sorted(points)
 
 
+def rappel5_par_taille():
+    """{recherche: [(taille de fenêtre, rappel@5), ...]} à partir de resultats/parametre_fenetre.jsonl."""
+    par = defaultdict(lambda: defaultdict(list))
+    for r in evaluer.lire_jsonl(chemin("resultats", "parametre_fenetre.jsonl")):
+        par[r["recherche"]][r["taille"]].append(1.0 if r["rang"] and r["rang"] <= 5 else 0.0)
+    return {rech: sorted((t, sum(v) / len(v)) for t, v in d.items()) for rech, d in sorted(par.items())}
+
+
 def figures(tokenisation):
     try:
         import matplotlib
@@ -197,6 +205,22 @@ def figures(tokenisation):
     else:
         print("  [sauté] figure tâches : resultats/taches.jsonl absent")
 
+    if existe("resultats/parametre_fenetre.jsonl"):
+        fig, ax = plt.subplots(figsize=(6, 3.5))
+        for rech, pts in rappel5_par_taille().items():
+            ax.plot([p[0] for p in pts], [p[1] for p in pts], "o-", label=rech)
+        ax.set_ylim(0, 1)
+        ax.set_xlabel("taille de fenêtre (mots, chevauchement = 1/3)")
+        ax.set_ylabel("rappel@5")
+        ax.set_title("Recherche : effet de la taille des fenêtres")
+        ax.legend()
+        fig.tight_layout()
+        fig.savefig(os.path.join(FIGURES, "parametre_fenetre.png"), dpi=150)
+        plt.close(fig)
+        print("  [ok] resultats/figures/parametre_fenetre.png")
+    else:
+        print("  [sauté] figure taille de fenêtre : resultats/parametre_fenetre.jsonl absent")
+
 
 # ---------------------------------------------------------------------- complet
 def experiences():
@@ -204,7 +228,9 @@ def experiences():
     etapes = [
         [sys.executable, "-m", "verifdoc.tokenisation"],
         [sys.executable, "-m", "verifdoc.rag"],
+        [sys.executable, "scripts/parametre_fenetre.py"],
         [sys.executable, "scripts/decodage.py"],
+        [sys.executable, "scripts/generation.py"],
         [sys.executable, "scripts/perplexite.py"],
     ]
     for cmd in etapes:

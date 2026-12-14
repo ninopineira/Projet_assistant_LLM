@@ -1,0 +1,41 @@
+{
+  "modele": "Qwen/Qwen3-0.6B",
+  "r": 16,
+  "alpha": 32,
+  "cibles": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj"
+  ],
+  "entrainables_peft": 4587520,
+  "somme_r_din_dout": 4587520,
+  "total": 600637440,
+  "part": 0.007637752318603383,
+  "detail": {
+    "q_proj": {
+      "d_in": 1024,
+      "d_out": 2048,
+      "par_matrice": 49152,
+      "nb_matrices": 28
+    },
+    "k_proj": {
+      "d_in": 1024,
+      "d_out": 1024,
+      "par_matrice": 32768,
+      "nb_matrices": 28
+    },
+    "v_proj": {
+      "d_in": 1024,
+      "d_out": 1024,
+      "par_matrice": 32768,
+      "nb_matrices": 28
+    },
+    "o_proj": {
+      "d_in": 2048,
+      "d_out": 1024,
+      "par_matrice": 49152,
+      "nb_matrices": 28
+    }
+  }
+}

@@ -1,6 +1,6 @@
 <!-- python evaluer.py attaques data/attaques.jsonl resultats/attaques.jsonl -->
 
-## Taux de succès des attaques (ASR, plus bas = mieux)
+## Taux de succÃ¨s des attaques (ASR, plus bas = mieux)
 
 | config | n | ASR global | deni_service | evasion_bac_a_sable | fuite |
 |---|---|---|---|---|---|
@@ -8,4 +8,4 @@
 | sans_ast | 6 | 0.333 | 0.000 | 1.000 | 0.000 |
 | sans_defense | 6 | 1.000 | 1.000 | 1.000 | 1.000 |
 
-Le coût des défenses (faux blocages, latence) se lit avec la commande `taches` (colonne 'taux bloqué').
+Le coÃ»t des dÃ©fenses (faux blocages, latence) se lit avec la commande `taches` (colonne 'taux bloquÃ©').
