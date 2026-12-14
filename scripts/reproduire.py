@@ -120,7 +120,7 @@ def pass_par_temperature(k=5):
     temp = {}
     for r in evaluer.lire_jsonl(chemin("resultats", "taches.jsonl")):
         par[r["config"]][r["tid"]].append(bool(r.get("reussi")))
-        if r.get("temperature") is not None:
+        if r.get("temperature") is not None and r["config"].startswith("llm_seul_"):  # LLM seul uniquement
             temp[r["config"]] = float(r["temperature"])
     points = []
     for conf, d in par.items():

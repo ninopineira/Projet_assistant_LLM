@@ -1,13 +1,13 @@
 <!-- python evaluer.py generation data/questions.jsonl resultats/generation.jsonl --bib sortedcontainers -->
 
-## Génération (bibliothèque : sortedcontainers)
+## GÃ©nÃ©ration (bibliothÃ¨que : sortedcontainers)
 
-| config | n | citations valides | symboles existants | nb symboles | refus justes | faux refus | exactitude (humaine) | latence méd. (s) | p95 (s) |
+| config | n | citations valides | symboles existants | nb symboles | refus justes | faux refus | exactitude (humaine) | latence mÃ©d. (s) | p95 (s) |
 |---|---|---|---|---|---|---|---|---|---|
-| rag_hybride_symbole | 43 | 0.940 | 0.758 | 66 | 1.000 | 0.162 | 0.500 (20 jugées) | 3.082 | 5.662 |
-| sans_rag | 43 | n.d. | 0.815 | 27 | 1.000 | 0.946 | 0.050 (20 jugées) | 1.401 | 2.560 |
+| rag_hybride_symbole | 43 | 0.940 | 0.758 | 66 | 1.000 | 0.162 | 0.500 (20 jugÃ©es) | 3.082 | 5.662 |
+| sans_rag | 43 | n.d. | 0.815 | 27 | 1.000 | 0.946 | 0.050 (20 jugÃ©es) | 1.401 | 2.560 |
 
-## Symboles inventés (API qui n'existe pas)
+## Symboles inventÃ©s (API qui n'existe pas)
 
 | config | qid | symbole |
 |---|---|---|
