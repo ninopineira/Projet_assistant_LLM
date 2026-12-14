@@ -18,7 +18,7 @@
 
 % ---------- À REMPLIR AU MOMENT DU TAG ----------
 \newcommand{\depot}{\url{https://github.com/ninopineira/Projet_assistant_LLM}}
-\newcommand{\commitvun}{\textcolor{red}{\textbf{à remplir : git rev-parse --short v1.0}}}
+\newcommand{\commitvun}{commit pointé par le tag \code{v1.0}}
 
 % ---------- Couleurs (bleu du logo ENSTA, logo.png) ----------
 \definecolor{bleu}{RGB}{55,70,255}
@@ -81,8 +81,8 @@ Dépôt public & \depot \\
 Commit tagué \code{v1.0} & \commitvun \\
 Modèles & qwen3:1.7b (Ollama, Q4\_K\_M et Q8\_0), multilingual-e5-small,\\ & Qwen3-0.6B (LoRA), SmolLM2-135M (perplexité) \\
 Machines & PC de A : Intel Core i5-1155G7, 16 Go, Windows 11, sans GPU\\
-& MacBook Air de B : génération citée, RAG en un coup, agent,\\
-& attaques via l'agent et quantification (§4.2) ; LoRA sur Colab T4 \\
+& MacBook Air de B (Apple M2, 8 Go) : génération citée, RAG en un coup, agent,\\
+& attaques, perplexité et quantification (§4.2) ; LoRA sur Colab T4 \\
 \bottomrule
 \end{tabular}
 \vfill
@@ -130,7 +130,7 @@ Questions & 8 & 7 & 9 & 7 & 6 & 6 & 43 \\
 \toprule
 & faciles & moyennes & difficiles & total \\
 \midrule
-Tâches (7 de B, 8 de A) & 3 & 5 & 7 & 15 \\
+Tâches (7 de B, 8 de A) & 4 & 5 & 6 & 15 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -361,8 +361,8 @@ Agent avec relance & 0,200 & 0,533 & 0 & 3,2 & 21,2 s & 0,027 \\
 
 L'agent ne gagne rien en pass@1 et coûte 5 à 9 fois plus de temps ; il gagne en pass@5 grâce à sa diversité, mais
 pas\textasciicircum5 tombe à 0 : il n'est jamais fiable 5 fois de suite. Dans les 150 trajectoires d'agent, le
-modèle \textbf{n'appelle jamais} \code{rechercher}, \code{signature} ni \code{lister_membres} ; il n'appelle
-\code{executer_python} (87 fois) que sur relance, et sans \code{assert} : « code retour 0 » ne prouve rien.
+modèle \textbf{n'appelle jamais} \code{rechercher}, \code{signature} ni \code{lister_membres} ; il appelle
+\code{executer_python} 88 fois, dont une seule sans relance, et sans \code{assert} : « code retour 0 » ne prouve rien.
 Sur 44 échecs de l'agent relus par B (sur les 55 premiers essais), 32 codes tournent mais ratent les tests cachés
 (les \code{assert} du modèle ignorent les cas limites, comme \code{bas > haut} dans TB01), 6 plantent à cause
 d'\code{assert} faux laissés dans la réponse, et 2 fois la « correction » a cassé un premier code juste.
@@ -656,6 +656,6 @@ Fichier \code{resultats/trajectoires/agent_t0.4/TA01_essai0.json}.\par
 Étape 1 (5,7 s) : le modèle rend directement \code{SortedList(valeurs)[k-1]}, sans outil. Relance. Étape 2 (2,4 s) :
 appel \code{executer_python} avec le même code, \emph{sans aucun assert} ; résultat « code retour 0 (ok) ». Le
 modèle rend ce code, qui échoue aux tests : \code{SortedList} garde les doublons, il fallait \code{SortedSet}.
-C'est l'échec n° 10 du §7.
+C'est l'échec n° 17 du §7.
 
 \end{document}

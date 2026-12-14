@@ -23,7 +23,7 @@ Chaque membre remplit SA partie, seul, et la signe (nom + date). Elle doit être
 - Part estimée du travail total : 50 %
 
 ## Membre B : Thomas LEBOEUF
-- Lots dont j'étais responsable : lot 4 (génération citée) et lot 5 (agent), ainsi que les attaques via l'agent (lot 6), la perplexité et les paires vrai/faux, et la quantification. 28 commits sur 3 jours : 6 le 08/12, 15 le 13/12 et 7 le 14/12.
+- Lots dont j'étais responsable : lot 4 (génération citée) et lot 5 (agent), ainsi que les attaques via l'agent (lot 6), la perplexité et les paires vrai/faux, et la quantification. Commits sur 3 jours : 08/12, 13/12 et 14/12 (détail dans `git log --use-mailmap`).
 - Fichiers et fonctions que j'ai écrits (chemins) : scripts/generation.py, scripts/noter_generation.py, scripts/taches_configs.py ;
 scripts/attaques_agent.py, scripts/attaques_bac_a_sable.py ;
 scripts/quantif.py, scripts/perplexite.py, scripts/verifier_paires.py, scripts/verifier_solutions.py ;

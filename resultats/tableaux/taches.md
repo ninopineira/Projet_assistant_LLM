@@ -1,8 +1,8 @@
 <!-- python evaluer.py taches data/taches.jsonl resultats/taches.jsonl --k 5 -->
 
-## TÃ¢ches de code (champ 'reussi' dÃ©clarÃ©)
+## Tâches de code (champ 'reussi' déclaré)
 
-| config | tÃ¢ches | essais | pass@1 | pass@5 | pass^5 | Ã©tapes moy. | latence mÃ©d. (s) | taux bloquÃ© |
+| config | tâches | essais | pass@1 | pass@5 | pass^5 | étapes moy. | latence méd. (s) | taux bloqué |
 |---|---|---|---|---|---|---|---|---|
 | agent_sans_relance_t0.4 | 15 | 75 | 0.240 | 0.533 | 0.000 | 1.013 | 4.340 | 0.000 |
 | agent_t0.4 | 15 | 75 | 0.200 | 0.533 | 0.000 | 3.200 | 21.154 | 0.027 |

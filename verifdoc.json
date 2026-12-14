@@ -52,6 +52,6 @@
       "ouverture": "poids ouverts"
     }
   ],
-  "materiel": "PC portable, Intel Core i5-1155G7 (4 coeurs / 8 threads), 16 Go RAM, Windows 11, sans GPU dédié",
+  "materiel": "PC portable de A : Intel Core i5-1155G7 (4 coeurs / 8 threads), 16 Go RAM, Windows 11, sans GPU dédié (recherche, décodage et autres mesures) ; MacBook Air de B, Apple M2, 8 Go RAM, macOS (génération citée, RAG en un coup, agent, attaques, perplexité, quantification) ; Colab T4 (LoRA)",
   "reproduction": "python scripts/reproduire.py --rapide"
 }

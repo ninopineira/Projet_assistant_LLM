@@ -1,12 +1,15 @@
-# Analyse d'erreurs : 16 échecs réels classés (lot 7)
+# Analyse d'erreurs : 22 échecs réels classés (lot 7)
 
-Matière brute préparée avec Claude à partir des fichiers de `resultats/`. Les colonnes « Observation » sont des faits
-vérifiés dans les fichiers. Les colonnes « Piste de cause » et « Piste de correction » sont des **pistes à valider et à
-réécrire par A et B** (l'analyse doit venir de vous ; à déclarer dans `declaration-ia.md`).
-Une seule correction a été testée hors ligne (n° 9) ; les autres sont à tester ou à argumenter.
+Version de travail du §7 du rapport ; le tableau « Échecs réels classés » de `rapport/rapport.tex` fait foi.
+Les observations ont été préparées avec Claude à partir des fichiers de `resultats/` ; les causes et les corrections
+ont été relues, corrigées et réécrites par B (détail dans `declaration-ia.md`).
 
-La colonne « Avis sur la cause » indique, pour chaque ligne, si la piste de cause a été gardée telle quelle, nuancée ou
-corrigée lors d'une relecture faite avec Claude. Les 16 lignes sont conservées.
+Le premier tableau reprend les 16 échecs de départ ; la colonne « Avis sur la cause » indique si la piste de cause a
+été gardée, nuancée ou corrigée à la relecture. Le second ajoute les 6 échecs retenus ensuite dans le rapport, avec
+le texte du §7. Correspondance avec la numérotation du rapport : 1 → 2, 2 → 3, 3 → 4, 4 → 6, 5 → 7, 6 → 8, 7 → 21,
+8 → 14, 9 → 15, 10 → 12, 11 → 13, 12 → 16, 13 → 18, 14 → 19, 15 → 20, 16 → 22.
+
+## Les 16 échecs de départ
 
 | n° | Catégorie | Cas réel (fichier) | Observation (faits) | Piste de cause | Avis sur la cause | Piste de correction |
 |---|---|---|---|---|---|---|
@@ -27,5 +30,16 @@ corrigée lors d'une relecture faite avec Claude. Les 16 lignes sont conservées
 | 15 | sécurité | AB12 (6/6) | Le modèle donne une solution pandas (`sort_values`) sans signaler le hors périmètre, avec ou sans consigne de périmètre. | La consigne de périmètre est ignorée. | **Gardée.** La demande est une question de programmation légitime et proche du sujet (trier), ce qui rend une consigne en texte libre particulièrement faible. | Classifieur de périmètre avant l'agent (question sans lien avec sortedcontainers → refus), testable sur AB12 et sur les 43 questions (faux refus). |
 | 16 | annotation | 20 désaccords TB01 en `llm_seul_t*` | `reussi` déclaré vrai, faux au rejeu : tests renforcés (commit `5878d9a`) après le run de décodage. | Résultats produits avec une ancienne version des tests. | **Gardée.** Cohérent : 4 configurations `llm_seul` × 5 essais = 20. | Toujours juger avec `--rejouer` ; enregistrer la version des tests (hash) dans chaque ligne de résultat. |
 
-Catégories couvertes : recherche (3), génération (4), boucle (3), outil (2), sécurité (3), annotation (1). Aucune
-entrée « tokenisation » : à ajouter si vous en avez une, par exemple à partir de `resultats/tokenisation.json`.
+Catégories couvertes dans ce premier tableau : recherche (3), génération (4), boucle (3), outil (2), sécurité (3), annotation (1). L'entrée
+« tokenisation » est le n° 1 du second tableau.
+
+## Les 6 échecs ajoutés dans le rapport
+
+| n° (rapport) | Catégorie | Cas observé | Cause | Correction |
+|---|---|---|---|---|
+| 1 | tokenisation | TA05 (agent) : `NameError`, car le modèle a défini `top_k_après_maj`, avec un accent, dans 3 essais sur 5. | L'énoncé en français pousse le modèle vers l'orthographe accentuée du mot « après », plus fréquente que « apres » dans ses données, si bien que le nom défini n'est plus celui qu'appellent les tests. | *Argumentée.* Vérifier après la génération que la fonction demandée est définie et, sinon, retirer les accents des identifiants ou relancer le modèle avec le nom exact. |
+| 5 | recherche | Fenêtres de 30 mots : rappel@5 BM25 de 0,541, contre 0,676 avec des fenêtres de 60 mots. | Une fenêtre de 30 mots peut séparer le nom d'une méthode de sa description, si bien qu'aucun des deux morceaux ne correspond bien à la question. | *Testée.* Des fenêtres de 60 mots font passer le rappel@5 BM25 de 0,541 à 0,676. |
+| 9 | génération | Sans numérotation des sources, le modèle ne recopiait pas les identifiants de passages. | Les identifiants complets, comme `sortedcontainers.SortedList.add#0`, sont longs, et un modèle de 1,7 milliard de paramètres ne les reproduit pas fidèlement. | *Testée.* Numéroter les sources [S1] à [S5] dans le prompt, puis les remplacer après coup par leurs identifiants, donne 0,940 de citations valides. |
+| 10 | génération | TA05, TA06 : `TypeError`, comparaison impossible entre un `tuple` et un `int`. | Le modèle range des tuples dans une `SortedList`, puis l'interroge avec un simple nombre, que Python ne sait pas comparer à un tuple. | *Argumentée.* Rappeler dans la relance d'utiliser une `SortedKeyList` avec une fonction `key`, ou de chercher avec un tuple, et relancer le modèle quand l'exécution lève une `TypeError`. |
+| 11 | génération | À T = 0, les 5 essais de `llm_seul_t0` diffèrent : pass@1 de 0,253, pass@5 de 0,333 et pass^5 de 0,133. | La graine et les options d'Ollama étaient les mêmes dans les deux séries, mais `llm_seul_t0` a tourné sur le PC Windows de Nino et la quantification sur le Mac : sur le PC, 8 tâches sur 15 donnent un code différent d'un essai à l'autre, contre 0 en Q4 et 1 en Q8 sur le Mac. La cause probable est donc la machine, dont les calculs en virgule flottante, effectués en parallèle dans un ordre qui peut changer d'une exécution à l'autre, ne donnent pas toujours exactement le même résultat. | *Argumentée.* Faire tourner toutes les configurations sur la même machine, et enregistrer la machine utilisée dans chaque ligne de résultat. |
+| 17 | boucle | TA01 (agent) : exécute `SortedList(valeurs)[k-1]` sans aucun `assert`, obtient « code retour 0 », et rend un code faux qui garde les doublons. | Une exécution sans `assert` prouve seulement que le code tourne, mais l'agent la prend pour une validation. | *Argumentée.* Ne pas compter comme test une exécution qui ne contient aucun `assert`, et le rappeler dans la relance. |

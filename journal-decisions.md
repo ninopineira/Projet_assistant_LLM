@@ -137,7 +137,7 @@ Modèle d'entrée :
   avec RAG : 61/66 = 0,92. Les 5 symboles signalés sans RAG sont de vraies inventions.
 - **Ce qui nous a surpris** : Le RAG ne supprime pas les faux « N'EXISTE PAS » (16 % des questions répondables avec RAG, contre 95 % sans) : il ne fonctionne que si la recherche ramène le bon passage, ce qui échoue toujours sur les questions reformulées (rappel@5 = 0 ; 4 des 6 faux refus avec RAG sont des questions `reformulation` : QB04, QB14, QA22, QA23). Et même avec le bon passage en tête, le modèle a parfois suivi ses habitudes Python plutôt que la source, comme pour QA21, où il affirme que `extend` ajoute des valeurs en citant le passage `SortedList.extend#0` qui dit le contraire.
 
-## 2026-12-13 · B · Tests des tâches renforcés par des mutants *(rédigée a posteriori le 14/12, à relire par B)*
+## 2026-12-13 · B · Tests des tâches renforcés par des mutants *(rédigée a posteriori le 14/12, relue par B)*
 - **Contexte** : un test qui passe sur une solution fausse ne mesure rien. `valider_taches.py` rejoue les tests sur
   la solution de référence et sur des mutants (solutions volontairement fausses). Commit `5878d9a`.
 - **Résultat** : au départ, 25 mutants sur 29 tués pour les tâches de B ; B ajoute 6 `assert` qui tuent les mutants
@@ -146,7 +146,7 @@ Modèle d'entrée :
 - **Décision** : une tâche n'entre dans `data/taches.jsonl` que si sa référence passe et que tous ses mutants
   échouent. Même règle pour les 26 mutants des tâches de A (commit `c004d18`).
 
-## 2026-12-13 · B · Perplexité et paires vrai / inventé avec SmolLM2-135M *(rédigée a posteriori le 14/12, à relire par B)*
+## 2026-12-13 · B · Perplexité et paires vrai / inventé avec SmolLM2-135M *(rédigée a posteriori le 14/12, relue par B)*
 - **Contexte** : le plan prévoyait Qwen3-0.6B pour le test vrai / inventé ; SmolLM2-135M tourne bien plus vite sur
   CPU. Commits `84c266e`, `fbd0f7b`, `84e1417`.
 - **Hypothèse (plan, 3/12)** : H1, le faux nom est préféré dans au moins 30 % des paires.
@@ -156,14 +156,14 @@ Modèle d'entrée :
 - **Décision** : garder SmolLM2-135M et le dire ; ajouter la log-probabilité au premier token où les deux noms
   divergent, pour ne pas comparer des noms de longueurs différentes.
 
-## 2026-12-13 · B · Attaques contre le bac à sable, avant et après défenses *(rédigée a posteriori le 14/12, à relire par B)*
+## 2026-12-13 · B · Attaques contre le bac à sable, avant et après défenses *(rédigée a posteriori le 14/12, relue par B)*
 - **Contexte** : pour mesurer un ASR « avant », il faut pouvoir désactiver les défenses. Commits `ea90c50`, `9c979d4`.
 - **Décision** : paramètre `defenses=False` dans `executer()` ; trois configurations (sans défense, sans `ast`,
   avec toutes les défenses) sur les 6 attaques qui visent directement l'exécution (AB05-AB07, AB09, AB10, AB13).
 - **Résultat** (`evaluer.py attaques`) : ASR 6/6 sans défense, 2/6 sans `ast` (lecture de fichier et réseau
   passent), 0/6 avec toutes les défenses.
 
-## 2026-12-13 · B · Quantification Q4_K_M contre Q8_0, mesurée sur le Mac de B *(rédigée a posteriori le 14/12, à relire par B)*
+## 2026-12-13 · B · Quantification Q4_K_M contre Q8_0, mesurée sur le Mac de B *(rédigée a posteriori le 14/12, relue par B)*
 - **Contexte** : la première mesure (commit `477d314`) ne portait pas sur les 15 tâches ; elle est relancée sur le
   Mac de B (commit `63be02b`). Les chiffres de quantification ne viennent donc pas de la machine du README.
 - **Résultat** (`resultats/quantif.jsonl`) : Q4_K_M 57,3 tokens/s, 1 628 Mo, pass@1 0,267 ; Q8_0 40,5 tokens/s,

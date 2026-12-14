@@ -10,8 +10,13 @@ aucune configuration ne dépasse 0,33 de pass@1, et l'agent à outils (0,20) ne 
 Détails : `rapport/rapport.pdf`.
 
 ## Matériel utilisé
-PC portable, Intel Core i5-1155G7 (4 cœurs / 8 threads), 16 Go RAM, Windows 11, sans GPU dédié.
-Tous les chiffres d'inférence du rapport ont été obtenus sur cette machine ; l'entraînement LoRA est fait sur Colab.
+- PC portable de A : Intel Core i5-1155G7 (4 cœurs / 8 threads), 16 Go RAM, Windows 11, sans GPU dédié.
+  Les autres mesures, dont la recherche et le décodage (`llm_seul`).
+- MacBook Air de B : Apple M2, 8 Go RAM, macOS : génération citée, RAG en un coup, agent, attaques (bac à sable et via l'agent), perplexité
+  et quantification.
+- Colab (GPU T4) : entraînement et évaluation de la LoRA.
+
+Les latences ne sont donc comparables qu'entre configurations lancées sur la même machine (voir le §7 du rapport, n° 11).
 
 ## Installation
 ```bash
