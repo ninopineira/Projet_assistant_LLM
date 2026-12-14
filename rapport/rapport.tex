@@ -3,7 +3,7 @@
 \usepackage[T1]{fontenc}
 \usepackage[french]{babel}
 \usepackage{lmodern}
-\usepackage[a4paper,left=1.7cm,right=1.7cm,top=1.9cm,bottom=1.7cm,headsep=0.45cm,footskip=0.7cm]{geometry}
+\usepackage[a4paper,left=1.7cm,right=1.7cm,top=2.1cm,bottom=1.7cm,headheight=0.6cm,headsep=0.45cm,footskip=0.7cm]{geometry}
 \usepackage{xcolor}
 \usepackage{graphicx}
 \usepackage{tabularx,booktabs,array}
@@ -19,16 +19,16 @@
 \newcommand{\depot}{\url{https://github.com/ninopineira/Projet_assistant_LLM}}
 \newcommand{\commitvun}{\textcolor{red}{\textbf{à remplir : git rev-parse --short v1.0}}}
 
-% ---------- Couleurs ----------
-\definecolor{bleu}{RGB}{0,51,102}
-\definecolor{bleuclair}{RGB}{232,239,247}
+% ---------- Couleurs (bleu du logo ENSTA, logo.png) ----------
+\definecolor{bleu}{RGB}{55,70,255}
+\definecolor{bleuclair}{RGB}{235,237,255}
 \definecolor{grisfonce}{RGB}{110,110,110}
 \definecolor{rougeclair}{RGB}{253,236,234}
 
 % ---------- En-tête / pied ----------
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\small\color{grisfonce}ENSTA · U.E. 5.1 · Grands modèles de langage}
+\fancyhead[L]{\raisebox{-0.12cm}{\includegraphics[height=0.38cm]{logo_ensta.png}}\hspace{0.3em}\small\color{grisfonce}U.E. 5.1 · Grands modèles de langage}
 \fancyhead[R]{\small\color{grisfonce}Projet VérifDoc · Rapport final}
 \fancyfoot[L]{\small\color{grisfonce}N. PINEIRA, T. LEBOEUF · groupe 9}
 \fancyfoot[R]{\small\color{grisfonce}\thepage}
@@ -59,11 +59,16 @@
 % =====================================================================
 \begin{titlepage}
 \centering
-\vspace*{2.5cm}
+\includegraphics[width=0.72\linewidth]{logo.png}\par
+\vspace{2.2cm}
+{\color{bleu}\rule{0.72\linewidth}{1.2pt}\par}
+\vspace{0.5cm}
 {\color{bleu}\Huge\bfseries VérifDoc\par}
 \vspace{0.4cm}
 {\Large Un assistant local qui répond sur \code{sortedcontainers} 2.4.0,\\ cite ses sources et vérifie son code\par}
 \vspace{1.2cm}
+{\color{bleu}\rule{0.72\linewidth}{1.2pt}\par}
+\vspace{0.8cm}
 {\large Nino PINEIRA (A) \quad · \quad Thomas LEBOEUF (B)\par}
 \vspace{0.2cm}
 {\large Groupe 9 · Cours « Grands modèles de langage », ENSTA, décembre 2026\par}
