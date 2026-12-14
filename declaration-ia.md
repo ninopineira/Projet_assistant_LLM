@@ -45,3 +45,23 @@ Analyse des paires vrai / inventé (document « VerifDoc – Analyse des paires 
 ## Un exemple où l'IA s'est trompée
 Décrivez précisément un cas où une IA vous a proposé quelque chose de faux (API inventée, chiffre faux, mauvais
 raisonnement) et comment vous l'avez détecté.
+
+Cinq cas, tous avec Claude Code (Claude Opus 5.5) :
+
+1. **Fait faux sur le corpus** (analyse d'erreurs, n° 3, QA23). Le premier jet expliquait l'échec de la recherche par
+   l'absence de docstring pour `SortedKeysView`. B a vérifié dans le corpus : la docstring existe, mais elle ne parle ni
+   d'indice ni de position. La cause a été réécrite (décalage de vocabulaire) dans `resultats/analyse_echecs.md`.
+2. **Mauvais raisonnement sur les trajectoires** (analyse d'erreurs, n° 11). Le premier jet affirmait que
+   `executer_python` était appelé à chaque essai de l'agent. B a compté les appels par tâche dans les trajectoires et a
+   montré le contraire (par exemple 2 appels pour les 5 essais de TB07). L'observation a été corrigée.
+3. **Boucle d'agent qui ne mesurait pas un agent** (agent, version 1). La boucle écrite par Claude laissait le modèle
+   répondre sans outil : 74 essais sur 75 en un seul appel. Constaté sur les résultats du premier run lancé par B ;
+   corrigé par la relance obligatoire de test, les anciens essais étant gardés sous `agent_sans_relance_t0.4`
+   (journal des décisions).
+4. **Code perdu après une réponse vide** (agent, version 2). Après la relance, une réponse vide faisait perdre le code
+   initial, correct, et TB01 était compté en échec à tort. B l'a vu sur un essai rapide de TB01 ; corrigé par une
+   seconde demande après une réponse vide, la lecture des `<tool_call>` écrits en texte et le repli sur le dernier code
+   proposé.
+5. **Machine fausse dans le premier jet du rapport.** Le premier jet présentait le PC Windows comme la machine de toutes
+   les mesures, alors que la génération, l'agent et la quantification ont tourné sur le Mac de B. B l'a relevé en
+   relisant le rapport ; la cause du n° 11 du §7 et les mesures de mémoire ont été corrigées.
