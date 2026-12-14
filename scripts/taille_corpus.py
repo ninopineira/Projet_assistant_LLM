@@ -5,6 +5,7 @@ Les tokens sont comptés avec les tokenizers de Qwen3 et de SmolLM2 si transform
     python scripts/taille_corpus.py data/corpus/*.jsonl
 """
 import json
+import os
 import sys
 
 
@@ -22,7 +23,10 @@ def main(chemins):
     try:
         from transformers import AutoTokenizer
         for modele in ("Qwen/Qwen3-0.6B", "HuggingFaceTB/SmolLM2-135M"):
-            tok = AutoTokenizer.from_pretrained(modele)
+            # comme src/verifdoc/tokenisation.py : copie locale (curl, voir README) en priorité
+            local = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                                 "modeles_locaux", modele.split("/")[-1])
+            tok = AutoTokenizer.from_pretrained(local if os.path.isdir(local) else modele)
             n = sum(len(tok.encode(t, add_special_tokens=False)) for t in textes)
             print(f"tokens   : {n} ({modele})")
     except Exception as e:  # pas de transformers ou pas de réseau
