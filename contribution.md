@@ -23,11 +23,17 @@ Chaque membre remplit SA partie, seul, et la signe (nom + date). Elle doit être
 - Part estimée du travail total : 50 %
 
 ## Membre B : Thomas LEBOEUF
-- Lots dont j'étais responsable :
-- Fichiers et fonctions que j'ai écrits (chemins) :
-- Questions et tâches que j'ai rédigées (identifiants) / que j'ai vérifiées :
-- Une décision du journal que j'ai portée, et pourquoi :
-- Une chose que je referais autrement :
-- Part estimée du travail total : .. %
+- Lots dont j'étais responsable : lot 4 (génération citée) et lot 5 (agent), ainsi que les attaques via l'agent (lot 6), la perplexité et les paires vrai/faux, et la quantification. 28 commits sur 3 jours : 6 le 08/12, 15 le 13/12 et 7 le 14/12.
+- Fichiers et fonctions que j'ai écrits (chemins) : scripts/generation.py, scripts/noter_generation.py, scripts/taches_configs.py ;
+scripts/attaques_agent.py, scripts/attaques_bac_a_sable.py ;
+scripts/quantif.py, scripts/perplexite.py, scripts/verifier_paires.py, scripts/verifier_solutions.py ;
+src/verifdoc/agent.py, et le mode defenses=False de src/verifdoc/bac_a_sable.py ;
+resultats/analyse_echecs.md, et les §7 et §8 de rapport/rapport.tex.
+Écrits avec l'aide de Claude Code, à ma demande (détail ligne par ligne dans declaration-ia.md) : scripts/generation.py, scripts/noter_generation.py, scripts/taches_configs.py, scripts/attaques_agent.py, scripts/attaques_bac_a_sable.py (et le code des attaques AB05, AB06, AB07, AB09, AB10, AB13), scripts/quantif.py, scripts/perplexite.py, scripts/verifier_solutions.py, src/verifdoc/agent.py ; les énoncés, solutions et tests de TB01 à TB07 ; les questions QB01 à QB05 (ia_relue) ; la relecture de resultats/analyse_echecs.md et la mise en forme des §7 et §8. Je les ai lancés sur ma machine et relus, et j'ai jugé les réponses et interprété les résultats. QB06 à QB20, les descriptions des attaques, les 20 paires et scripts/verifier_paires.py sont de moi.
+- Questions et tâches que j'ai rédigées (identifiants) / que j'ai vérifiées : rédigées : questions QB01 à QB20, tâches TB01 à TB07, attaques AB01 à AB13 (data/attaques.jsonl), paires P01 à P20 (data/paires_vrai_faux.jsonl) ;
+vérifiées : tâches TA01 à TA08.
+- Une décision du journal que j'ai portée, et pourquoi : rendre obligatoire la relance de test de l'agent. Sans elle, l'agent répondait en un seul appel, sans aucun outil, dans 74 essais sur 75 : il ne se distinguait plus du LLM seul, et on ne mesurait donc pas un agent. Avec la relance, il exécute son code (3,2 étapes en moyenne), même si le pass@1 baisse de 0,240 à 0,200 et que la latence médiane passe de 4,3 s à 21,2 s, ce que nous avons gardé comme résultat.
+- Une chose que je referais autrement : faire tourner toutes les configurations sur la même machine, et enregistrer dès le départ la machine et l'empreinte des tests dans chaque ligne de résultat. Les séries réparties entre le PC et le Mac ont rendu les latences difficiles à comparer et expliquent probablement la variation à T = 0, et des tests renforcés après coup ont créé 20 désaccords sur TB01.
+- Part estimée du travail total : 50 %
 
-Signé : A 14/12/2026, B (date). Les deux membres approuvent la répartition ci-dessus.
+Signé : A 14/12/2026, B 14/12/2026. Les deux membres approuvent la répartition ci-dessus.
