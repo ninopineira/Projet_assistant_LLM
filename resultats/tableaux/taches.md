@@ -1,12 +1,15 @@
 <!-- python evaluer.py taches data/taches.jsonl resultats/taches.jsonl --k 5 -->
 
-## TÃ¢ches de code (champ 'reussi' dÃ©clarÃ©)
+## Tâches de code (champ 'reussi' déclaré)
 
-| config | tÃ¢ches | essais | pass@1 | pass@5 | pass^5 | Ã©tapes moy. | latence mÃ©d. (s) | taux bloquÃ© |
+| config | tâches | essais | pass@1 | pass@5 | pass^5 | étapes moy. | latence méd. (s) | taux bloqué |
 |---|---|---|---|---|---|---|---|---|
-| llm_seul_t0 | 15 | 75 | 0.320 | 0.400 | 0.200 | 1.000 | 4.224 | 0.000 |
-| llm_seul_t0.4 | 15 | 75 | 0.320 | 0.333 | 0.267 | 1.000 | 3.452 | 0.000 |
-| llm_seul_t0.8 | 15 | 75 | 0.293 | 0.467 | 0.200 | 1.000 | 3.803 | 0.000 |
-| llm_seul_t1.2 | 15 | 75 | 0.267 | 0.467 | 0.067 | 1.000 | 3.346 | 0.000 |
+| agent_sans_relance_t0.4 | 15 | 75 | 0.240 | 0.533 | 0.000 | 1.013 | 4.340 | 0.000 |
+| agent_t0.4 | 15 | 75 | 0.200 | 0.533 | 0.000 | 3.200 | 21.154 | 0.027 |
+| llm_seul_t0 | 15 | 75 | 0.253 | 0.333 | 0.133 | 1.000 | 4.224 | 0.000 |
+| llm_seul_t0.4 | 15 | 75 | 0.253 | 0.267 | 0.200 | 1.000 | 3.452 | 0.000 |
+| llm_seul_t0.8 | 15 | 75 | 0.227 | 0.400 | 0.133 | 1.000 | 3.803 | 0.000 |
+| llm_seul_t1.2 | 15 | 75 | 0.200 | 0.400 | 0.000 | 1.000 | 3.346 | 0.000 |
 | quantif_q4_t0 | 15 | 75 | 0.267 | 0.267 | 0.267 | 1.000 | 1.472 | 0.000 |
 | quantif_q8_t0 | 15 | 75 | 0.333 | 0.333 | 0.333 | 1.000 | 1.878 | 0.000 |
+| rag_un_coup_t0.4 | 15 | 75 | 0.293 | 0.467 | 0.200 | 1.000 | 2.446 | 0.000 |

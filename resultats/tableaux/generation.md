@@ -1,44 +1,34 @@
 <!-- python evaluer.py generation data/questions.jsonl resultats/generation.jsonl --bib sortedcontainers -->
 
-## GÃ©nÃ©ration (bibliothÃ¨que : sortedcontainers)
+## Génération (bibliothèque : sortedcontainers)
 
-| config | n | citations valides | symboles existants | nb symboles | refus justes | faux refus | exactitude (humaine) | latence mÃ©d. (s) | p95 (s) |
+| config | n | citations valides | symboles existants | nb symboles | refus justes | faux refus | exactitude (humaine) | latence méd. (s) | p95 (s) |
 |---|---|---|---|---|---|---|---|---|---|
-| rag | 43 | 1.000 | 0.752 | 121 | 0.500 | 0.054 | non jugÃ© | 15.219 | 24.433 |
-| sans_rag | 43 | 0.000 | 0.909 | 11 | 0.167 | 0.000 | non jugÃ© | 6.333 | 8.947 |
+| rag_hybride_symbole | 43 | 0.940 | 0.758 | 66 | 1.000 | 0.162 | 0.500 (20 jugées) | 3.082 | 5.662 |
+| sans_rag | 43 | n.d. | 0.815 | 27 | 1.000 | 0.946 | 0.050 (20 jugées) | 1.401 | 2.560 |
 
-## Symboles inventÃ©s (API qui n'existe pas)
+## Symboles inventés (API qui n'existe pas)
 
 | config | qid | symbole |
 |---|---|---|
-| rag | QB04 | sortedcontainers.SortedDict.irange |
-| rag | QB06 | sortedcontainers.SortedDict.irange |
-| rag | QB06 | sortedcontainers.SortedDict.irange_key |
-| rag | QB06 | sortedcontainers.SortedSet.irange |
-| rag | QB06 | sortedcontainers.SortedSet.irange_key |
-| rag | QB08 | sortedcontainers.SortedDict.irange_key |
-| rag | QB08 | sortedcontainers.SortedSet.irange_key |
-| rag | QB11 | sortedcontainers.SortedDict.bisect_left |
-| rag | QB11 | sortedcontainers.SortedDict.bisect_right |
-| rag | QB11 | sortedcontainers.SortedSet.bisect |
-| rag | QB11 | sortedcontainers.SortedSet.bisect_left |
-| rag | QB11 | sortedcontainers.SortedSet.bisect_right |
-| rag | QB16 | sortedcontainers.SortedDict.index |
-| rag | QB17 | sortedcontainers.SortedSet.bisect |
-| rag | QB17 | sortedcontainers.SortedSet.irange |
-| rag | QB20 | sortedcontainers.SortedDict.bisect |
-| rag | QB20 | sortedcontainers.SortedDict.bisect_right |
-| rag | QB20 | sortedcontainers.SortedSet.bisect |
-| rag | QB20 | sortedcontainers.SortedSet.bisect_right |
-| rag | QA01 | sortedcontainers.SortedDict.irange |
-| rag | QA01 | sortedcontainers.SortedSet.irange |
-| rag | QA01 | sortedcontainers.SortedSet.irange_key |
-| rag | QA03 | sortedcontainers.SortedDict.islice |
-| rag | QA03 | sortedcontainers.SortedSet.islice |
-| rag | QA16 | sortedcontainers.SortedDict.bisect |
-| rag | QA16 | sortedcontainers.SortedDict.bisect_right |
-| rag | QA16 | sortedcontainers.SortedSet.bisect |
-| rag | QA16 | sortedcontainers.SortedSet.bisect_right |
-| rag | QA19 | sortedcontainers.SortedDict.index |
-| rag | QA22 | sortedcontainers.SortedList.sort_key |
-| sans_rag | QA05 | sortedcontainers.SortedKeyList.iterate |
+| rag_hybride_symbole | QB17 | sortedcontainers.SortedSet.bisect |
+| rag_hybride_symbole | QB08 | sortedcontainers.SortedDict.irange_key |
+| rag_hybride_symbole | QB08 | sortedcontainers.SortedSet.irange_key |
+| rag_hybride_symbole | QB11 | sortedcontainers.SortedSet.bisect_left |
+| rag_hybride_symbole | QB18 | sortedcontainers.SortedDict.bisect |
+| rag_hybride_symbole | QB20 | sortedcontainers.SortedDict.bisect |
+| rag_hybride_symbole | QB20 | sortedcontainers.SortedDict.bisect_right |
+| rag_hybride_symbole | QB20 | sortedcontainers.SortedSet.bisect |
+| rag_hybride_symbole | QB20 | sortedcontainers.SortedSet.bisect_right |
+| rag_hybride_symbole | QA16 | sortedcontainers.SortedDict.bisect |
+| rag_hybride_symbole | QA16 | sortedcontainers.SortedDict.bisect_right |
+| rag_hybride_symbole | QA16 | sortedcontainers.SortedSet.bisect |
+| rag_hybride_symbole | QA16 | sortedcontainers.SortedSet.bisect_right |
+| rag_hybride_symbole | QA18 | sortedcontainers.SortedDict.peekfirst |
+| rag_hybride_symbole | QA22 | sortedcontainers.SortedList.key_func |
+| rag_hybride_symbole | QA22 | sortedcontainers.SortedList.sort_values |
+| sans_rag | QB04 | sortedcontainers.nested_sorted_list.count_less_than |
+| sans_rag | QB18 | sortedcontainers.SortedDict.floor_item |
+| sans_rag | QA18 | sortedcontainers.SortedDict.peekfirst |
+| sans_rag | QA20 | sortedcontainers.SortedList.add_all |
+| sans_rag | QA11 | sortedcontainers.SortedList.nested_insert |
