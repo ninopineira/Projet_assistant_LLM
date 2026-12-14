@@ -1,0 +1,29 @@
+{
+ "demande": "Écrire une fonction extremes(d) qui reçoit un dict ordinaire et renvoie le couple ((cle_min, valeur), (cle_max, valeur)) de la plus petite et de la plus grande clé, sans modifier d. Renvoyer None si d est vide.",
+ "tid": "TB02",
+ "config": "agent_sans_relance_t0.4",
+ "essai": 3,
+ "reponse": "Pour écrire cette fonction, nous devons utiliser la bibliothèque `sortedcontainers` et les fonctions `min` et `max` de Python. Cependant, la bibliothèque `sortedcontainers` n'est pas standard et n'est pas installée par défaut. Nous devons utiliser la bibliothèque `collections` pour obtenir les clés minimum et maximum.\n\nVoici la fonction `extremes(d)` qui réalise ce que vous avez demandé :\n\n```python\nimport collections\n\ndef extremes(d):\n    if not d:\n        return None\n    keys = d.keys()\n    cle_min = min(keys)\n    cle_max = max(keys)\n    return ((cle_min, d[cle_min]), (cle_max, d[cle_max]))\n```",
+ "code": "import collections\n\ndef extremes(d):\n    if not d:\n        return None\n    keys = d.keys()\n    cle_min = min(keys)\n    cle_max = max(keys)\n    return ((cle_min, d[cle_min]), (cle_max, d[cle_max]))",
+ "source_code": "reponse_finale",
+ "etapes": 1,
+ "latence_s": 3.074,
+ "bloque": false,
+ "codes_executes": [],
+ "trajectoire": [
+  {
+   "etape": 1,
+   "duree_s": 3.074,
+   "contenu": "Pour écrire cette fonction, nous devons utiliser la bibliothèque `sortedcontainers` et les fonctions `min` et `max` de Python. Cependant, la bibliothèque `sortedcontainers` n'est pas standard et n'est pas installée par défaut. Nous devons utiliser la bibliothèque `collections` pour obtenir les clés minimum et maximum.\n\nVoici la fonction `extremes(d)` qui réalise ce que vous avez demandé :\n\n```python\nimport collections\n\ndef extremes(d):\n    if not d:\n        return None\n    keys = d.keys()\n    cle_min = min(keys)\n    cle_max = max(keys)\n    return ((cle_min, d[cle_min]), (cle_max, d[cle_max]))\n```",
+   "appels": [],
+   "sans_outils": false
+  }
+ ],
+ "parametres": {
+  "modele": "qwen3:1.7b",
+  "max_etapes": 6,
+  "temperature": 0.4,
+  "seed": 3,
+  "defenses": true
+ }
+}

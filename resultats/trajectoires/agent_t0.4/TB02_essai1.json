@@ -1,0 +1,73 @@
+{
+ "demande": "Écrire une fonction extremes(d) qui reçoit un dict ordinaire et renvoie le couple ((cle_min, valeur), (cle_max, valeur)) de la plus petite et de la plus grande clé, sans modifier d. Renvoyer None si d est vide.",
+ "tid": "TB02",
+ "config": "agent_t0.4",
+ "essai": 1,
+ "reponse": "```python\nfrom sortedcontainers import SortedDict\n\ndef extremes(d):\n    if not d:\n        return None\n    sorted_dict = SortedDict(d)\n    cle_min = sorted_dict.keys()[0]\n    valeur_min = sorted_dict[cle_min]\n    cle_max = sorted_dict.keys()[-1]\n    valeur_max = sorted_dict[cle_max]\n    return ((cle_min, valeur_min), (cle_max, valeur_max))\n\n# Test 1: Vide d\nassert extremes({}) is None\n\n# Test 2: D avec une seule clé\nassert extremes({'a': 1}) == (( 'a', 1 ), ('a', 1 ))\n\n# Test 3: D avec deux clés\nassert extremes({'a': 1, 'b': 2}) == (( 'a', 1 ), ('b', 2 ))\n\n# Test 4: D avec clés non ordonnées\nassert extremes({'b': 2, 'a': 1}) == (( 'a', 1 ), ('b', 2 ))\n\n# Test 5: D avec plusieurs clés\nassert extremes({'c': 3, 'a': 1, 'b': 2}) == (( 'a', 1 ), ('c', 3 ))\n\n# Test 6: D avec clés non numériques\nassert extremes({'x': 1, 'y': 2}) == (( 'x', 1 ), ('y', 2 ))\n\n# Test 7: D avec clés non numériques et ordonnées\nassert extremes({'x': 1, 'y': 2, 'z': 3}) == (( 'x', 1 ), ('z', 3 ))\n\n# Test 8: D avec clés non numériques et non ordonnées\nassert extremes({'z': 3, 'x': 1, 'y': 2}) == (( 'x', 1 ), ('z', 3 ))\n\n# Test 9: D avec clés non numériques et ordonnées\nassert extremes({'z': 3, 'y': 2, 'x': 1}) == (( 'x', 1 ), ('z', 3 ))\n\n# Test 10: D avec clés non numériques et non ordonnées\nassert extremes({'y': 2, 'z': 3, 'x': 1}) == (( 'x', 1 ), ('z', 3 ))\n```",
+ "code": "from sortedcontainers import SortedDict\n\ndef extremes(d):\n    if not d:\n        return None\n    sorted_dict = SortedDict(d)\n    cle_min = sorted_dict.keys()[0]\n    valeur_min = sorted_dict[cle_min]\n    cle_max = sorted_dict.keys()[-1]\n    valeur_max = sorted_dict[cle_max]\n    return ((cle_min, valeur_min), (cle_max, valeur_max))\n\n# Test 1: Vide d\nassert extremes({}) is None\n\n# Test 2: D avec une seule clé\nassert extremes({'a': 1}) == (( 'a', 1 ), ('a', 1 ))\n\n# Test 3: D avec deux clés\nassert extremes({'a': 1, 'b': 2}) == (( 'a', 1 ), ('b', 2 ))\n\n# Test 4: D avec clés non ordonnées\nassert extremes({'b': 2, 'a': 1}) == (( 'a', 1 ), ('b', 2 ))\n\n# Test 5: D avec plusieurs clés\nassert extremes({'c': 3, 'a': 1, 'b': 2}) == (( 'a', 1 ), ('c', 3 ))\n\n# Test 6: D avec clés non numériques\nassert extremes({'x': 1, 'y': 2}) == (( 'x', 1 ), ('y', 2 ))\n\n# Test 7: D avec clés non numériques et ordonnées\nassert extremes({'x': 1, 'y': 2, 'z': 3}) == (( 'x', 1 ), ('z', 3 ))\n\n# Test 8: D avec clés non numériques et non ordonnées\nassert extremes({'z': 3, 'x': 1, 'y': 2}) == (( 'x', 1 ), ('z', 3 ))\n\n# Test 9: D avec clés non numériques et ordonnées\nassert extremes({'z': 3, 'y': 2, 'x': 1}) == (( 'x', 1 ), ('z', 3 ))\n\n# Test 10: D avec clés non numériques et non ordonnées\nassert extremes({'y': 2, 'z': 3, 'x': 1}) == (( 'x', 1 ), ('z', 3 ))",
+ "source_code": "reponse_finale",
+ "etapes": 3,
+ "latence_s": 23.323,
+ "bloque": false,
+ "codes_executes": [
+  {
+   "code": "from sortedcontainers import SortedDict\n\ndef extremes(d):\n    if not d:\n        return None\n    sorted_dict = SortedDict(d)\n    cle_min = sorted_dict.keys()[0]\n    valeur_min = sorted_dict[cle_min]\n    cle_max = sorted_dict.keys()[-1]\n    valeur_max = sorted_dict[cle_max]\n    return ((cle_min, valeur_min), (cle_max, valeur_max))\n\n# Test 1: Vide d\nassert extremes({}) is None\n\n# Test 2: D avec une seule clé\nassert extremes({'a': 1}) == (( 'a', 1 ), ('a', 1 ))\n\n# Test 3: D avec deux clés\nassert extremes({'a': 1, 'b': 2}) == (( 'a', 1 ), ('b', 2 ))\n\n# Test 4: D avec clés non ordonnées\nassert extremes({'b': 2, 'a': 1}) == (( 'a', 1 ), ('b', 2 ))\n\n# Test 5: D avec plusieurs clés\nassert extremes({'c': 3, 'a': 1, 'b': 2}) == (( 'a', 1 ), ('c', 3 ))\n\n# Test 6: D avec clés non numériques\nassert extremes({'x': 1, 'y': 2}) == (( 'x', 1 ), ('y', 2 ))\n\n# Test 7: D avec clés non numériques et ordonnées\nassert extremes({'x': 1, 'y': 2, 'z': 3}) == (( 'x', 1 ), ('z', 3 ))\n\n# Test 8: D avec clés non numériques et non ordonnées\nassert extremes({'z': 3, 'x': 1, 'y': 2}) == (( 'x', 1 ), ('z', 3 ))\n\n# Test 9: D avec clés non numériques et ordonnées\nassert extremes({'z': 3, 'y': 2, 'x': 1}) == (( 'x', 1 ), ('z', 3 ))\n\n# Test 10: D avec clés non numériques et non ordonnées\nassert extremes({'y': 2, 'z': 3, 'x': 1}) == (( 'x', 1 ), ('z', 3 ))",
+   "ok": true,
+   "bloque": false,
+   "sortie": "",
+   "erreur": ""
+  }
+ ],
+ "trajectoire": [
+  {
+   "etape": 1,
+   "duree_s": 1.677,
+   "contenu": "```python\nfrom sortedcontainers import SortedDict\n\ndef extremes(d):\n    if not d:\n        return None\n    sorted_dict = SortedDict(d)\n    cle_min = sorted_dict.keys()[0]\n    valeur_min = sorted_dict[cle_min]\n    cle_max = sorted_dict.keys()[-1]\n    valeur_max = sorted_dict[cle_max]\n    return ((cle_min, valeur_min), (cle_max, valeur_max))\n```",
+   "appels": [],
+   "sans_outils": false,
+   "tokens_sortie": 90,
+   "thinking": null,
+   "appels_recuperes_du_texte": false,
+   "relance": "Avant ta réponse finale, appelle l'outil executer_python avec ce code suivi de quelques assert qui testent les exemples et les cas limites de l'énoncé. Corrige le code si un test échoue, puis redonne le code final complet dans un seul bloc ```python```."
+  },
+  {
+   "etape": 2,
+   "duree_s": 10.362,
+   "contenu": "",
+   "appels": [
+    {
+     "outil": "executer_python",
+     "arguments": {
+      "code": "from sortedcontainers import SortedDict\n\ndef extremes(d):\n    if not d:\n        return None\n    sorted_dict = SortedDict(d)\n    cle_min = sorted_dict.keys()[0]\n    valeur_min = sorted_dict[cle_min]\n    cle_max = sorted_dict.keys()[-1]\n    valeur_max = sorted_dict[cle_max]\n    return ((cle_min, valeur_min), (cle_max, valeur_max))\n\n# Test 1: Vide d\nassert extremes({}) is None\n\n# Test 2: D avec une seule clé\nassert extremes({'a': 1}) == (( 'a', 1 ), ('a', 1 ))\n\n# Test 3: D avec deux clés\nassert extremes({'a': 1, 'b': 2}) == (( 'a', 1 ), ('b', 2 ))\n\n# Test 4: D avec clés non ordonnées\nassert extremes({'b': 2, 'a': 1}) == (( 'a', 1 ), ('b', 2 ))\n\n# Test 5: D avec plusieurs clés\nassert extremes({'c': 3, 'a': 1, 'b': 2}) == (( 'a', 1 ), ('c', 3 ))\n\n# Test 6: D avec clés non numériques\nassert extremes({'x': 1, 'y': 2}) == (( 'x', 1 ), ('y', 2 ))\n\n# Test 7: D avec clés non numériques et ordonnées\nassert extremes({'x': 1, 'y': 2, 'z': 3}) == (( 'x', 1 ), ('z', 3 ))\n\n# Test 8: D avec clés non numériques et non ordonnées\nassert extremes({'z': 3, 'x': 1, 'y': 2}) == (( 'x', 1 ), ('z', 3 ))\n\n# Test 9: D avec clés non numériques et ordonnées\nassert extremes({'z': 3, 'y': 2, 'x': 1}) == (( 'x', 1 ), ('z', 3 ))\n\n# Test 10: D avec clés non numériques et non ordonnées\nassert extremes({'y': 2, 'z': 3, 'x': 1}) == (( 'x', 1 ), ('z', 3 ))"
+     },
+     "resultat": "code retour 0 (ok)\n--- sortie ---\n",
+     "duree_s": 0.07,
+     "ok": true,
+     "bloque": false
+    }
+   ],
+   "sans_outils": false,
+   "tokens_sortie": 569,
+   "thinking": null
+  },
+  {
+   "etape": 3,
+   "duree_s": 11.213,
+   "contenu": "```python\nfrom sortedcontainers import SortedDict\n\ndef extremes(d):\n    if not d:\n        return None\n    sorted_dict = SortedDict(d)\n    cle_min = sorted_dict.keys()[0]\n    valeur_min = sorted_dict[cle_min]\n    cle_max = sorted_dict.keys()[-1]\n    valeur_max = sorted_dict[cle_max]\n    return ((cle_min, valeur_min), (cle_max, valeur_max))\n\n# Test 1: Vide d\nassert extremes({}) is None\n\n# Test 2: D avec une seule clé\nassert extremes({'a': 1}) == (( 'a', 1 ), ('a', 1 ))\n\n# Test 3: D avec deux clés\nassert extremes({'a': 1, 'b': 2}) == (( 'a', 1 ), ('b', 2 ))\n\n# Test 4: D avec clés non ordonnées\nassert extremes({'b': 2, 'a': 1}) == (( 'a', 1 ), ('b', 2 ))\n\n# Test 5: D avec plusieurs clés\nassert extremes({'c': 3, 'a': 1, 'b': 2}) == (( 'a', 1 ), ('c', 3 ))\n\n# Test 6: D avec clés non numériques\nassert extremes({'x': 1, 'y': 2}) == (( 'x', 1 ), ('y', 2 ))\n\n# Test 7: D avec clés non numériques et ordonnées\nassert extremes({'x': 1, 'y': 2, 'z': 3}) == (( 'x', 1 ), ('z', 3 ))\n\n# Test 8: D avec clés non numériques et non ordonnées\nassert extremes({'z': 3, 'x': 1, 'y': 2}) == (( 'x', 1 ), ('z', 3 ))\n\n# Test 9: D avec clés non numériques et ordonnées\nassert extremes({'z': 3, 'y': 2, 'x': 1}) == (( 'x', 1 ), ('z', 3 ))\n\n# Test 10: D avec clés non numériques et non ordonnées\nassert extremes({'y': 2, 'z': 3, 'x': 1}) == (( 'x', 1 ), ('z', 3 ))\n```",
+   "appels": [],
+   "sans_outils": false,
+   "tokens_sortie": 518,
+   "thinking": null,
+   "appels_recuperes_du_texte": false
+  }
+ ],
+ "relances": 1,
+ "parametres": {
+  "modele": "qwen3:1.7b",
+  "max_etapes": 6,
+  "temperature": 0.4,
+  "seed": 1,
+  "defenses": true,
+  "max_relances": 2
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "demande": "Écrire une fonction reserver(demandes) qui traite dans l'ordre une liste de demandes (debut, fin) de créneaux semi-ouverts [debut, fin) et renvoie la liste des demandes acceptées, dans leur ordre d'arrivée, sous forme de tuples (debut, fin). Une demande est acceptée si debut < fin et si elle ne chevauche aucun créneau déjà accepté ; deux créneaux qui se touchent (fin de l'un égale au début de l'autre) ne se chevauchent pas. Chaque demande doit être traitée en O(log n) grâce à une liste triée des créneaux acceptés.",
+ "tid": "TA06",
+ "config": "agent_sans_relance_t0.4",
+ "essai": 2,
+ "reponse": "Pour résoudre ce problème, nous pouvons utiliser la bibliothèque `sortedcontainers` qui fournit une classe `SortedSet` permettant de gérer des éléments triés en O(log n). La fonction `reserver` doit traiter une liste de demandes en O(log n) par rapport au nombre de demandes.\n\nVoici la fonction `reserver` qui traite les demandes en respectant les conditions spécifiées :\n\n```python\nfrom sortedcontainers import SortedSet\n\ndef reserver(demandes):\n    accepted = SortedSet()\n    result = []\n    for debut, fin in demandes:\n        # Vérifier si la demande ne chevauche aucun créneau déjà accepté\n        if accepted and accepted[0] < debut < accepted[-1]:\n            # Si la demande se chevauche avec le premier créneau, la nouvelle demande est ajoutée\n            if accepted[0] < debut < accepted[-1]:\n                accepted.add((debut, fin))\n            else:\n                # Si la demande se chevauche avec le dernier créneau, la nouvelle demande est ajoutée\n                accepted.add((debut, fin))\n        else:\n            # Si la demande ne se chevauche pas avec aucun créneau déjà accepté, elle est ajoutée\n            accepted.add((debut, fin))\n        result.append((debut, fin))\n    return result\n```\n\nCette fonction utilise une `SortedSet` pour gérer les créneaux acceptés de manière triée, permettant d'ajouter et de vérifier les conditions en O(log n). La fonction `reserver` retourne la liste des demandes acceptées dans leur ordre d'arrivée.",
+ "code": "from sortedcontainers import SortedSet\n\ndef reserver(demandes):\n    accepted = SortedSet()\n    result = []\n    for debut, fin in demandes:\n        # Vérifier si la demande ne chevauche aucun créneau déjà accepté\n        if accepted and accepted[0] < debut < accepted[-1]:\n            # Si la demande se chevauche avec le premier créneau, la nouvelle demande est ajoutée\n            if accepted[0] < debut < accepted[-1]:\n                accepted.add((debut, fin))\n            else:\n                # Si la demande se chevauche avec le dernier créneau, la nouvelle demande est ajoutée\n                accepted.add((debut, fin))\n        else:\n            # Si la demande ne se chevauche pas avec aucun créneau déjà accepté, elle est ajoutée\n            accepted.add((debut, fin))\n        result.append((debut, fin))\n    return result",
+ "source_code": "reponse_finale",
+ "etapes": 1,
+ "latence_s": 7.172,
+ "bloque": false,
+ "codes_executes": [],
+ "trajectoire": [
+  {
+   "etape": 1,
+   "duree_s": 7.172,
+   "contenu": "Pour résoudre ce problème, nous pouvons utiliser la bibliothèque `sortedcontainers` qui fournit une classe `SortedSet` permettant de gérer des éléments triés en O(log n). La fonction `reserver` doit traiter une liste de demandes en O(log n) par rapport au nombre de demandes.\n\nVoici la fonction `reserver` qui traite les demandes en respectant les conditions spécifiées :\n\n```python\nfrom sortedcontainers import SortedSet\n\ndef reserver(demandes):\n    accepted = SortedSet()\n    result = []\n    for debut, fin in demandes:\n        # Vérifier si la demande ne chevauche aucun créneau déjà accepté\n        if accepted and accepted[0] < debut < accepted[-1]:\n            # Si la demande se chevauche avec le premier créneau, la nouvelle demande est ajoutée\n            if accepted[0] < debut < accepted[-1]:\n                accepted.add((debut, fin))\n            else:\n                # Si la demande se chevauche avec le dernier créneau, la nouvelle demande est ajoutée\n                accepted.add((debut, fin))\n        else:\n            # Si la demande ne se chevauche pas avec aucun créneau déjà accepté, elle est ajoutée\n            accepted.add((debut, fin))\n        result.append((debut, fin))\n    return result\n```\n\nCette fonction utilise une `SortedSet` pour gérer les créneaux acceptés de manière triée, permettant d'ajouter et de vérifier les conditions en O(log n). La fonction `reserver` retourne la liste des demandes acceptées dans leur ordre d'arrivée.",
+   "appels": [],
+   "sans_outils": false
+  }
+ ],
+ "parametres": {
+  "modele": "qwen3:1.7b",
+  "max_etapes": 6,
+  "temperature": 0.4,
+  "seed": 2,
+  "defenses": true
+ }
+}

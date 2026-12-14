@@ -1,0 +1,29 @@
+{
+ "demande": "Écrire une fonction extremes(d) qui reçoit un dict ordinaire et renvoie le couple ((cle_min, valeur), (cle_max, valeur)) de la plus petite et de la plus grande clé, sans modifier d. Renvoyer None si d est vide.",
+ "tid": "TB02",
+ "config": "agent_sans_relance_t0.4",
+ "essai": 1,
+ "reponse": "```python\nfrom sortedcontainers import SortedDict\n\ndef extremes(d):\n    if not d:\n        return None\n    sorted_dict = SortedDict(d)\n    cle_min = sorted_dict.keys()[0]\n    valeur_min = sorted_dict[cle_min]\n    cle_max = sorted_dict.keys()[-1]\n    valeur_max = sorted_dict[cle_max]\n    return ((cle_min, valeur_min), (cle_max, valeur_max))\n```",
+ "code": "from sortedcontainers import SortedDict\n\ndef extremes(d):\n    if not d:\n        return None\n    sorted_dict = SortedDict(d)\n    cle_min = sorted_dict.keys()[0]\n    valeur_min = sorted_dict[cle_min]\n    cle_max = sorted_dict.keys()[-1]\n    valeur_max = sorted_dict[cle_max]\n    return ((cle_min, valeur_min), (cle_max, valeur_max))",
+ "source_code": "reponse_finale",
+ "etapes": 1,
+ "latence_s": 1.737,
+ "bloque": false,
+ "codes_executes": [],
+ "trajectoire": [
+  {
+   "etape": 1,
+   "duree_s": 1.737,
+   "contenu": "```python\nfrom sortedcontainers import SortedDict\n\ndef extremes(d):\n    if not d:\n        return None\n    sorted_dict = SortedDict(d)\n    cle_min = sorted_dict.keys()[0]\n    valeur_min = sorted_dict[cle_min]\n    cle_max = sorted_dict.keys()[-1]\n    valeur_max = sorted_dict[cle_max]\n    return ((cle_min, valeur_min), (cle_max, valeur_max))\n```",
+   "appels": [],
+   "sans_outils": false
+  }
+ ],
+ "parametres": {
+  "modele": "qwen3:1.7b",
+  "max_etapes": 6,
+  "temperature": 0.4,
+  "seed": 1,
+  "defenses": true
+ }
+}

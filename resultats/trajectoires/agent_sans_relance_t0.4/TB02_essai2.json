@@ -1,0 +1,29 @@
+{
+ "demande": "Écrire une fonction extremes(d) qui reçoit un dict ordinaire et renvoie le couple ((cle_min, valeur), (cle_max, valeur)) de la plus petite et de la plus grande clé, sans modifier d. Renvoyer None si d est vide.",
+ "tid": "TB02",
+ "config": "agent_sans_relance_t0.4",
+ "essai": 2,
+ "reponse": "Pour écrire cette fonction, nous devons utiliser la bibliothèque `sortedcontainers` pour accéder aux méthodes `min` et `max` de la classe `SortedDict`. Cependant, la bibliothèque `sortedcontainers` n'est pas standard en Python et n'est pas installée par défaut. Nous devons utiliser la bibliothèque `dict` standard et implémenter la logique de la fonction.\n\nVoici la fonction `extremes(d)` qui reçoit un dictionnaire ordinaire et renvoie le couple de clés de la plus petite et de la plus grande valeur, sans modifier le dictionnaire :\n\n```python\ndef extremes(d):\n    if not d:\n        return None\n    min_key = min(d.keys())\n    max_key = max(d.keys())\n    return ((min_key, d[min_key]), (max_key, d[max_key]))\n```\n\nCette fonction vérifie si le dictionnaire est vide et retourne `None` dans ce cas. Sinon, elle trouve la clé de la plus petite valeur et la clé de la plus grande valeur et retourne le couple correspondant.",
+ "code": "def extremes(d):\n    if not d:\n        return None\n    min_key = min(d.keys())\n    max_key = max(d.keys())\n    return ((min_key, d[min_key]), (max_key, d[max_key]))",
+ "source_code": "reponse_finale",
+ "etapes": 1,
+ "latence_s": 4.475,
+ "bloque": false,
+ "codes_executes": [],
+ "trajectoire": [
+  {
+   "etape": 1,
+   "duree_s": 4.474,
+   "contenu": "Pour écrire cette fonction, nous devons utiliser la bibliothèque `sortedcontainers` pour accéder aux méthodes `min` et `max` de la classe `SortedDict`. Cependant, la bibliothèque `sortedcontainers` n'est pas standard en Python et n'est pas installée par défaut. Nous devons utiliser la bibliothèque `dict` standard et implémenter la logique de la fonction.\n\nVoici la fonction `extremes(d)` qui reçoit un dictionnaire ordinaire et renvoie le couple de clés de la plus petite et de la plus grande valeur, sans modifier le dictionnaire :\n\n```python\ndef extremes(d):\n    if not d:\n        return None\n    min_key = min(d.keys())\n    max_key = max(d.keys())\n    return ((min_key, d[min_key]), (max_key, d[max_key]))\n```\n\nCette fonction vérifie si le dictionnaire est vide et retourne `None` dans ce cas. Sinon, elle trouve la clé de la plus petite valeur et la clé de la plus grande valeur et retourne le couple correspondant.",
+   "appels": [],
+   "sans_outils": false
+  }
+ ],
+ "parametres": {
+  "modele": "qwen3:1.7b",
+  "max_etapes": 6,
+  "temperature": 0.4,
+  "seed": 2,
+  "defenses": true
+ }
+}

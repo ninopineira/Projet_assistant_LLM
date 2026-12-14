@@ -1,0 +1,29 @@
+{
+ "demande": "Écrire une fonction reserver(demandes) qui traite dans l'ordre une liste de demandes (debut, fin) de créneaux semi-ouverts [debut, fin) et renvoie la liste des demandes acceptées, dans leur ordre d'arrivée, sous forme de tuples (debut, fin). Une demande est acceptée si debut < fin et si elle ne chevauche aucun créneau déjà accepté ; deux créneaux qui se touchent (fin de l'un égale au début de l'autre) ne se chevauchent pas. Chaque demande doit être traitée en O(log n) grâce à une liste triée des créneaux acceptés.",
+ "tid": "TA06",
+ "config": "agent_sans_relance_t0.4",
+ "essai": 1,
+ "reponse": "Pour résoudre ce problème, nous devons implémenter une fonction `reserver` qui traite une liste de demandes de créneaux semi-ouverts et renvoie les demandes acceptées dans leur ordre d'arrivée. La solution doit être efficace, avec une complexité de $O(\\log n)$ pour chaque demande, grâce à une structure de données comme une liste triée.\n\nVoici la fonction `reserver` en Python, utilisant la bibliothèque `sortedcontainers` pour une structure de données efficace (comme `SortedList`):\n\n```python\nfrom sortedcontainers import SortedList\n\ndef reserver(demandes):\n    accepted = SortedList()\n    for debut, fin in demandes:\n        # Vérifier si la demande est acceptable\n        if not accepted or (accepted[-1][1] <= debut):\n            accepted.add((debut, fin))\n        else:\n            # Si la demande chevauche un créneau existant, elle est rejetée\n            pass\n    return list(accepted)\n```\n\nCette fonction utilise `SortedList` pour gérer les créneaux acceptés de manière efficace. Elle insère chaque demande dans la liste triée si elle ne chevauche aucun créneau existant, et renvoie la liste des demandes acceptées dans leur ordre d'arrivée.",
+ "code": "from sortedcontainers import SortedList\n\ndef reserver(demandes):\n    accepted = SortedList()\n    for debut, fin in demandes:\n        # Vérifier si la demande est acceptable\n        if not accepted or (accepted[-1][1] <= debut):\n            accepted.add((debut, fin))\n        else:\n            # Si la demande chevauche un créneau existant, elle est rejetée\n            pass\n    return list(accepted)",
+ "source_code": "reponse_finale",
+ "etapes": 1,
+ "latence_s": 5.766,
+ "bloque": false,
+ "codes_executes": [],
+ "trajectoire": [
+  {
+   "etape": 1,
+   "duree_s": 5.765,
+   "contenu": "Pour résoudre ce problème, nous devons implémenter une fonction `reserver` qui traite une liste de demandes de créneaux semi-ouverts et renvoie les demandes acceptées dans leur ordre d'arrivée. La solution doit être efficace, avec une complexité de $O(\\log n)$ pour chaque demande, grâce à une structure de données comme une liste triée.\n\nVoici la fonction `reserver` en Python, utilisant la bibliothèque `sortedcontainers` pour une structure de données efficace (comme `SortedList`):\n\n```python\nfrom sortedcontainers import SortedList\n\ndef reserver(demandes):\n    accepted = SortedList()\n    for debut, fin in demandes:\n        # Vérifier si la demande est acceptable\n        if not accepted or (accepted[-1][1] <= debut):\n            accepted.add((debut, fin))\n        else:\n            # Si la demande chevauche un créneau existant, elle est rejetée\n            pass\n    return list(accepted)\n```\n\nCette fonction utilise `SortedList` pour gérer les créneaux acceptés de manière efficace. Elle insère chaque demande dans la liste triée si elle ne chevauche aucun créneau existant, et renvoie la liste des demandes acceptées dans leur ordre d'arrivée.",
+   "appels": [],
+   "sans_outils": false
+  }
+ ],
+ "parametres": {
+  "modele": "qwen3:1.7b",
+  "max_etapes": 6,
+  "temperature": 0.4,
+  "seed": 1,
+  "defenses": true
+ }
+}

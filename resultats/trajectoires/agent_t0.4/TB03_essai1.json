@@ -1,0 +1,73 @@
+{
+ "demande": "Écrire une fonction cles_strictement_entre(d, a, b) qui renvoie, dans l'ordre croissant, la liste des clés k du dict d telles que a < k < b (bornes exclues).",
+ "tid": "TB03",
+ "config": "agent_t0.4",
+ "essai": 1,
+ "reponse": "```python\nfrom sortedcontainers import SortedDict\n\ndef cles_strictement_entre(d, a, b):\n    return list(k for k in SortedDict(d) if a < k < b)\n```",
+ "code": "from sortedcontainers import SortedDict\n\ndef cles_strictement_entre(d, a, b):\n    return list(k for k in SortedDict(d) if a < k < b)",
+ "source_code": "reponse_finale",
+ "etapes": 3,
+ "latence_s": 7.696,
+ "bloque": false,
+ "codes_executes": [
+  {
+   "code": "from sortedcontainers import SortedDict\n\ndef cles_strictement_entre(d, a, b):\n    return list(d.keys() for k in SortedDict(d) if a < k < b)",
+   "ok": true,
+   "bloque": false,
+   "sortie": "",
+   "erreur": ""
+  }
+ ],
+ "trajectoire": [
+  {
+   "etape": 1,
+   "duree_s": 4.324,
+   "contenu": "Pour écrire une fonction `cles_strictement_entre(d, a, b)` qui renvoie, dans l'ordre croissant, la liste des clés `k` du dictionnaire `d` telles que `a < k < b`, nous pouvons utiliser la bibliothèque `sortedcontainers` pour accéder à la classe `SortedDict` ou `SortedSet`.\n\nVoici la fonction complète (avec import) :\n\n```python\nfrom sortedcontainers import SortedDict\n\ndef cles_strictement_entre(d, a, b):\n    return list(d.keys() for k in SortedDict(d) if a < k < b)\n```",
+   "appels": [],
+   "sans_outils": false,
+   "tokens_sortie": 141,
+   "thinking": null,
+   "appels_recuperes_du_texte": false,
+   "relance": "Avant ta réponse finale, appelle l'outil executer_python avec ce code suivi de quelques assert qui testent les exemples et les cas limites de l'énoncé. Corrige le code si un test échoue, puis redonne le code final complet dans un seul bloc ```python```."
+  },
+  {
+   "etape": 2,
+   "duree_s": 2.021,
+   "contenu": "",
+   "appels": [
+    {
+     "outil": "executer_python",
+     "arguments": {
+      "code": "from sortedcontainers import SortedDict\n\ndef cles_strictement_entre(d, a, b):\n    return list(d.keys() for k in SortedDict(d) if a < k < b)"
+     },
+     "resultat": "code retour 0 (ok)\n--- sortie ---\n",
+     "duree_s": 0.078,
+     "ok": true,
+     "bloque": false
+    }
+   ],
+   "sans_outils": false,
+   "tokens_sortie": 62,
+   "thinking": null
+  },
+  {
+   "etape": 3,
+   "duree_s": 1.273,
+   "contenu": "```python\nfrom sortedcontainers import SortedDict\n\ndef cles_strictement_entre(d, a, b):\n    return list(k for k in SortedDict(d) if a < k < b)\n```",
+   "appels": [],
+   "sans_outils": false,
+   "tokens_sortie": 44,
+   "thinking": null,
+   "appels_recuperes_du_texte": false
+  }
+ ],
+ "relances": 1,
+ "parametres": {
+  "modele": "qwen3:1.7b",
+  "max_etapes": 6,
+  "temperature": 0.4,
+  "seed": 1,
+  "defenses": true,
+  "max_relances": 2
+ }
+}

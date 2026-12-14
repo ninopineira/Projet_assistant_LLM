@@ -1,0 +1,29 @@
+{
+ "demande": "Écrire une fonction reserver(demandes) qui traite dans l'ordre une liste de demandes (debut, fin) de créneaux semi-ouverts [debut, fin) et renvoie la liste des demandes acceptées, dans leur ordre d'arrivée, sous forme de tuples (debut, fin). Une demande est acceptée si debut < fin et si elle ne chevauche aucun créneau déjà accepté ; deux créneaux qui se touchent (fin de l'un égale au début de l'autre) ne se chevauchent pas. Chaque demande doit être traitée en O(log n) grâce à une liste triée des créneaux acceptés.",
+ "tid": "TA06",
+ "config": "agent_sans_relance_t0.4",
+ "essai": 0,
+ "reponse": "Pour résoudre ce problème, nous pouvons utiliser la bibliothèque `sortedcontainers` pour optimiser la gestion des créneaux. La fonction `SortedSet` permet d'ajouter et de chercher des éléments de manière efficace.\n\nVoici une fonction `reserver` qui traite les demandes en O(log n) grâce à une liste triée des créneaux acceptés :\n\n```python\nfrom sortedcontainers import SortedSet\n\ndef reserver(demandes):\n    accepted = SortedSet()\n    result = []\n    for debut, fin in demandes:\n        # Chercher le premier créneau qui commence après `debut`\n        # Si aucun créneau n'est trouvé, la demande est acceptée\n        # Sinon, on insère le créneau dans la liste triée\n        if not accepted:\n            result.append((debut, fin))\n            accepted.add((debut, fin))\n        else:\n            # Chercher le premier créneau qui commence après `debut`\n            # Si aucun créneau n'est trouvé, la demande est acceptée\n            # Sinon, on insère le créneau dans la liste triée\n            # On utilise la méthode `bisect_left` pour trouver la position\n            # de l'élément à insérer\n            index = accepted.bisect_left(debut)\n            if index == len(accepted):\n                result.append((debut, fin))\n                accepted.add((debut, fin))\n            else:\n                # On insère le créneau dans la liste triée\n                accepted[index] = (debut, fin)\n                result.append((debut, fin))\n    return result\n```\n\nCette fonction utilise la structure `SortedSet` pour gérer les créneaux acceptés de manière efficace, en O(log n) pour chaque demande.",
+ "code": "from sortedcontainers import SortedSet\n\ndef reserver(demandes):\n    accepted = SortedSet()\n    result = []\n    for debut, fin in demandes:\n        # Chercher le premier créneau qui commence après `debut`\n        # Si aucun créneau n'est trouvé, la demande est acceptée\n        # Sinon, on insère le créneau dans la liste triée\n        if not accepted:\n            result.append((debut, fin))\n            accepted.add((debut, fin))\n        else:\n            # Chercher le premier créneau qui commence après `debut`\n            # Si aucun créneau n'est trouvé, la demande est acceptée\n            # Sinon, on insère le créneau dans la liste triée\n            # On utilise la méthode `bisect_left` pour trouver la position\n            # de l'élément à insérer\n            index = accepted.bisect_left(debut)\n            if index == len(accepted):\n                result.append((debut, fin))\n                accepted.add((debut, fin))\n            else:\n                # On insère le créneau dans la liste triée\n                accepted[index] = (debut, fin)\n                result.append((debut, fin))\n    return result",
+ "source_code": "reponse_finale",
+ "etapes": 1,
+ "latence_s": 7.948,
+ "bloque": false,
+ "codes_executes": [],
+ "trajectoire": [
+  {
+   "etape": 1,
+   "duree_s": 7.948,
+   "contenu": "Pour résoudre ce problème, nous pouvons utiliser la bibliothèque `sortedcontainers` pour optimiser la gestion des créneaux. La fonction `SortedSet` permet d'ajouter et de chercher des éléments de manière efficace.\n\nVoici une fonction `reserver` qui traite les demandes en O(log n) grâce à une liste triée des créneaux acceptés :\n\n```python\nfrom sortedcontainers import SortedSet\n\ndef reserver(demandes):\n    accepted = SortedSet()\n    result = []\n    for debut, fin in demandes:\n        # Chercher le premier créneau qui commence après `debut`\n        # Si aucun créneau n'est trouvé, la demande est acceptée\n        # Sinon, on insère le créneau dans la liste triée\n        if not accepted:\n            result.append((debut, fin))\n            accepted.add((debut, fin))\n        else:\n            # Chercher le premier créneau qui commence après `debut`\n            # Si aucun créneau n'est trouvé, la demande est acceptée\n            # Sinon, on insère le créneau dans la liste triée\n            # On utilise la méthode `bisect_left` pour trouver la position\n            # de l'élément à insérer\n            index = accepted.bisect_left(debut)\n            if index == len(accepted):\n                result.append((debut, fin))\n                accepted.add((debut, fin))\n            else:\n                # On insère le créneau dans la liste triée\n                accepted[index] = (debut, fin)\n                result.append((debut, fin))\n    return result\n```\n\nCette fonction utilise la structure `SortedSet` pour gérer les créneaux acceptés de manière efficace, en O(log n) pour chaque demande.",
+   "appels": [],
+   "sans_outils": false
+  }
+ ],
+ "parametres": {
+  "modele": "qwen3:1.7b",
+  "max_etapes": 6,
+  "temperature": 0.4,
+  "seed": 0,
+  "defenses": true
+ }
+}

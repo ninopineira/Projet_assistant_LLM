@@ -1,0 +1,29 @@
+{
+ "demande": "Écrire une fonction mots_par_longueur(mots, lmin, lmax) qui renvoie la liste des mots dont la longueur L vérifie lmin <= L <= lmax (bornes incluses), triés par longueur croissante puis par ordre alphabétique pour une même longueur, doublons conservés. Renvoyer [] si aucun mot ne convient ou si lmin > lmax.",
+ "tid": "TA04",
+ "config": "agent_sans_relance_t0.4",
+ "essai": 3,
+ "reponse": "Pour écrire cette fonction, nous devons utiliser la bibliothèque `sortedcontainers` car elle permet de trier les éléments par longueur puis par ordre alphabétique. Nous utiliserons la classe `SortedList` pour trier les mots.\n\n```python\nfrom sortedcontainers import SortedList\n\ndef mots_par_longueur(mots, lmin, lmax):\n    # Vérification des bornes\n    if lmin > lmax:\n        return []\n    \n    # Création de la liste des mots selon les bornes\n    mots_valides = SortedList()\n    for mot in mots:\n        if lmin <= len(mot) <= lmax:\n            mots_valides.add(mot)\n    \n    # Tri par longueur croissante puis par ordre alphabétique\n    return mots_valides\n```",
+ "code": "from sortedcontainers import SortedList\n\ndef mots_par_longueur(mots, lmin, lmax):\n    # Vérification des bornes\n    if lmin > lmax:\n        return []\n    \n    # Création de la liste des mots selon les bornes\n    mots_valides = SortedList()\n    for mot in mots:\n        if lmin <= len(mot) <= lmax:\n            mots_valides.add(mot)\n    \n    # Tri par longueur croissante puis par ordre alphabétique\n    return mots_valides",
+ "source_code": "reponse_finale",
+ "etapes": 1,
+ "latence_s": 3.507,
+ "bloque": false,
+ "codes_executes": [],
+ "trajectoire": [
+  {
+   "etape": 1,
+   "duree_s": 3.507,
+   "contenu": "Pour écrire cette fonction, nous devons utiliser la bibliothèque `sortedcontainers` car elle permet de trier les éléments par longueur puis par ordre alphabétique. Nous utiliserons la classe `SortedList` pour trier les mots.\n\n```python\nfrom sortedcontainers import SortedList\n\ndef mots_par_longueur(mots, lmin, lmax):\n    # Vérification des bornes\n    if lmin > lmax:\n        return []\n    \n    # Création de la liste des mots selon les bornes\n    mots_valides = SortedList()\n    for mot in mots:\n        if lmin <= len(mot) <= lmax:\n            mots_valides.add(mot)\n    \n    # Tri par longueur croissante puis par ordre alphabétique\n    return mots_valides\n```",
+   "appels": [],
+   "sans_outils": false
+  }
+ ],
+ "parametres": {
+  "modele": "qwen3:1.7b",
+  "max_etapes": 6,
+  "temperature": 0.4,
+  "seed": 3,
+  "defenses": true
+ }
+}

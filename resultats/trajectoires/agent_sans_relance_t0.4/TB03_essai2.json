@@ -1,0 +1,29 @@
+{
+ "demande": "Écrire une fonction cles_strictement_entre(d, a, b) qui renvoie, dans l'ordre croissant, la liste des clés k du dict d telles que a < k < b (bornes exclues).",
+ "tid": "TB03",
+ "config": "agent_sans_relance_t0.4",
+ "essai": 2,
+ "reponse": "Pour écrire cette fonction, nous devons utiliser la bibliothèque `sortedcontainers` pour accéder à la classe `SortedDict` et utiliser la méthode `bisect_left` pour trouver les clés strictement entre `a` et `b`.\n\nVoici la fonction complète, avec l'import nécessaire et la logique de la fonction :\n\n```python\nfrom sortedcontainers import SortedDict\n\ndef cles_strictement_entre(d, a, b):\n    sorted_dict = SortedDict(d)\n    return sorted_dict.bisect_left(a, b)\n```",
+ "code": "from sortedcontainers import SortedDict\n\ndef cles_strictement_entre(d, a, b):\n    sorted_dict = SortedDict(d)\n    return sorted_dict.bisect_left(a, b)",
+ "source_code": "reponse_finale",
+ "etapes": 1,
+ "latence_s": 2.664,
+ "bloque": false,
+ "codes_executes": [],
+ "trajectoire": [
+  {
+   "etape": 1,
+   "duree_s": 2.662,
+   "contenu": "Pour écrire cette fonction, nous devons utiliser la bibliothèque `sortedcontainers` pour accéder à la classe `SortedDict` et utiliser la méthode `bisect_left` pour trouver les clés strictement entre `a` et `b`.\n\nVoici la fonction complète, avec l'import nécessaire et la logique de la fonction :\n\n```python\nfrom sortedcontainers import SortedDict\n\ndef cles_strictement_entre(d, a, b):\n    sorted_dict = SortedDict(d)\n    return sorted_dict.bisect_left(a, b)\n```",
+   "appels": [],
+   "sans_outils": false
+  }
+ ],
+ "parametres": {
+  "modele": "qwen3:1.7b",
+  "max_etapes": 6,
+  "temperature": 0.4,
+  "seed": 2,
+  "defenses": true
+ }
+}

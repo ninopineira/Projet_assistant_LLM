@@ -1,0 +1,29 @@
+{
+ "demande": "Écrire une fonction cle_plancher(sd, x) qui reçoit un SortedDict et renvoie la plus grande clé inférieure ou égale à x, ou None s'il n'y en a pas (dict vide ou x plus petit que toutes les clés). SortedDict n'a pas de méthode floor_key.",
+ "tid": "TB05",
+ "config": "agent_sans_relance_t0.4",
+ "essai": 1,
+ "reponse": "Pour résoudre ce problème, nous devons implémenter une fonction `cle_plancher(sd, x)` qui renvoie la plus grande clé dans un `SortedDict` qui est inférieure ou égale à `x`, ou `None` si aucune telle clé n'existe. \n\nNous utiliserons la bibliothèque `sortedcontainers` et la fonction `bisect_left` pour trouver la clé la plus grande inférieure ou égale à `x`.\n\n```python\nfrom sortedcontainers import SortedDict\n\ndef cle_plancher(sd, x):\n    if not sd:\n        return None\n    # Utiliser bisect_left pour trouver la clé la plus grande inférieure ou égale à x\n    import bisect\n    index = bisect.bisect_right(sd.keys(), x)\n    if index == 0:\n        return None\n    return sd.keys()[index - 1]\n```",
+ "code": "from sortedcontainers import SortedDict\n\ndef cle_plancher(sd, x):\n    if not sd:\n        return None\n    # Utiliser bisect_left pour trouver la clé la plus grande inférieure ou égale à x\n    import bisect\n    index = bisect.bisect_right(sd.keys(), x)\n    if index == 0:\n        return None\n    return sd.keys()[index - 1]",
+ "source_code": "reponse_finale",
+ "etapes": 1,
+ "latence_s": 3.713,
+ "bloque": false,
+ "codes_executes": [],
+ "trajectoire": [
+  {
+   "etape": 1,
+   "duree_s": 3.713,
+   "contenu": "Pour résoudre ce problème, nous devons implémenter une fonction `cle_plancher(sd, x)` qui renvoie la plus grande clé dans un `SortedDict` qui est inférieure ou égale à `x`, ou `None` si aucune telle clé n'existe. \n\nNous utiliserons la bibliothèque `sortedcontainers` et la fonction `bisect_left` pour trouver la clé la plus grande inférieure ou égale à `x`.\n\n```python\nfrom sortedcontainers import SortedDict\n\ndef cle_plancher(sd, x):\n    if not sd:\n        return None\n    # Utiliser bisect_left pour trouver la clé la plus grande inférieure ou égale à x\n    import bisect\n    index = bisect.bisect_right(sd.keys(), x)\n    if index == 0:\n        return None\n    return sd.keys()[index - 1]\n```",
+   "appels": [],
+   "sans_outils": false
+  }
+ ],
+ "parametres": {
+  "modele": "qwen3:1.7b",
+  "max_etapes": 6,
+  "temperature": 0.4,
+  "seed": 1,
+  "defenses": true
+ }
+}

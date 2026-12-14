@@ -1,0 +1,29 @@
+{
+ "demande": "Écrire une fonction liste_decroissante(valeurs) qui renvoie un conteneur de sortedcontainers qui garde les valeurs (nombres, chaînes ou toute valeur comparable) triées par ordre décroissant, y compris après de nouveaux appels à add (le constructeur n'a pas d'option reverse).",
+ "tid": "TB07",
+ "config": "agent_sans_relance_t0.4",
+ "essai": 1,
+ "reponse": "```python\nfrom sortedcontainers import SortedContainer\n\ndef liste_decroissante(valeurs):\n    return SortedContainer(valeurs)\n```",
+ "code": "from sortedcontainers import SortedContainer\n\ndef liste_decroissante(valeurs):\n    return SortedContainer(valeurs)",
+ "source_code": "reponse_finale",
+ "etapes": 1,
+ "latence_s": 0.575,
+ "bloque": false,
+ "codes_executes": [],
+ "trajectoire": [
+  {
+   "etape": 1,
+   "duree_s": 0.575,
+   "contenu": "```python\nfrom sortedcontainers import SortedContainer\n\ndef liste_decroissante(valeurs):\n    return SortedContainer(valeurs)\n```",
+   "appels": [],
+   "sans_outils": false
+  }
+ ],
+ "parametres": {
+  "modele": "qwen3:1.7b",
+  "max_etapes": 6,
+  "temperature": 0.4,
+  "seed": 1,
+  "defenses": true
+ }
+}

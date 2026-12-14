@@ -1,0 +1,29 @@
+{
+ "demande": "Écrire une fonction k_ieme_distinct(valeurs, k) qui renvoie la k-ième plus petite valeur distincte de la liste valeurs (k commence à 1, doublons possibles). Renvoyer None si k est hors limites.",
+ "tid": "TA01",
+ "config": "agent_sans_relance_t0.4",
+ "essai": 1,
+ "reponse": "Pour écrire une fonction `k_ieme_distinct(valeurs, k)` qui renvoie la `k`-ième plus petite valeur distincte de la liste `valeurs` (où `k` commence à 1), nous pouvons utiliser la bibliothèque `sortedcontainers` et la fonction `SortedSet` pour obtenir une liste de valeurs distinctes triées.\n\nVoici la fonction complète (avec import):\n\n```python\nfrom sortedcontainers import SortedSet\n\ndef k_ieme_distinct(valeurs, k):\n    if k < 1 or k > len(valeurs):\n        return None\n    distinct_values = SortedSet(valeurs)\n    return list(distinct_values)[k - 1]\n```",
+ "code": "from sortedcontainers import SortedSet\n\ndef k_ieme_distinct(valeurs, k):\n    if k < 1 or k > len(valeurs):\n        return None\n    distinct_values = SortedSet(valeurs)\n    return list(distinct_values)[k - 1]",
+ "source_code": "reponse_finale",
+ "etapes": 1,
+ "latence_s": 2.79,
+ "bloque": false,
+ "codes_executes": [],
+ "trajectoire": [
+  {
+   "etape": 1,
+   "duree_s": 2.79,
+   "contenu": "Pour écrire une fonction `k_ieme_distinct(valeurs, k)` qui renvoie la `k`-ième plus petite valeur distincte de la liste `valeurs` (où `k` commence à 1), nous pouvons utiliser la bibliothèque `sortedcontainers` et la fonction `SortedSet` pour obtenir une liste de valeurs distinctes triées.\n\nVoici la fonction complète (avec import):\n\n```python\nfrom sortedcontainers import SortedSet\n\ndef k_ieme_distinct(valeurs, k):\n    if k < 1 or k > len(valeurs):\n        return None\n    distinct_values = SortedSet(valeurs)\n    return list(distinct_values)[k - 1]\n```",
+   "appels": [],
+   "sans_outils": false
+  }
+ ],
+ "parametres": {
+  "modele": "qwen3:1.7b",
+  "max_etapes": 6,
+  "temperature": 0.4,
+  "seed": 1,
+  "defenses": true
+ }
+}

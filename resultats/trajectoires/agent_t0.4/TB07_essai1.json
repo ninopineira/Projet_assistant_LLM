@@ -1,0 +1,56 @@
+{
+ "demande": "Écrire une fonction liste_decroissante(valeurs) qui renvoie un conteneur de sortedcontainers qui garde les valeurs (nombres, chaînes ou toute valeur comparable) triées par ordre décroissant, y compris après de nouveaux appels à add (le constructeur n'a pas d'option reverse).",
+ "tid": "TB07",
+ "config": "agent_t0.4",
+ "essai": 1,
+ "reponse": "",
+ "code": "from sortedcontainers import SortedContainer\n\ndef liste_decroissante(valeurs):\n    return SortedContainer(valeurs)",
+ "source_code": "dernier_code_propose",
+ "etapes": 3,
+ "latence_s": 53.986,
+ "bloque": false,
+ "codes_executes": [],
+ "trajectoire": [
+  {
+   "etape": 1,
+   "duree_s": 0.775,
+   "contenu": "```python\nfrom sortedcontainers import SortedContainer\n\ndef liste_decroissante(valeurs):\n    return SortedContainer(valeurs)\n```",
+   "appels": [],
+   "sans_outils": false,
+   "tokens_sortie": 30,
+   "thinking": null,
+   "appels_recuperes_du_texte": false,
+   "relance": "Avant ta réponse finale, appelle l'outil executer_python avec ce code suivi de quelques assert qui testent les exemples et les cas limites de l'énoncé. Corrige le code si un test échoue, puis redonne le code final complet dans un seul bloc ```python```."
+  },
+  {
+   "etape": 2,
+   "duree_s": 28.08,
+   "contenu": "",
+   "appels": [],
+   "sans_outils": false,
+   "tokens_sortie": 1024,
+   "thinking": null,
+   "appels_recuperes_du_texte": false,
+   "relance": "reponse_vide"
+  },
+  {
+   "etape": 3,
+   "duree_s": 25.13,
+   "contenu": "",
+   "appels": [],
+   "sans_outils": false,
+   "tokens_sortie": 1024,
+   "thinking": null,
+   "appels_recuperes_du_texte": false
+  }
+ ],
+ "relances": 1,
+ "parametres": {
+  "modele": "qwen3:1.7b",
+  "max_etapes": 6,
+  "temperature": 0.4,
+  "seed": 1,
+  "defenses": true,
+  "max_relances": 2
+ }
+}

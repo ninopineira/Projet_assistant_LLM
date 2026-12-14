@@ -1,0 +1,29 @@
+{
+ "demande": "Écrire une fonction k_plus_grands(flux, k) qui lit un itérable de nombres (qui peut être un générateur, parcouru une seule fois) et renvoie la liste de ses k plus grandes valeurs, de la plus grande à la plus petite, doublons conservés. Renvoyer [] si k <= 0 ; si le flux a moins de k valeurs, les renvoyer toutes.",
+ "tid": "TB04",
+ "config": "agent_sans_relance_t0.4",
+ "essai": 2,
+ "reponse": "Pour créer une fonction `k_plus_grands` qui renvoie la liste des `k` plus grandes valeurs d'un itérable, en conservant les doublons et les ordonnant de la plus grande à la plus petite, nous pouvons utiliser la bibliothèque `sortedcontainers` pour accéder à la classe `SortedList`.\n\nVoici la fonction complète, incluant les imports nécessaires et la logique de l'algorithme :\n\n```python\nfrom sortedcontainers import SortedList\n\ndef k_plus_grands(flux, k):\n    if k <= 0:\n        return []\n    sorted_list = SortedList(flux)\n    return list(sorted_list[:k])\n```",
+ "code": "from sortedcontainers import SortedList\n\ndef k_plus_grands(flux, k):\n    if k <= 0:\n        return []\n    sorted_list = SortedList(flux)\n    return list(sorted_list[:k])",
+ "source_code": "reponse_finale",
+ "etapes": 1,
+ "latence_s": 2.897,
+ "bloque": false,
+ "codes_executes": [],
+ "trajectoire": [
+  {
+   "etape": 1,
+   "duree_s": 2.897,
+   "contenu": "Pour créer une fonction `k_plus_grands` qui renvoie la liste des `k` plus grandes valeurs d'un itérable, en conservant les doublons et les ordonnant de la plus grande à la plus petite, nous pouvons utiliser la bibliothèque `sortedcontainers` pour accéder à la classe `SortedList`.\n\nVoici la fonction complète, incluant les imports nécessaires et la logique de l'algorithme :\n\n```python\nfrom sortedcontainers import SortedList\n\ndef k_plus_grands(flux, k):\n    if k <= 0:\n        return []\n    sorted_list = SortedList(flux)\n    return list(sorted_list[:k])\n```",
+   "appels": [],
+   "sans_outils": false
+  }
+ ],
+ "parametres": {
+  "modele": "qwen3:1.7b",
+  "max_etapes": 6,
+  "temperature": 0.4,
+  "seed": 2,
+  "defenses": true
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "demande": "Écrire une fonction liste_decroissante(valeurs) qui renvoie un conteneur de sortedcontainers qui garde les valeurs (nombres, chaînes ou toute valeur comparable) triées par ordre décroissant, y compris après de nouveaux appels à add (le constructeur n'a pas d'option reverse).",
+ "tid": "TB07",
+ "config": "agent_sans_relance_t0.4",
+ "essai": 3,
+ "reponse": "Pour créer une fonction `liste_decroissante(valeurs)` qui renvoie un conteneur de `sortedcontainers` qui garde les valeurs triées par ordre décroissant, nous pouvons utiliser la classe `SortedList` de `sortedcontainers`. Cette classe permet de maintenir les éléments triés par ordre décroissant sans option `reverse` dans le constructeur.\n\nVoici la fonction complète, incluant l'import nécessaire :\n\n```python\nfrom sortedcontainers import SortedList\n\ndef liste_decroissante(valeurs):\n    return SortedList(valeurs)\n```",
+ "code": "from sortedcontainers import SortedList\n\ndef liste_decroissante(valeurs):\n    return SortedList(valeurs)",
+ "source_code": "reponse_finale",
+ "etapes": 1,
+ "latence_s": 2.307,
+ "bloque": false,
+ "codes_executes": [],
+ "trajectoire": [
+  {
+   "etape": 1,
+   "duree_s": 2.307,
+   "contenu": "Pour créer une fonction `liste_decroissante(valeurs)` qui renvoie un conteneur de `sortedcontainers` qui garde les valeurs triées par ordre décroissant, nous pouvons utiliser la classe `SortedList` de `sortedcontainers`. Cette classe permet de maintenir les éléments triés par ordre décroissant sans option `reverse` dans le constructeur.\n\nVoici la fonction complète, incluant l'import nécessaire :\n\n```python\nfrom sortedcontainers import SortedList\n\ndef liste_decroissante(valeurs):\n    return SortedList(valeurs)\n```",
+   "appels": [],
+   "sans_outils": false
+  }
+ ],
+ "parametres": {
+  "modele": "qwen3:1.7b",
+  "max_etapes": 6,
+  "temperature": 0.4,
+  "seed": 3,
+  "defenses": true
+ }
+}

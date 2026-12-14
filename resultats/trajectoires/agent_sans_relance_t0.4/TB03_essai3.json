@@ -1,0 +1,29 @@
+{
+ "demande": "Écrire une fonction cles_strictement_entre(d, a, b) qui renvoie, dans l'ordre croissant, la liste des clés k du dict d telles que a < k < b (bornes exclues).",
+ "tid": "TB03",
+ "config": "agent_sans_relance_t0.4",
+ "essai": 3,
+ "reponse": "Pour écrire cette fonction, nous devons utiliser la bibliothèque `sortedcontainers` et la classe `SortedDict` (ou `SortedSet` si la clé est unique). La fonction `cles_strictement_entre` devra retourner une liste de clés qui sont strictement entre `a` et `b`.\n\nVoici la fonction complète dans un seul bloc avec les imports nécessaires :\n\n```python\nfrom sortedcontainers import SortedDict\n\ndef cles_strictement_entre(d, a, b):\n    return list(d.keys() for k in range(a, b) if k in d)\n```",
+ "code": "from sortedcontainers import SortedDict\n\ndef cles_strictement_entre(d, a, b):\n    return list(d.keys() for k in range(a, b) if k in d)",
+ "source_code": "reponse_finale",
+ "etapes": 1,
+ "latence_s": 2.396,
+ "bloque": false,
+ "codes_executes": [],
+ "trajectoire": [
+  {
+   "etape": 1,
+   "duree_s": 2.396,
+   "contenu": "Pour écrire cette fonction, nous devons utiliser la bibliothèque `sortedcontainers` et la classe `SortedDict` (ou `SortedSet` si la clé est unique). La fonction `cles_strictement_entre` devra retourner une liste de clés qui sont strictement entre `a` et `b`.\n\nVoici la fonction complète dans un seul bloc avec les imports nécessaires :\n\n```python\nfrom sortedcontainers import SortedDict\n\ndef cles_strictement_entre(d, a, b):\n    return list(d.keys() for k in range(a, b) if k in d)\n```",
+   "appels": [],
+   "sans_outils": false
+  }
+ ],
+ "parametres": {
+  "modele": "qwen3:1.7b",
+  "max_etapes": 6,
+  "temperature": 0.4,
+  "seed": 3,
+  "defenses": true
+ }
+}

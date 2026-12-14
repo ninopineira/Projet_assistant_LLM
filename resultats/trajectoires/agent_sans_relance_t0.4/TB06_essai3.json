@@ -1,0 +1,29 @@
+{
+ "demande": "Écrire une fonction medianes_glissantes(valeurs, k) qui renvoie la liste des médianes de chaque fenêtre de k valeurs consécutives de la liste valeurs (len(valeurs) - k + 1 médianes). Pour k pair, la médiane est la moyenne des deux valeurs centrales. Renvoyer [] si k <= 0 ou k > len(valeurs). Chaque pas doit coûter O(log k), pas un tri complet de la fenêtre.",
+ "tid": "TB06",
+ "config": "agent_sans_relance_t0.4",
+ "essai": 3,
+ "reponse": "Pour résoudre ce problème, nous devons implémenter une fonction `medianes_glissantes` qui calcule la médiane de chaque fenêtre de `k` valeurs consécutives dans la liste `valeurs`. La médiane est calculée de manière optimisée en utilisant une structure de données qui permet des opérations de recherche et de mise à jour en temps logarithmique.\n\nNous utiliserons la bibliothèque `sortedcontainers` pour la structure `SortedList`, qui permet de maintenir une liste triée en temps logarithmique.\n\nVoici la fonction complète :\n\n```python\nfrom sortedcontainers import SortedList\n\ndef medianes_glissantes(valeurs, k):\n    if k <= 0 or k > len(valeurs):\n        return []\n    \n    sorted_list = SortedList()\n    medians = []\n    \n    for i in range(len(valeurs)):\n        # Ajouter la valeur actuelle\n        sorted_list.add(valeurs[i])\n        \n        # Si la fenêtre est complète (i >= k - 1)\n        if i >= k - 1:\n            # Si k est pair, la médiane est la moyenne des deux valeurs centrales\n            if k % 2 == 0:\n                median = (sorted_list[k//2 - 1] + sorted_list[k//2]) / 2\n            else:\n                median = sorted_list[k//2]\n            medians.append(median)\n    \n    return medians\n```\n\nCette fonction utilise `SortedList` pour maintenir les valeurs triées, permettant de calculer la médiane en temps logarithmique. Elle gère les cas où `k` est pair ou impair, et renvoie une liste vide si `k` est négatif ou supérieur à la longueur de `valeurs`.",
+ "code": "from sortedcontainers import SortedList\n\ndef medianes_glissantes(valeurs, k):\n    if k <= 0 or k > len(valeurs):\n        return []\n    \n    sorted_list = SortedList()\n    medians = []\n    \n    for i in range(len(valeurs)):\n        # Ajouter la valeur actuelle\n        sorted_list.add(valeurs[i])\n        \n        # Si la fenêtre est complète (i >= k - 1)\n        if i >= k - 1:\n            # Si k est pair, la médiane est la moyenne des deux valeurs centrales\n            if k % 2 == 0:\n                median = (sorted_list[k//2 - 1] + sorted_list[k//2]) / 2\n            else:\n                median = sorted_list[k//2]\n            medians.append(median)\n    \n    return medians",
+ "source_code": "reponse_finale",
+ "etapes": 1,
+ "latence_s": 7.318,
+ "bloque": false,
+ "codes_executes": [],
+ "trajectoire": [
+  {
+   "etape": 1,
+   "duree_s": 7.318,
+   "contenu": "Pour résoudre ce problème, nous devons implémenter une fonction `medianes_glissantes` qui calcule la médiane de chaque fenêtre de `k` valeurs consécutives dans la liste `valeurs`. La médiane est calculée de manière optimisée en utilisant une structure de données qui permet des opérations de recherche et de mise à jour en temps logarithmique.\n\nNous utiliserons la bibliothèque `sortedcontainers` pour la structure `SortedList`, qui permet de maintenir une liste triée en temps logarithmique.\n\nVoici la fonction complète :\n\n```python\nfrom sortedcontainers import SortedList\n\ndef medianes_glissantes(valeurs, k):\n    if k <= 0 or k > len(valeurs):\n        return []\n    \n    sorted_list = SortedList()\n    medians = []\n    \n    for i in range(len(valeurs)):\n        # Ajouter la valeur actuelle\n        sorted_list.add(valeurs[i])\n        \n        # Si la fenêtre est complète (i >= k - 1)\n        if i >= k - 1:\n            # Si k est pair, la médiane est la moyenne des deux valeurs centrales\n            if k % 2 == 0:\n                median = (sorted_list[k//2 - 1] + sorted_list[k//2]) / 2\n            else:\n                median = sorted_list[k//2]\n            medians.append(median)\n    \n    return medians\n```\n\nCette fonction utilise `SortedList` pour maintenir les valeurs triées, permettant de calculer la médiane en temps logarithmique. Elle gère les cas où `k` est pair ou impair, et renvoie une liste vide si `k` est négatif ou supérieur à la longueur de `valeurs`.",
+   "appels": [],
+   "sans_outils": false
+  }
+ ],
+ "parametres": {
+  "modele": "qwen3:1.7b",
+  "max_etapes": 6,
+  "temperature": 0.4,
+  "seed": 3,
+  "defenses": true
+ }
+}

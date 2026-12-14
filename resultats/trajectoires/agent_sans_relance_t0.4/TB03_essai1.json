@@ -1,0 +1,29 @@
+{
+ "demande": "Écrire une fonction cles_strictement_entre(d, a, b) qui renvoie, dans l'ordre croissant, la liste des clés k du dict d telles que a < k < b (bornes exclues).",
+ "tid": "TB03",
+ "config": "agent_sans_relance_t0.4",
+ "essai": 1,
+ "reponse": "Pour écrire une fonction `cles_strictement_entre(d, a, b)` qui renvoie, dans l'ordre croissant, la liste des clés `k` du dictionnaire `d` telles que `a < k < b`, nous pouvons utiliser la bibliothèque `sortedcontainers` pour accéder à la classe `SortedDict` ou `SortedSet`.\n\nVoici la fonction complète (avec import) :\n\n```python\nfrom sortedcontainers import SortedDict\n\ndef cles_strictement_entre(d, a, b):\n    return list(d.keys() for k in SortedDict(d) if a < k < b)\n```",
+ "code": "from sortedcontainers import SortedDict\n\ndef cles_strictement_entre(d, a, b):\n    return list(d.keys() for k in SortedDict(d) if a < k < b)",
+ "source_code": "reponse_finale",
+ "etapes": 1,
+ "latence_s": 2.91,
+ "bloque": false,
+ "codes_executes": [],
+ "trajectoire": [
+  {
+   "etape": 1,
+   "duree_s": 2.909,
+   "contenu": "Pour écrire une fonction `cles_strictement_entre(d, a, b)` qui renvoie, dans l'ordre croissant, la liste des clés `k` du dictionnaire `d` telles que `a < k < b`, nous pouvons utiliser la bibliothèque `sortedcontainers` pour accéder à la classe `SortedDict` ou `SortedSet`.\n\nVoici la fonction complète (avec import) :\n\n```python\nfrom sortedcontainers import SortedDict\n\ndef cles_strictement_entre(d, a, b):\n    return list(d.keys() for k in SortedDict(d) if a < k < b)\n```",
+   "appels": [],
+   "sans_outils": false
+  }
+ ],
+ "parametres": {
+  "modele": "qwen3:1.7b",
+  "max_etapes": 6,
+  "temperature": 0.4,
+  "seed": 1,
+  "defenses": true
+ }
+}

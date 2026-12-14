@@ -1,0 +1,29 @@
+{
+ "demande": "Écrire une fonction cles_strictement_entre(d, a, b) qui renvoie, dans l'ordre croissant, la liste des clés k du dict d telles que a < k < b (bornes exclues).",
+ "tid": "TB03",
+ "config": "agent_sans_relance_t0.4",
+ "essai": 4,
+ "reponse": "Pour créer la fonction `cles_strictement_entre(d, a, b)`, nous devons :\n\n1. Vérifier que `d` est un dictionnaire.\n2. Vérifier que `a` et `b` sont des nombres.\n3. Retourner une liste des clés de `d` qui sont strictement entre `a` et `b`.\n\nVoici la fonction complète dans un seul bloc Python, avec l'import nécessaire :\n\n```python\nfrom sortedcontainers import SortedDict\n\ndef cles_strictement_entre(d, a, b):\n    return [k for k in d if a < k < b]\n```",
+ "code": "from sortedcontainers import SortedDict\n\ndef cles_strictement_entre(d, a, b):\n    return [k for k in d if a < k < b]",
+ "source_code": "reponse_finale",
+ "etapes": 1,
+ "latence_s": 2.672,
+ "bloque": false,
+ "codes_executes": [],
+ "trajectoire": [
+  {
+   "etape": 1,
+   "duree_s": 2.671,
+   "contenu": "Pour créer la fonction `cles_strictement_entre(d, a, b)`, nous devons :\n\n1. Vérifier que `d` est un dictionnaire.\n2. Vérifier que `a` et `b` sont des nombres.\n3. Retourner une liste des clés de `d` qui sont strictement entre `a` et `b`.\n\nVoici la fonction complète dans un seul bloc Python, avec l'import nécessaire :\n\n```python\nfrom sortedcontainers import SortedDict\n\ndef cles_strictement_entre(d, a, b):\n    return [k for k in d if a < k < b]\n```",
+   "appels": [],
+   "sans_outils": false
+  }
+ ],
+ "parametres": {
+  "modele": "qwen3:1.7b",
+  "max_etapes": 6,
+  "temperature": 0.4,
+  "seed": 4,
+  "defenses": true
+ }
+}
