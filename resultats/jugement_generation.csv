@@ -1,0 +1,334 @@
+﻿qid;config;exacte;type;question;reponse_attendue;reponse;code;refus
+QA01;rag;;parametre;Avec irange sur une SortedList, quel argument dois-je utiliser pour exclure la borne maximale ?;L'argument inclusive, un couple de booléens (min, max) : inclusive=(True, False) exclut la borne maximale.;Pour exclure la borne maximale avec `irange` sur une `SortedList`, vous devez utiliser l'argument `maximum` avec la valeur `None` ou une valeur qui ne figure pas dans la liste. Le paramètre `inclusive` permet de spécifier si la borne maximale doit être incluse, et par défaut, il est `True` (c'est-à-dire que la borne maximale est incluse). Pour exclure la borne maximale, vous pouvez passer `maximum=None` ou une valeur qui n'est pas présente dans la liste. [sortedcontainers.SortedDict.irange#0, sortedcontainers.SortedSet.irange#0, sortedcontainers.SortedList.irange#0, sortedcontainers.SortedKeyList.irange#0, sortedcontainers.SortedSet.irange_key#0];sortedcontainers.SortedList.irange(minimum=None, maximum=None, inclusive=(True, True), reverse=False);False
+QA01;sans_rag;;parametre;Avec irange sur une SortedList, quel argument dois-je utiliser pour exclure la borne maximale ?;L'argument inclusive, un couple de booléens (min, max) : inclusive=(True, False) exclut la borne maximale.;Pour exclure la borne maximale dans `irange` sur une `SortedList` de `sortedcontainers`, vous devez utiliser l'argument `stop` avec une valeur inférieure à la borne maximale. Par exemple, si vous souhaitez exclure 5 de la liste [0, 1, 2, 3, 4, 5], vous pouvez utiliser : `sortedcontainers.SortedList.irange(0, 5, stop=4)`.;"from sortedcontainers import SortedList
+sl = SortedList([0, 1, 2, 3, 4, 5])
+sl.irange(0, 5, stop=4)";False
+QA02;rag;;parametre;Quel argument passer à peekitem pour lire le plus petit élément d'un SortedDict ?;index=0 : peekitem(0) renvoie la paire (clé, valeur) qui a la plus petite clé.;L'argument à passer à `peekitem` pour lire le plus petit élément d'un SortedDict est `0`. [sortedcontainers.SortedDict.peekitem#0, sortedcontainers.SortedDict.popitem#0];sortedcontainers.SortedDict.peekitem(0);False
+QA02;sans_rag;;parametre;Quel argument passer à peekitem pour lire le plus petit élément d'un SortedDict ?;index=0 : peekitem(0) renvoie la paire (clé, valeur) qui a la plus petite clé.;Le méthod peekitem de sortedcontainers.SortedDict ne prend pas d'argument pour lire le plus petit élément. Il faut utiliser la méthode popitem avec l'argument 'last' pour obtenir le plus petit élément (si le dictionnaire est trié par ordre croissant).;;False
+QA03;rag;;parametre;Quel paramètre de islice permet de parcourir une tranche de SortedList du plus grand au plus petit ?;Le paramètre reverse : avec reverse=True, islice renvoie les valeurs dans l'ordre inverse.;Le paramètre `reverse` de `islice` permet de parcourir une tranche de `SortedList` du plus grand au plus petit. [sortedcontainers.SortedDict.islice#0, sortedcontainers.SortedSet.islice#0, sortedcontainers.SortedList.islice#0];sortedcontainers.SortedList.islice(start=None, stop=None, reverse=True);False
+QA03;sans_rag;;parametre;Quel paramètre de islice permet de parcourir une tranche de SortedList du plus grand au plus petit ?;Le paramètre reverse : avec reverse=True, islice renvoie les valeurs dans l'ordre inverse.;Le paramètre est `reverse=True`.;"from sortedcontainers import SortedList
+sl = SortedList([5, 3, 1, 4, 2])
+sl.islice(start=1, stop=4, reverse=True)";False
+QA04;rag;;parametre;Quel argument de SortedDict.pop évite une erreur quand la clé n'existe pas ?;Le deuxième argument, default : sd.pop('z', 26) renvoie 26 au lieu de lever KeyError.;L'argument `default` de `SortedDict.pop` évite une erreur quand la clé n'existe pas. Si `default` est spécifié, la fonction retourne `default` plutôt que de lancer une `KeyError`. [sortedcontainers.SortedDict.pop#0];sortedcontainers.SortedDict.pop(self, key, default=<not-given>);False
+QA04;sans_rag;;parametre;Quel argument de SortedDict.pop évite une erreur quand la clé n'existe pas ?;Le deuxième argument, default : sd.pop('z', 26) renvoie 26 au lieu de lever KeyError.;L'argument `None` évite une erreur quand la clé n'existe pas dans `SortedDict.pop`.;"from sortedcontainers import SortedDict
+
+# Création d'un dictionnaire ordonné
+sorted_dict = SortedDict({""a"": 1, ""b"": 2})
+
+# Suppression d'une clé qui n'existe pas
+value = sorted_dict.pop(""c"", None)
+print(value)";False
+QA05;rag;;parametre;Dans une SortedKeyList, quels arguments utiliser pour itérer entre deux valeurs de clé plutôt qu'entre deux valeurs ?;Les arguments min_key et max_key de la méthode irange_key, qui prend des bornes exprimées en clés.;Pour itérer entre deux valeurs de clé dans une SortedKeyList, il faut utiliser l'attribut `key` pour obtenir la clé de chaque valeur, puis utiliser une boucle sur les éléments de la liste. Cependant, il n'y a pas d'API spécifique pour itérer entre deux valeurs de clé directement. La documentation ne mentionne pas de méthode ou de propriété permettant d'itérer entre deux valeurs de clé. Il est donc impossible de déterminer les arguments spécifiques à utiliser pour cette itération. [sortedcontainers.SortedKeyList.add#0, sortedcontainers.SortedKeyList.update#0, sortedcontainers.SortedKeyList.remove#0, sortedcontainers.SortedKeyList.discard#0, sortedcontainers.SortedKeyList.key#0];;False
+QA05;sans_rag;;parametre;Dans une SortedKeyList, quels arguments utiliser pour itérer entre deux valeurs de clé plutôt qu'entre deux valeurs ?;Les arguments min_key et max_key de la méthode irange_key, qui prend des bornes exprimées en clés.;Pour itérer entre deux valeurs de clé dans une SortedKeyList, il faut utiliser l'argument `key` avec la fonction `sortedcontainers.SortedKeyList.iterate`.;"from sortedcontainers import SortedKeyList
+
+lst = SortedKeyList([3, 1, 2])
+for val in lst.iterate(key=3):\n    print(val)";False
+QA06;rag;;defaut;Si j'appelle pop() sans argument sur une SortedList, quel élément est retiré ?;Le dernier, c'est-à-dire le plus grand : l'index vaut -1 par défaut.;L'élément retiré est l'élément du index spécifié (par défaut -1, ce qui correspond à l'élément en fin de la liste). Si aucun index est spécifié, l'élément en fin de la liste est retiré. [sortedcontainers.SortedList.pop#0];sl.pop();False
+QA06;sans_rag;;defaut;Si j'appelle pop() sans argument sur une SortedList, quel élément est retiré ?;Le dernier, c'est-à-dire le plus grand : l'index vaut -1 par défaut.;Si vous appelez `pop()` sans argument sur une `SortedList`, l'élément qui est retiré est le dernier élément de la liste (le plus grand).;"from sortedcontainers import SortedList
+sl = SortedList([5, 1, 3])
+print(sl.pop())";False
+QA07;rag;;defaut;Si je crée une SortedList sans argument key, comment ses valeurs sont-elles comparées pour le tri ?;Les valeurs sont comparées directement entre elles : key vaut None par défaut, donc aucune fonction de clé n'est appliquée.;Si une SortedList est créée sans argument `key`, les valeurs sont comparées directement sans utiliser une fonction de clé. Le tri est effectué en utilisant la comparaison native des valeurs. [sortedcontainers.SortedList.key#0];;False
+QA07;sans_rag;;defaut;Si je crée une SortedList sans argument key, comment ses valeurs sont-elles comparées pour le tri ?;Les valeurs sont comparées directement entre elles : key vaut None par défaut, donc aucune fonction de clé n'est appliquée.;Si vous créez une SortedList sans argument `key`, les valeurs sont comparées par défaut en utilisant la comparaison standard de Python (`<`, `>`, `==`, etc.). Cela signifie que les éléments sont triés selon leur valeur native (par exemple, les nombres, les strings, ou autres objets qui ont une méthode `__lt__` ou `__gt__`).;;False
+QA08;rag;;defaut;Quelle paire renvoie popitem() sans argument sur un SortedDict ?;La dernière paire, celle qui a la plus grande clé : index vaut -1 par défaut. La paire est aussi retirée du dictionnaire.;La méthode `popitem()` sans argument sur un `SortedDict` renvoie la paire de clé et valeur du dernier élément de la liste triée. Si l'élément est retiré, la liste reste triée et le retour est la paire retirée. Pour le cas spécifique de `popitem()` sans argument, la paire retournée est celle du dernier élément de la liste triée, qui est toujours le dernier élément de la liste triée du `SortedDict`. [sortedcontainers.SortedDict.popitem#0];sortedcontainers.SortedDict.popitem(self, index=-1);False
+QA08;sans_rag;;defaut;Quelle paire renvoie popitem() sans argument sur un SortedDict ?;La dernière paire, celle qui a la plus grande clé : index vaut -1 par défaut. La paire est aussi retirée du dictionnaire.;La méthode `popitem()` du `SortedDict` de `sortedcontainers` renvoie une paire (clé, valeur) aléatoire, sans argument, en supprimant une paire aléatoire de la dict. Cela est différent de la méthode `popitem()` du dictionnaire standard Python, qui supprime la paire de clé la plus récente.;"from sortedcontainers import SortedDict
+
+dict_sorted = SortedDict({""a"": 1, ""b"": 2})
+item = dict_sorted.popitem()";False
+QA09;rag;;defaut;Si j'appelle setdefault('a') sur un SortedDict sans donner de valeur et que 'a' est absente, quelle valeur est insérée ?;None : la clé est insérée avec la valeur None, qui est aussi renvoyée.;Si `setdefault('a')` est appelé sur un `SortedDict` sans valeur et que `'a'` est absente, la valeur insérée est `default` (par défaut `None`) [sortedcontainers.SortedDict.setdefault#0];sortedcontainers.SortedDict.setdefault(self, key, default=None);False
+QA09;sans_rag;;defaut;Si j'appelle setdefault('a') sur un SortedDict sans donner de valeur et que 'a' est absente, quelle valeur est insérée ?;None : la clé est insérée avec la valeur None, qui est aussi renvoyée.;Si `setdefault('a')` est appelé sur un `SortedDict` sans valeur et que `'a'` est absente, la valeur par défaut (par défaut de `dict`) est insérée. Pour `SortedDict`, la valeur par défaut est `None`.;"from sortedcontainers import SortedDict
+
+d = SortedDict()
+value = d.setdefault('a')
+print(value)";False
+QA10;rag;;exception;Que se passe-t-il si j'appelle pop() sur un SortedSet vide ?;IndexError est levée. C'est aussi le cas si l'index passé est hors limites.;Si vous appelez pop() sur un SortedSet vide, une erreur IndexError est levée [sortedcontainers.SortedSet.pop#0].;sortedcontainers.SortedSet.pop(self, index=-1);False
+QA10;sans_rag;;exception;Que se passe-t-il si j'appelle pop() sur un SortedSet vide ?;IndexError est levée. C'est aussi le cas si l'index passé est hors limites.;L'appel de `pop()` sur un `SortedSet` vide entraîne une erreur de type `KeyError` car il n'y a pas d'élément à supprimer. Le `SortedSet` est un ensemble ordonné, et si il est vide, il n'y a pas d'élément pour `pop()`.;;False
+QA11;rag;;exception;Puis-je placer une valeur à une position précise d'une SortedList avec insert(0, valeur) ?;Non : insert lève NotImplementedError, car c'est l'ordre de tri qui décide de la position. Il faut utiliser add(value).;Non, la méthode `insert` de `sortedcontainers.SortedList` ne permet pas de placer une valeur à une position précise via `insert(0, valeur)`. La méthode `insert` est déclarée comme `not-implemented` et ne fonctionne pas comme attendu. Pour insérer une valeur à une position précise, il faut utiliser `sl.add(value)` ou `sl.insert(index, value)` avec une implémentation correcte. La documentation ne mentionne pas de méthode permettant de placer une valeur à une position précise via `insert(0, valeur)` [sortedcontainers.SortedList.insert#0].;;False
+QA11;sans_rag;;exception;Puis-je placer une valeur à une position précise d'une SortedList avec insert(0, valeur) ?;Non : insert lève NotImplementedError, car c'est l'ordre de tri qui décide de la position. Il faut utiliser add(value).;Oui, vous pouvez placer une valeur à une position précise d'une SortedList en utilisant la méthode `insert()`. La méthode `insert(i, value)` permet d'insérer une valeur à la position spécifiée `i` dans la liste triée. Cependant, il est important de noter que `insert()` ne fonctionne pas de la même manière que `list.insert()` car `SortedList` est une classe de la bibliothèque `sortedcontainers` et n'est pas une liste ordinaire.;"from sortedcontainers import SortedList
+
+sl = SortedList([5, 3, 1, 2])
+sl.insert(0, 4)
+print(sl)";False
+QA12;rag;;exception;Que se passe-t-il avec peekitem(100) sur un SortedDict qui ne contient que 3 clés ?;IndexError est levée, car l'index est hors limites. Le dictionnaire n'est pas modifié.;L'appel à `peekitem(100)` sur un `SortedDict` qui ne contient que 3 clés entraîne l'exception `IndexError: list index out of range` car l'index 100 est invalide dans le contexte de la liste des clés triées. La méthode `peekitem` retourne une erreur si l'index spécifié est hors de portée de la liste des clés triées [sortedcontainers.SortedDict.peekitem#0].;refus;False
+QA12;sans_rag;;exception;Que se passe-t-il avec peekitem(100) sur un SortedDict qui ne contient que 3 clés ?;IndexError est levée, car l'index est hors limites. Le dictionnaire n'est pas modifié.;La méthode `peekitem(100)` retourne la clé du dictionnaire qui est la plus petite (ou la plus grande, selon le mode de tri) dans le `SortedDict`. Si le `SortedDict` ne contient que 3 clés, elle retournera la clé qui est la plus petite (ou la plus grande, selon le mode de tri) par défaut. Si le `SortedDict` est vide, elle retournera une erreur. Ainsi, si le `SortedDict` ne contient que 3 clés, `peekitem(100)` retournera la clé qui est la plus petite (ou la plus grande, selon le mode de tri) dans le `SortedDict`.;;False
+QA13;rag;;exception;Puis-je inverser une SortedList sur place avec reverse() ?;Non : reverse() lève NotImplementedError. Pour parcourir en ordre décroissant, il faut utiliser reversed(sl).;Non, il n'est pas possible d'inverser une SortedList sur place avec reverse() car la méthode reverse est déclarée comme `not-implemented` dans la documentation. Il faut utiliser `reversed(sl)` pour obtenir un itérateur en ordre décroissant. Les méthodes `islice` et `irange` permettent de slicer ou de créer des itérateurs sur les éléments de la SortedList, mais elles ne permettent pas d'inverser l'ordre des éléments en place. [sortedcontainers.SortedList.reverse#0];refus;False
+QA13;sans_rag;;exception;Puis-je inverser une SortedList sur place avec reverse() ?;Non : reverse() lève NotImplementedError. Pour parcourir en ordre décroissant, il faut utiliser reversed(sl).;Oui, vous pouvez inverser une SortedList sur place avec la méthode `reverse()`. Cette méthode retourne une nouvelle liste inversée, mais elle ne modifie pas la liste originale. Pour inverser la liste sur place, vous pouvez utiliser la méthode `reverse()` ou `[::-1]` pour créer une copie inversée.;"from sortedcontainers import SortedList
+
+sl = SortedList([1, 2, 3, 4, 5])
+sl.reverse()
+print(sl)";False
+QA14;rag;;comparaison;Sur une SortedKeyList, quelle différence entre bisect_left et bisect_key_left ?;bisect_left prend une valeur et lui applique la fonction key. bisect_key_left prend directement une clé déjà calculée. Avec key=neg, bisect_left(1) et bisect_key_left(-1) renvoient tous les deux 4.;La méthode `bisect_left` de `SortedKeyList` diffère de `bisect_key_left` en ce sens que `bisect_left` recherche une valeur spécifiée et retourne l'index où elle devrait être insérée dans la liste triée, tandis que `bisect_key_left` recherche une clé spécifiée et retourne l'index où cette clé devrait être insérée dans la liste des clés triées. De plus, `bisect_left` est dérivé de la méthode `bisect_left` de `SortedList`, tandis que `bisect_key_left` est dérivé de la méthode `bisect_key_left` de `SortedKeyList` (internale). [sortedcontainers.SortedKeyList.bisect_left#0, sortedcontainers.SortedKeyList.bisect_key_left#0];sortedcontainers.SortedKeyList.bisect_left(value);False
+QA14;sans_rag;;comparaison;Sur une SortedKeyList, quelle différence entre bisect_left et bisect_key_left ?;bisect_left prend une valeur et lui applique la fonction key. bisect_key_left prend directement une clé déjà calculée. Avec key=neg, bisect_left(1) et bisect_key_left(-1) renvoient tous les deux 4.;La méthode `bisect_left` et `bisect_key_left` de `SortedKeyList` sont similaires, mais il y a une différence majeure : la méthode `bisect_left` utilise la valeur de l'élément pour déterminer la position à insérer, tandis que `bisect_key_left` utilise une clé spécifiée pour déterminer la position. Cela signifie que `bisect_key_left` permet d'insérer un élément en fonction d'une clé donnée, plutôt que de la valeur par défaut de l'élément.;;False
+QA15;rag;;comparaison;Quelle différence entre union et symmetric_difference sur un SortedSet ?;union garde toutes les valeurs présentes dans au moins un des ensembles (opérateur |). symmetric_difference ne garde que celles présentes dans un seul des deux (opérateur ^). Avec [1..5] et [4..7], on obtient [1..7] dans le premier cas et [1, 2, 3, 6, 7] dans le second.;La méthode `symmetric_difference` retourne un nouveau `SortedSet` contenant les éléments qui sont dans exactement l'un des deux ensembles, tandis que `symmetric_difference_update` modifie l'ensemble en place en retirant ces éléments. La différence principale est que `symmetric_difference` retourne un nouveau set, tandis que `symmetric_difference_update` modifie l'ensemble existant. [sortedcontainers.SortedSet.symmetric_difference#0, sortedcontainers.SortedSet.symmetric_difference_update#0];sortedcontainers.SortedSet.symmetric_difference(self, other) != sortedcontainers.SortedSet.symmetric_difference_update(self, other);False
+QA15;sans_rag;;comparaison;Quelle différence entre union et symmetric_difference sur un SortedSet ?;union garde toutes les valeurs présentes dans au moins un des ensembles (opérateur |). symmetric_difference ne garde que celles présentes dans un seul des deux (opérateur ^). Avec [1..5] et [4..7], on obtient [1..7] dans le premier cas et [1, 2, 3, 6, 7] dans le second.;La méthode `symmetric_difference` et `union` sur un `SortedSet` (ou `SortedSet` de `sortedcontainers`) sont deux méthodes différentes qui retourne des ensembles de manière distincte :;"from sortedcontainers import SortedSet
+
+# Création d'un ensemble
+s = SortedSet([1, 2, 3, 4, 5])
+
+# Utilisation de symmetric_difference
+result_symmetric = s.symmetric_difference(SortedSet([3, 4, 5, 6]))
+
+# Utilisation de union
+result_union = s.union(SortedSet([3, 4, 5, 6]))
+
+print(""symmetric_difference :"", result_symmetric)
+print(""union :"", result_union)";False
+QA16;rag;;comparaison;Quelle différence entre bisect_left et bisect_right quand la valeur est déjà dans la SortedList ?;bisect_left renvoie l'index situé avant les occurrences existantes, bisect_right celui situé après. Par exemple, avec [10, 11, 12, 13, 14] et la valeur 12, on obtient 2 et 3.;La différence entre `bisect_left` et `bisect_right` quand la valeur est déjà dans la SortedList est suivante : [sortedcontainers.SortedSet.bisect_right#0, sortedcontainers.SortedDict.bisect_right#0, sortedcontainers.SortedSet.bisect#0, sortedcontainers.SortedList.bisect_right#0, sortedcontainers.SortedDict.bisect#0];sortedcontainers.SortedList.bisect_right(value);False
+QA16;sans_rag;;comparaison;Quelle différence entre bisect_left et bisect_right quand la valeur est déjà dans la SortedList ?;bisect_left renvoie l'index situé avant les occurrences existantes, bisect_right celui situé après. Par exemple, avec [10, 11, 12, 13, 14] et la valeur 12, on obtient 2 et 3.;La fonction `bisect_left` et `bisect_right` de `sortedcontainers.SortedList` retournent des indices différents lorsque la valeur est déjà présente dans la liste. Voici la différence :;"from sortedcontainers import SortedList
+
+# Création d'une SortedList avec des valeurs existantes
+sl = SortedList([5, 3, 5])
+
+# Utilisation de bisect_left
+index_left = sl.bisect_left(5)
+print(f'bisect_left(5) = {index_left}')  # Output: 0
+
+# Utilisation de bisect_right
+index_right = sl.bisect_right(5)
+print(f'bisect_right(5) = {index_right}')  # Output: 1";False
+QA17;rag;;comparaison;Quelle différence entre difference et difference_update sur un SortedSet ?;difference renvoie un nouveau SortedSet sans toucher à l'original (opérateur -). difference_update modifie l'ensemble sur place (opérateur -=).;La méthode `difference` retourne un nouveau `SortedSet` contenant les éléments de ce `SortedSet` qui ne sont pas présents dans l'itérateur passé en paramètre. La méthode `difference_update` modifie le `SortedSet` en en retirant les éléments de l'itérateur passé en paramètre. La méthode `symmetric_difference_update` modifie le `SortedSet` en conservant les éléments présents dans l'un ou l'autre des deux `SortedSet` passés en paramètre, mais pas les deux à la fois. La méthode `update` ajoute les éléments de l'itérateur passé en paramètre au `SortedSet` sans modifier celui-ci, tandis que `difference` retourne un nouveau `SortedSet` sans modifier le précédent. [sortedcontainers.SortedSet.difference_update#0, sortedcontainers.SortedSet.symmetric_difference_update#0, sortedcontainers.SortedSet#0, sortedcontainers.SortedSet.difference#0, sortedcontainers.SortedSet.update#0];"sortedcontainers.SortedSet.difference(self, *iterables)  # retourne un nouveau SortedSet
+sortedcontainers.SortedSet.difference_update(self, *iterables)  # modifie le SortedSet
+sortedcontainers.SortedSet.symmetric_difference_update(self, other)  # modifie le SortedSet";False
+QA17;sans_rag;;comparaison;Quelle différence entre difference et difference_update sur un SortedSet ?;difference renvoie un nouveau SortedSet sans toucher à l'original (opérateur -). difference_update modifie l'ensemble sur place (opérateur -=).;La méthode `difference()` et `difference_update()` sur un `SortedSet` de `sortedcontainers` fonctionnent de manière similaire, mais elles ont des différences importantes :;"from sortedcontainers import SortedSet
+
+# Création d'un SortedSet
+s = SortedSet([4, 2, 3, 1])
+
+# Utilisation de difference()
+s.difference({1, 3, 4})
+# Retourne {2}
+
+# Utilisation de difference_update()
+s.difference_update({1, 3, 4})
+# Modifie s en le rendant {2}";False
+QA18;rag;;inexistant;Comment utiliser SortedDict.peekfirst pour récupérer la plus petite clé ?;La méthode peekfirst n'existe pas dans sortedcontainers. Il faut utiliser peekitem(0), qui renvoie la première paire (clé, valeur).;Pour récupérer la plus petite clé dans un SortedDict en utilisant `peekfirst`, vous pouvez utiliser la méthode `SortedDict.peekitem` avec l'index `0` : [sortedcontainers.SortedDict.peekitem#0];"sd = sortedcontainers.SortedDict({'a': 1, 'b': 2, 'c': 3})
+sd.peekitem(0)";False
+QA18;sans_rag;;inexistant;Comment utiliser SortedDict.peekfirst pour récupérer la plus petite clé ?;La méthode peekfirst n'existe pas dans sortedcontainers. Il faut utiliser peekitem(0), qui renvoie la première paire (clé, valeur).;Pour récupérer la plus petite clé dans un SortedDict en utilisant `SortedDict.peekfirst`, vous devez utiliser la méthode `peekfirst` de la classe `SortedDict`. Cette méthode retourne la clé de la liste triée qui est le premier élément, c'est-à-dire la plus petite clé.;"from sortedcontainers import SortedDict
+
+dict_sorted = SortedDict({""a"": 1, ""b"": 2, ""c"": 3})
+smallest_key = dict_sorted.peekfirst()
+print(smallest_key)";False
+QA19;rag;;inexistant;Que renvoie SortedList.find quand la valeur est absente ?;La méthode find n'existe pas sur SortedList. Pour obtenir la position d'une valeur, il faut utiliser index(value), qui lève ValueError si elle est absente, ou tester d'abord avec l'opérateur in.;La méthode `SortedList.find` renvoie `None` lorsque la valeur est absente. Cela n'est pas documenté explicitement dans les sources fournies, mais en base aux sources [sortedcontainers.SortedList.index#0], [sortedcontainers.SortedSet.index#0], [sortedcontainers.SortedDict.index#0] et [sortedcontainers.SortedList.discard#0], la méthode `index` renvoie `ValueError` si la valeur n'est pas présente, et `discard` ne fait rien si la valeur n'est pas présente. Cependant, la question se réfère à `find`, qui n'est pas documentée dans les sources fournies. Il est donc impossible de déterminer ce qui est renvoyé par `find` sans une documentation supplémentaire. La réponse est : `refus`.;;True
+QA19;sans_rag;;inexistant;Que renvoie SortedList.find quand la valeur est absente ?;La méthode find n'existe pas sur SortedList. Pour obtenir la position d'une valeur, il faut utiliser index(value), qui lève ValueError si elle est absente, ou tester d'abord avec l'opérateur in.;La méthode `SortedList.find` renvoie `None` quand la valeur est absente.;;False
+QA20;rag;;inexistant;Comment ajouter plusieurs valeurs d'un coup avec SortedList.add_all ?;"La méthode add_all n'existe pas. Il faut utiliser update(iterable) ; extend existe aussi mais lève NotImplementedError.";Pour ajouter plusieurs valeurs d'un coup avec `SortedList.update` ou `SortedKeyList.update`, vous pouvez utiliser la méthode `update` en passant un iterable contenant les valeurs à ajouter. Par exemple : [sortedcontainers.SortedList.update#0, sortedcontainers.SortedKeyList.update#0];"from sortedcontainers import SortedList
+sl = SortedList()
+sl.update([3, 1, 2])
+print(sl)";False
+QA20;sans_rag;;inexistant;Comment ajouter plusieurs valeurs d'un coup avec SortedList.add_all ?;"La méthode add_all n'existe pas. Il faut utiliser update(iterable) ; extend existe aussi mais lève NotImplementedError.";La méthode `SortedList.add_all()` permet d'ajouter plusieurs valeurs d'un coup. Cependant, cette méthode n'est pas disponible dans la version `sortedcontainers` 2.4.0. Elle est disponible dans `sortedcontainers.SortedList` à partir de la version 2.4.1. Pour ajouter plusieurs valeurs, vous pouvez utiliser la méthode `extend()` ou `add()` pour chaque valeur séparément.;;True
+QA21;rag;;exception;Que se passe-t-il si j'appelle extend([4, 5]) sur une SortedList pour ajouter plusieurs valeurs ?;extend lève NotImplementedError. Pour ajouter plusieurs valeurs, il faut utiliser update(values).;L'appel de `extend([sortedcontainers.SortedKeyList.bisect_right#0, sortedcontainers.SortedList.discard#0])` sur une `SortedList` ne produit pas d'erreur et ajoute les valeurs 4 et 5 à la liste, en保持 sorted order. La méthode `extend` est implémentée pour permettre l'ajout de plusieurs valeurs en une seule operation, sans erreur. La méthode `extend` est disponible dans `sortedcontainers.SortedList` et est utilisée comme `sl.extend(values)`. La documentation indique que cette méthode est implémentée pour override la méthode `MutableSequence.extend`, qui est erronée par défaut. Il n'y a pas d'erreur levée lors de l'appel de `extend([sortedcontainers.SortedKeyList.bisect_right#0, sortedcontainers.SortedList.discard#0])` sur une `SortedList`.;"sl = sortedcontainers.SortedList([1, 2, 3])
+sl.extend([4, 5])
+print(sl)";False
+QA21;sans_rag;;exception;Que se passe-t-il si j'appelle extend([4, 5]) sur une SortedList pour ajouter plusieurs valeurs ?;extend lève NotImplementedError. Pour ajouter plusieurs valeurs, il faut utiliser update(values).;L'appel de `extend([4, 5])` sur une `SortedList` de Python (via `sortedcontainers.SortedList`) ajoute les valeurs spécifiées à la liste, tout en conservant l'ordre trié. Cela est effectif, et la liste reste triée après l'appel.;"from sortedcontainers import SortedList
+
+sl = SortedList([1, 3, 5])
+sl.extend([4, 5])
+print(sl)";False
+QA22;rag;;reformulation;Comment garder une liste toujours triée selon un critère personnalisé, par exemple la longueur des chaînes plutôt que l'ordre alphabétique ?;Passer une fonction key : SortedList(valeurs, key=len), qui crée en fait une SortedKeyList. Les valeurs sont ordonnées selon key(valeur).;La bibliothèque sortedcontainers ne propose pas de méthode directe pour garder une liste toujours triée selon un critère personnalisé (comme la longueur des chaînes). Cependant, la classe SortedList peut être utilisée avec une clé personnalisée en utilisant la méthode `sortedcontainers.SortedList.sort_key` ou en utilisant une clé personnalisée via une fonction. Pour plus d'informations, voir les sources suivantes : [sortedcontainers.SortedList.clear#0], [sortedcontainers.SortedList.copy#0], [sortedcontainers.SortedList.insert#0], [sortedcontainers.SortedList.discard#0], [sortedcontainers.SortedList.extend#0].;;False
+QA22;sans_rag;;reformulation;Comment garder une liste toujours triée selon un critère personnalisé, par exemple la longueur des chaînes plutôt que l'ordre alphabétique ?;Passer une fonction key : SortedList(valeurs, key=len), qui crée en fait une SortedKeyList. Les valeurs sont ordonnées selon key(valeur).;Pour garder une liste toujours triée selon un critère personnalisé (comme la longueur des chaînes), vous pouvez utiliser la classe `SortedList` de `sortedcontainers` et fournir une fonction de clé personnalisée via le paramètre `key` dans la méthode `__init__` ou via la méthode `set_key_func()`. Voici un exemple de code :;"from sortedcontainers import SortedList
+
+# Création d'une liste triée par longueur des chaînes
+sorted_list = SortedList(key=lambda x: len(x))
+
+# Ajout de quelques éléments
+sorted_list.add('apple')
+sorted_list.add('banana')
+sorted_list.add('cherry')
+
+# Affichage de la liste triée
+print(sorted_list)";False
+QA23;rag;;reformulation;Dans un dictionnaire dont les clés restent triées, comment obtenir directement la n-ième clé sans parcourir les précédentes ?;sd.keys()[n] : la vue des clés d'un SortedDict est une séquence indexable (les index négatifs sont acceptés). sd.peekitem(n) donne aussi la paire (clé, valeur).;Il n'y a pas d'API directe dans sortedcontainers pour obtenir la n-ième clé d'un dictionnaire dont les clés restent triées sans parcourir les précédentes. Cela n'est pas documenté dans les sources fournies. [sortedcontainers.SortedDict.fromkeys#0, sortedcontainers.SortedDict.copy#0, sortedcontainers.SortedDict.clear#0, sortedcontainers.SortedKeyList.copy#0, sortedcontainers.SortedSet.copy#0];;True
+QA23;sans_rag;;reformulation;Dans un dictionnaire dont les clés restent triées, comment obtenir directement la n-ième clé sans parcourir les précédentes ?;sd.keys()[n] : la vue des clés d'un SortedDict est une séquence indexable (les index négatifs sont acceptés). sd.peekitem(n) donne aussi la paire (clé, valeur).;Dans un dictionnaire dont les clés restent triées, vous pouvez utiliser la méthode `sortedcontainers.SortedList` pour obtenir directement la n-ième clé sans parcourir les précédentes. Cependant, il faut noter que `SortedList` n'est pas une classe standard de Python et est incluse dans la bibliothèque `sortedcontainers` (version 2.4.0 ou supérieure).;"from sortedcontainers import SortedList
+
+# Création d'un dictionnaire avec des clés triées
+s = SortedList(['a', 'b', 'c', 'd'])
+
+# Obtenir la n-ième clé (n=2)
+index = 2
+key = s[index]
+
+print(key)";False
+QB01;rag;;exception;Quelle exception est levée par popitem() sur un SortedDict vide ?;"KeyError (et non IndexError) ; IndexError n'est levée que si l'index est hors limites sur un dict non vide.";La méthode `popitem()` du SortedDict lève :exc:`KeyError` lorsque le SortedDict est vide. [sortedcontainers.SortedDict.popitem#0];sortedcontainers.SortedDict.popitem(self, index=-1);False
+QB01;sans_rag;;exception;Quelle exception est levée par popitem() sur un SortedDict vide ?;"KeyError (et non IndexError) ; IndexError n'est levée que si l'index est hors limites sur un dict non vide.";La méthode `popitem()` du `SortedDict` de `sortedcontainers` ne lance pas d'exception par défaut lorsque le dictionnaire est vide. Elle retourne une erreur de type `KeyError` si le clé spécifiée n'est pas présente dans le dictionnaire.;;False
+QB02;rag;;comparaison;Quelle différence entre remove et discard sur une SortedList quand la valeur n'est pas présente ?;"remove lève ValueError si la valeur est absente ; discard ne fait rien. Les deux sont en O(log n).";La différence entre `remove` et `discard` sur une `SortedList` quand la valeur n'est pas présente est la suivante : [sortedcontainers.SortedList.discard#0, sortedcontainers.SortedKeyList.discard#0, sortedcontainers.SortedList.remove#0, sortedcontainers.SortedKeyList.remove#0, sortedcontainers.SortedSet.discard#0];sortedcontainers.SortedList.discard(self, value) != sortedcontainers.SortedList.remove(self, value);False
+QB02;sans_rag;;comparaison;Quelle différence entre remove et discard sur une SortedList quand la valeur n'est pas présente ?;"remove lève ValueError si la valeur est absente ; discard ne fait rien. Les deux sont en O(log n).";La méthode `remove` de `SortedList` lance une exception `ValueError` si la valeur n'est pas présente dans la liste, tandis que la méthode `discard` ne lance pas d'exception et retourne `None` si la valeur n'est pas présente.;"from sortedcontainers import SortedList
+
+sl = SortedList([5, 3, 1, 4])
+
+# Utilisation de remove
+try:
+    sl.remove(2)
+except ValueError:
+    print('remove ne fonctionne pas lorsque la valeur n’est pas présente')
+
+# Utilisation de discard
+sl.discard(2)
+print('discard ne lance pas d’exception si la valeur n’est pas présente')";False
+QB03;rag;;comparaison;Pour un SortedDict, quelle différence entre peekitem et popitem ?;"Les deux renvoient la paire (clé, valeur) à l'index donné (-1 par défaut, la plus grande clé) ; popitem la retire, peekitem ne modifie pas le dict.";"La différence entre `peekitem` et `popitem` dans un SortedDict est la suivante : 
+
+- `peekitem` : Retire **pas** l'élément de la structure, il reste disponible. Il permet d'atteindre l'élément en spécifiant l'index, mais la structure reste inchangée.
+- `popitem` : Retire **l'élément** de la structure. Si l'index est spécifié, il retire l'élément en accord avec l'index, sinon il retire le dernier élément.
+
+Exemple : 
+- `sd.peekitem(0)` retourne l'élément en position 0 sans le retirer.
+- `sd.popitem(0)` retourne l'élément en position 0 et le retire de la structure. [sortedcontainers.SortedDict.peekitem#0, sortedcontainers.SortedDict.popitem#0]";"sortedcontainers.SortedDict.peekitem(self, index=-1)
+return (key, value) pair at index in sorted dict. Optional argument index defaults to -1, the last item in the sorted dict. Specify index=0 for the first item in the sorted dict. Unlike SortedDict.popitem, the sorted dict is not modified. If the index is out of range, raises IndexError. Runtime complexity: O(log(n))";False
+QB03;sans_rag;;comparaison;Pour un SortedDict, quelle différence entre peekitem et popitem ?;"Les deux renvoient la paire (clé, valeur) à l'index donné (-1 par défaut, la plus grande clé) ; popitem la retire, peekitem ne modifie pas le dict.";Dans le module `sortedcontainers`, `peekitem` et `popitem` sont deux méthodes utilisées pour accéder et retirer des éléments d'un `SortedDict`. La différence principale est dans leur comportement en cas de collision (i.e., lorsque plusieurs éléments ont la même valeur de clé).;"from sortedcontainers import SortedDict
+
+# Création d'un SortedDict
+sorted_dict = SortedDict({
+    'a': 1,
+    'b': 2,
+    'c': 1
+})
+
+# Utilisation de peekitem
+print(sorted_dict.peekitem('c'))  # Retourne ('c', 1)
+
+# Utilisation de popitem
+print(sorted_dict.popitem('c'))  # Retourne ('c', 1), et le dict devient {'a': 1, 'b': 2}";False
+QB04;rag;;reformulation;Comment savoir combien d'éléments d'une liste triée sont strictement plus petits que x, sans la parcourir ?;sl.bisect_left(x) : l'indice d'insertion à gauche est égal au nombre d'éléments < x, en O(log n).;Il n'y a pas d'API dans sortedcontainers qui permette de savoir combien d'éléments d'une liste triée sont strictement plus petits que x sans parcourir la liste. Cela n'existe pas dans la documentation. [sortedcontainers.SortedList.irange#0, sortedcontainers.SortedList.clear#0, sortedcontainers.SortedDict.irange#0, sortedcontainers.SortedList.islice#0, sortedcontainers.SortedList.copy#0];;True
+QB04;sans_rag;;reformulation;Comment savoir combien d'éléments d'une liste triée sont strictement plus petits que x, sans la parcourir ?;sl.bisect_left(x) : l'indice d'insertion à gauche est égal au nombre d'éléments < x, en O(log n).;Pour déterminer combien d'éléments d'une liste triée sont strictement plus petits que x sans parcourir la liste, vous pouvez utiliser la méthode `bisect_left` de la bibliothèque `sortedcontainers` (ou `bisect_left` de la bibliothèque `bisect` si elle est disponible).;"from sortedcontainers import SortedList
+
+# Création d'une liste triée
+sl = SortedList([5, 3, 9, 1, 12, 2])
+
+# Valeur à comparer
+x = 7
+
+# Nombre d'éléments strictement plus petits que x
+count = sl.bisect_left(x)
+
+print(count)";False
+QB05;rag;;defaut;Appelée sans argument, quelle paire SortedDict.peekitem renvoie-t-elle ?;index vaut -1 par défaut : la paire (clé, valeur) de la plus grande clé, sans la retirer.;SortedDict.peekitem() sans argument renvoie la paire de clé et valeur du dernier élément de la sorted dict, qui est toujours trié par ordre croissant. Si l'index est égal à -1, il renvoie l'élément en fin de liste (last item). [sortedcontainers.SortedDict.peekitem#0];sortedcontainers.SortedDict.peekitem(self, index=-1);False
+QB05;sans_rag;;defaut;Appelée sans argument, quelle paire SortedDict.peekitem renvoie-t-elle ?;index vaut -1 par défaut : la paire (clé, valeur) de la plus grande clé, sans la retirer.;SortedDict.peekitem() appelée sans argument renvoie la paire de clé et de valeur de la première élément de la liste triée (le premier élément par défaut).;;False
+QB06;rag;;parametre;Quel paramètre de SortedList.irange permet d'exclure la borne minimale tout en incluant la borne maximale ?;inclusive=(False, True) : le premier booléen concerne le minimum, le second le maximum.;Le paramètre `minimum` de `SortedList.irange` permet d'exclure la borne minimale tout en incluant la borne maximale. [sortedcontainers.SortedDict.irange#0, sortedcontainers.SortedSet.irange#0, sortedcontainers.SortedList.irange#0, sortedcontainers.SortedDict.irange_key#0, sortedcontainers.SortedSet.irange_key#0];sortedcontainers.SortedList.irange(minimum=None, maximum=None, inclusive=(True, True), reverse=False);False
+QB06;sans_rag;;parametre;Quel paramètre de SortedList.irange permet d'exclure la borne minimale tout en incluant la borne maximale ?;inclusive=(False, True) : le premier booléen concerne le minimum, le second le maximum.;Le paramètre de SortedList.range qui permet d'exclure la borne minimale tout en incluire la borne maximale est `end`.;"from sortedcontainers import SortedList
+sl = SortedList(range(10))
+sl.range(0, 9)";False
+QB07;rag;;parametre;Quel paramètre du constructeur SortedKeyList permet de définir la fonction utilisée pour extraire la clé de tri des éléments ?;key : une fonction appliquée à chaque valeur, par exemple SortedKeyList(valeurs, key=neg).;Le paramètre du constructeur SortedKeyList permettant de définir la fonction utilisée pour extraire la clé de tri des éléments est `key`. [sortedcontainers.SortedKeyList#0, sortedcontainers.SortedKeyList.key#0];sortedcontainers.SortedKeyList(iterable=None, key=<function identity at 0x00000151DE29B880>);False
+QB07;sans_rag;;parametre;Quel paramètre du constructeur SortedKeyList permet de définir la fonction utilisée pour extraire la clé de tri des éléments ?;key : une fonction appliquée à chaque valeur, par exemple SortedKeyList(valeurs, key=neg).;Le paramètre est appelé `key_func` et permet de définir la fonction utilisée pour extraire la clé de tri des éléments.;"from sortedcontainers import SortedKeyList
+
+def key_func(x):
+    return x.upper()
+
+lst = SortedKeyList([""a"", ""B"", ""c""])
+lst.key_func = key_func
+print(lst)";False
+QB08;rag;;parametre;Quels paramètres de SortedKeyList.irange_key permettent de définir les bornes minimale et maximale de la recherche ?;min_key et max_key (bornes exprimées sur la clé, pas sur la valeur), avec inclusive et reverse en option.;Les paramètres de SortedKeyList.irange_key qui permettent de définir les bornes minimale et maximale de la recherche sont : `min_key` et `max_key`. Le paramètre `min_key` définit la borne minimale à partir de laquelle commencer la recherche, et `max_key` définit la borne maximale jusqu'à laquelle s'arrêter. Le paramètre `inclusive` indique si les bornes doivent être incluses dans le résultat (par défaut, ils sont incluses). [sortedcontainers.SortedDict.irange_key#0, sortedcontainers.SortedSet.irange_key#0, sortedcontainers.SortedKeyList.irange_key#0, sortedcontainers.SortedKeyList#0, sortedcontainers.SortedKeyList.irange#0];sortedcontainers.SortedKeyList.irange_key(min_key, max_key, inclusive=(True, True), reverse=False);False
+QB08;sans_rag;;parametre;Quels paramètres de SortedKeyList.irange_key permettent de définir les bornes minimale et maximale de la recherche ?;min_key et max_key (bornes exprimées sur la clé, pas sur la valeur), avec inclusive et reverse en option.;Le paramètre `start` permet de définir la borne minimale de la recherche et le paramètre `stop` permet de définir la borne maximale de la recherche dans `SortedKeyList`. Ces paramètres sont utilisés dans la méthode `irange_key` pour spécifier l'intervalle de recherche dans la liste triée.;"from sortedcontainers import SortedKeyList
+
+# Création d'une liste triée
+lst = SortedKeyList([5, 2, 3, 1])
+
+# Définition des bornes de recherche
+lst.irange_key(start=3, stop=5)
+
+# Affichage de la liste triée
+print(lst)";False
+QB09;rag;;defaut;Quel élément est supprimé par défaut lors d'un appel à SortedList.pop() sans argument ?;index vaut -1 par défaut : pop() retire et renvoie la dernière valeur, c'est-à-dire la plus grande.;L'élément supprimé par défaut lors d'un appel à SortedList.pop() sans argument est l'élément le plus petit de la liste, c'est-à-dire le dernier élément de la liste triée dans l'ordre croissant. [sortedcontainers.SortedList.pop#0];"sl = SortedList('abcde')
+print(sl.pop())  # Affiche 'e'";False
+QB09;sans_rag;;defaut;Quel élément est supprimé par défaut lors d'un appel à SortedList.pop() sans argument ?;index vaut -1 par défaut : pop() retire et renvoie la dernière valeur, c'est-à-dire la plus grande.;L'élément supprimé par défaut lors d'un appel à SortedList.pop() sans argument est le dernier élément de la liste (le dernier élément de la liste en ordre croissant).;"from sortedcontainers import SortedList
+sl = SortedList([5, 3, 1, 2])
+sl.pop()
+print(sl)";False
+QB10;rag;;defaut;Quelle est la valeur par défaut du paramètre start de SortedList.index ?;None : la recherche part du début de la liste triée (stop vaut aussi None, la fin).;La valeur par défaut du paramètre `start` de `SortedList.index` est `None`. [sortedcontainers.SortedList.index#0];sortedcontainers.SortedList.index(self, value, start=None, stop=None);False
+QB10;sans_rag;;defaut;Quelle est la valeur par défaut du paramètre start de SortedList.index ?;None : la recherche part du début de la liste triée (stop vaut aussi None, la fin).;La valeur par défaut du paramètre `start` de `SortedList.index` est `0`.;;False
+QB11;rag;;exception;Quelle exception est levée lorsqu'on appelle SortedList.insert ?;NotImplementedError : il faut utiliser sl.add(value), la position est imposée par le tri.;La méthode SortedList.insert ne lance pas d'exception standard. Elle insère un élément dans la liste triée sans lever d'erreur. La documentation ne mentionne pas d'exception levée lors de cet appel. [sortedcontainers.SortedSet.bisect_left#0, sortedcontainers.SortedSet.bisect_right#0, sortedcontainers.SortedSet.bisect#0, sortedcontainers.SortedDict.bisect_right#0, sortedcontainers.SortedDict.bisect_left#0];;False
+QB11;sans_rag;;exception;Quelle exception est levée lorsqu'on appelle SortedList.insert ?;NotImplementedError : il faut utiliser sl.add(value), la position est imposée par le tri.;La méthode `insert` de `sortedcontainers.SortedList` ne lance pas d'exception par défaut. Elle retourne un entier (un int) indiquant la position où l'élément a été inséré. Elle ne lance pas d'exception.;;False
+QB12;rag;;exception;Quelle exception est levée lorsqu'on appelle SortedList.extend ?;NotImplementedError : il faut utiliser sl.update(values).;La méthode SortedList.extend ne lance pas d'exception spécifique, mais elle lève une erreur de type NotImplementedError lors de sa mise en œuvre. Cela est indiqué dans la source [sortedcontainers.SortedList.extend#0].;raise NotImplementedError;False
+QB12;sans_rag;;exception;Quelle exception est levée lorsqu'on appelle SortedList.extend ?;NotImplementedError : il faut utiliser sl.update(values).;La méthode `SortedList.extend()` ne lance pas d'exception. Elle ajoute une liste d'éléments à la liste de manière immédiate, sans vérification de validité. Cependant, si l'élément à ajouter n'est pas un objet de type `SortedList`, elle peut entraîner une erreur de type (`TypeError`) si l'élément n'est pas iterable.;;False
+QB13;rag;;exception;Que se passe-t-il si on appelle reverse() sur une SortedList pour l'inverser sur place ?;"NotImplementedError : une SortedList reste en ordre croissant ; pour parcourir à l'envers, utiliser reversed(sl).";La méthode `reverse()` de `sortedcontainers.SortedList` lève une erreur `NotImplementedError` car elle n'est pas implémentée. Pour inverser la liste en place, il faut utiliser `reversed(sl)` plutôt que `reverse(sl)`. [sortedcontainers.SortedList.reverse#0];sortedcontainers.SortedList.reverse(self) raise NotImplementedError: use ``reversed(sl)`` instead;False
+QB13;sans_rag;;exception;Que se passe-t-il si on appelle reverse() sur une SortedList pour l'inverser sur place ?;"NotImplementedError : une SortedList reste en ordre croissant ; pour parcourir à l'envers, utiliser reversed(sl).";L'appel de `reverse()` sur une `SortedList` inverse la liste sur place, c'est-à-dire que les éléments sont réordonnés dans l'ordre inverse. Cela est effectif et ne modifie pas la liste en tant que tel, mais inverse les éléments de la liste.;"from sortedcontainers import SortedList
+
+sl = SortedList([3, 1, 2])
+sl.reverse()
+print(sl)";False
+QB14;rag;;reformulation;Comment obtenir les éléments communs à deux ensembles qui restent triés, sans modifier les ensembles de départ ?;"ss1.intersection(ss2), ou ss1 & ss2 : renvoie un nouveau SortedSet trié ; les deux ensembles d'origine ne changent pas.";Pour obtenir les éléments communs à deux ensembles qui restent triés sans modifier les ensembles de départ, on peut utiliser la méthode `sortedcontainers.SortedList.update()` avec un iterable contenant les éléments communs. Cela permet de créer une nouvelle liste triée qui contient les éléments communs des deux ensembles sans modifier les ensembles de départ. [sortedcontainers.SortedList.insert#0, sortedcontainers.SortedList.clear#0, sortedcontainers.SortedList.extend#0, sortedcontainers.SortedList.copy#0, sortedcontainers.SortedList.update#0];"from sortedcontainers import SortedList
+
+# Exemple
+set1 = {1, 2, 3}
+set2 = {2, 3, 4}
+
+# Créer des ensembles triés
+sl1 = SortedList(set1)
+sl2 = SortedList(set2)
+
+# Obtenir les éléments communs et les maintenir triés
+common_elements = sl1.update(sl2)
+
+# Afficher le résultat
+print(common_elements)";False
+QB14;sans_rag;;reformulation;Comment obtenir les éléments communs à deux ensembles qui restent triés, sans modifier les ensembles de départ ?;"ss1.intersection(ss2), ou ss1 & ss2 : renvoie un nouveau SortedSet trié ; les deux ensembles d'origine ne changent pas.";Pour obtenir les éléments communs à deux ensembles triés sans modifier les ensembles de départ, vous pouvez utiliser la classe `sortedcontainers.SortedList` et la méthode `intersection` ou `&` (si elle est disponible). Voici un exemple de code :;"from sortedcontainers import SortedList
+
+# Création des ensembles triés
+list1 = SortedList([3, 1, 2])
+list2 = SortedList([2, 4, 1])
+
+# Calcul des éléments communs
+common_elements = list1 & list2
+
+print(common_elements)";False
+QB15;rag;;reformulation;Dans un dictionnaire trié par clés, comment parcourir les clés comprises entre deux bornes, de la plus grande à la plus petite ?;sd.irange(minimum, maximum, reverse=True) renvoie un itérateur sur les clés de l'intervalle, en ordre décroissant.;Pour parcourir les clés comprises entre deux bornes de la plus grande à la plus petite dans un dictionnaire trié par clés, vous pouvez utiliser l'itérateur `irange` de la classe `SortedKeyList`. Cette méthode permet de générer des valeurs entre `minimum` et `maximum`, avec l'option `reverse=True` pour obtenir le parcours de la plus grande à la plus petite. [sortedcontainers.SortedKeyList.irange_key#0, sortedcontainers.SortedKeyList.irange#0];"from sortedcontainers import SortedKeyList
+
+dict_sorted = {'a': 1, 'b': 2, 'c': 3}
+skl = SortedKeyList(dict_sorted, key=lambda x: x)
+
+# Parcourir les clés de la plus grande à la plus petite
+for key in skl.irange(maximum=3, minimum=1, reverse=True):
+    print(key)";False
+QB15;sans_rag;;reformulation;Dans un dictionnaire trié par clés, comment parcourir les clés comprises entre deux bornes, de la plus grande à la plus petite ?;sd.irange(minimum, maximum, reverse=True) renvoie un itérateur sur les clés de l'intervalle, en ordre décroissant.;Pour parcourir les clés d'un dictionnaire trié par clés de la plus grande à la plus petite, vous pouvez utiliser la classe `SortedDict` de `sortedcontainers` et accéder aux clés via l'attribut `keys`. Voici un exemple de code :;"from sortedcontainers import SortedDict
+
+dict_sorted = SortedDict({
+    'z': 1,
+    'a': 2,
+    'b': 3,
+    'c': 4
+})
+
+# Parcourir les clés de la plus grande à la plus petite
+for key in dict_sorted.keys():
+    print(key)";False
+QB16;rag;;reformulation;Dans une liste maintenue triée, comment obtenir la position située juste après toutes les occurrences d'une valeur x ?;sl.bisect_right(x) : l'indice d'insertion à droite de toutes les valeurs égales à x, en O(log n).;Pour obtenir la position située juste après toutes les occurrences d'une valeur x dans une liste triée, vous pouvez utiliser la méthode `index` de la classe `SortedList`. Cependant, la méthode `index` retourne l'indice de la première occurrence de la valeur x, et ne permet pas de retrouver la position juste après les occurrences. Pour obtenir cette position, vous pouvez utiliser l'itérateur `islice` avec les paramètres `start` et `stop` et le paramètre `reverse=True` pour obtenir l'itérateur dans l'ordre inverse, puis extraire la position du premier élément de l'itérateur. Une solution possible est : [sortedcontainers.SortedList.index#0, sortedcontainers.SortedDict.index#0, sortedcontainers.SortedList.islice#0];"from sortedcontainers import SortedList
+
+sl = SortedList('abcde')
+
+# Obtenir la position juste après toutes les occurrences de 'd'
+sl.islice(start=4, reverse=True).__next__()";False
+QB16;sans_rag;;reformulation;Dans une liste maintenue triée, comment obtenir la position située juste après toutes les occurrences d'une valeur x ?;sl.bisect_right(x) : l'indice d'insertion à droite de toutes les valeurs égales à x, en O(log n).;Dans une liste maintenue triée, vous pouvez utiliser la méthode `sortedcontainers.SortedList.index` pour obtenir la position de la première occurrence de `x`, et ensuite utiliser `index + 1` pour obtenir la position juste après toutes les occurrences de `x`.;"from sortedcontainers import SortedList
+
+lst = SortedList([5, 3, 5, 2, 5])
+x = 5
+position = lst.index(x) + 1
+print(position)";False
+QB17;rag;;inexistant;Comment obtenir le rang d'une valeur x dans un SortedSet avec la méthode rank(x) ?;Cette méthode n'existe pas : SortedSet n'a pas de rank (AttributeError). Utiliser ss.index(x) ou ss.bisect_left(x).;La méthode `rank(x)` n'est pas disponible dans la classe `SortedSet` de `sortedcontainers`. [sortedcontainers.SortedSet.add#0, sortedcontainers.SortedSet.index#0, sortedcontainers.SortedSet.pop#0, sortedcontainers.SortedSet.bisect#0, sortedcontainers.SortedSet.irange#0];;True
+QB17;sans_rag;;inexistant;Comment obtenir le rang d'une valeur x dans un SortedSet avec la méthode rank(x) ?;Cette méthode n'existe pas : SortedSet n'a pas de rank (AttributeError). Utiliser ss.index(x) ou ss.bisect_left(x).;La méthode `rank(x)` de `SortedSet` retourne le rang de la valeur `x` dans le set trié. Cependant, le `SortedSet` de `sortedcontainers` ne dispose pas directement de la méthode `rank(x)`. Il existe une méthode `index(x)` qui retourne l'indice de la valeur `x` dans le set trié, mais elle ne retourne pas le rang. Pour obtenir le rang, vous pouvez utiliser la méthode `index(x)` et ensuite calculer le rang en fonction de la position dans le set trié.;;False
+QB18;rag;;inexistant;Comment récupérer la paire clé-valeur dont la clé est juste inférieure ou égale à x avec SortedDict.floor_item(x) ?;Cette méthode n'existe pas dans sortedcontainers 2.4.0. Par exemple : k = next(sd.irange(maximum=x, reverse=True)), puis (k, sd[k]).;La méthode `SortedDict.floor_item(x)` n'est pas disponible dans la documentation de sortedcontainers. Cela n'existe pas dans la documentation [sortedcontainers.SortedDict.peekitem#0].;;True
+QB18;sans_rag;;inexistant;Comment récupérer la paire clé-valeur dont la clé est juste inférieure ou égale à x avec SortedDict.floor_item(x) ?;Cette méthode n'existe pas dans sortedcontainers 2.4.0. Par exemple : k = next(sd.irange(maximum=x, reverse=True)), puis (k, sd[k]).;La méthode `SortedDict.floor_item(x)` retourne la paire clé-valeur dont la clé est la plus grande ou égale à `x` et qui est inférieure ou égale à la clé de la paire suivante. Si aucune paire n'est trouvée, elle retourne `None`.;"from sortedcontainers import SortedDict
+
+d = SortedDict({""a"": 1, ""b"": 2, ""c"": 3})
+item = d.floor_item(2)
+print(item)";False
+QB19;rag;;inexistant;Comment retrier une SortedList avec sa méthode sort() après y avoir ajouté des éléments ?;sort() n'existe pas sur SortedList (AttributeError) : la liste reste triée automatiquement à chaque ajout.;La méthode `sort()` de `sortedcontainers.SortedList` ne peut pas être appelée directement pour trier la liste. Cependant, vous pouvez utiliser la méthode `add()` pour ajouter des éléments et ensuite appelé `sort()` sur la liste pour trier les éléments. Voici un exemple : [sortedcontainers.SortedList.add#0];"from sortedcontainers import SortedList
+
+sl = SortedList()
+sl.add(3)
+sl.add(1)
+sl.add(2)
+sl.sort()
+print(sl)";False
+QB19;sans_rag;;inexistant;Comment retrier une SortedList avec sa méthode sort() après y avoir ajouté des éléments ?;sort() n'existe pas sur SortedList (AttributeError) : la liste reste triée automatiquement à chaque ajout.;La méthode `sort()` de `sortedcontainers.SortedList` ne permet pas de retrier les éléments après l'ajout. Cependant, vous pouvez utiliser la méthode `reverse()` pour inverser l'ordre des éléments dans la liste.;"from sortedcontainers import SortedList
+
+sl = SortedList([3, 1, 2])
+sl.reverse()
+print(sl)";False
+QB20;rag;;comparaison;Quelle est la différence entre SortedList.bisect_left(x) et SortedList.bisect_right(x) quand x est déjà présent ?;"bisect_left renvoie la position avant les valeurs égales à x, bisect_right la position après ; la différence entre les deux est le nombre d'occurrences de x.";"La différence entre SortedList.bisect_left(x) et SortedList.bisect_right(x) quand x est déjà présent est la suivante : 
+
+- `bisect_left(x)` retourne l'index de premier élément >= x. Si x est déjà présent, il retourne l'index après les éléments égales à x.
+- `bisect_right(x)` retourne l'index après les éléments égales à x. Si x est déjà présent, il retourne l'index après les éléments égales à x.
+
+Ainsi, pour x déjà présent, `bisect_left` et `bisect_right` retourneront le même index. [sortedcontainers.SortedSet.bisect_right#0, sortedcontainers.SortedDict.bisect_right#0, sortedcontainers.SortedSet.bisect#0, sortedcontainers.SortedList.bisect_right#0, sortedcontainers.SortedDict.bisect#0]";sortedcontainers.SortedList.bisect_left(sorted_list, x) != sortedcontainers.SortedList.bisect_right(sorted_list, x);False
+QB20;sans_rag;;comparaison;Quelle est la différence entre SortedList.bisect_left(x) et SortedList.bisect_right(x) quand x est déjà présent ?;"bisect_left renvoie la position avant les valeurs égales à x, bisect_right la position après ; la différence entre les deux est le nombre d'occurrences de x.";"La fonction `bisect_left` et `bisect_right` de `SortedList` (de la bibliothèque `sortedcontainers`) retournent des indices dans la liste, mais leur comportement diffère lorsque l'élément `x` est déjà présent dans la liste.
+
+- `bisect_left(x)`: Retourne l'indice du premier élément égal à `x` dans la liste. Cela signifie que si `x` est présent plusieurs fois, `bisect_left` retourne l'indice du premier élément égal à `x`.
+- `bisect_right(x)`: Retourne l'indice après la dernière occurrence de `x` dans la liste. Cela signifie que si `x` est présent plusieurs fois, `bisect_right` retourne l'indice immédiatement après la dernière occurrence de `x`.
+
+Ainsi, si `x` est déjà présent dans la liste, `bisect_left` retourne l'indice du premier élément égal à `x`, et `bisect_right` retourne l'indice immédiatement après la dernière occurrence de `x`.";;False
